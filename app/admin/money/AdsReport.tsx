@@ -28,7 +28,9 @@ type Report = {
   };
   leadList?: LeadRow[];
   syncedAt?: string | null;
-  ads?: (Row & { cpl: number | null; crmLeads: number; status: string | null; createdAt: string | null; issues: string | null })[];
+  ads?: (Row & { cpl: number | null; crmLeads: number; status: string | null; createdAt: string | null; issues: string | null;
+    video: { impressions: number; reach: number; frequency: number | null; plays: number; views3s: number; thruplays: number; p25: number; p50: number; p75: number; p100: number; avgWatchSec: number | null } | null })[];
+  videoLoaded?: boolean;
   live?: {
     at: string; balance: number | null; balanceAt: string | null;
     campaigns: { name: string; status: string; effectiveStatus: string; objective: string | null; dailyBudget: number | null }[];
@@ -259,6 +261,28 @@ export default function AdsReport() {
               <p style={{ fontSize: 12, color: MUT, margin: '-10px 0 20px' }}>
                 Leads (Meta) is what Meta counts on the ad; In CRM is how many of our lead records carry that ad name. They differ when a lead was attributed later or a form submit never reached the webhook.
               </p>
+
+              <H>Each ad: who watched, and for how long</H>
+              {r.videoLoaded ? (<>
+                <Card pad="4px 16px 0">
+                  <Table head={['Ad', 'Reach', 'Frequency', 'Plays', '3-sec views', 'Hook rate', 'ThruPlays', 'Hold rate', '25%', '50%', '75%', '100%', 'Avg watch']}
+                    rows={(r.ads || []).filter((a) => a.spend > 0.5 && a.video).map((a) => {
+                      const v = a.video!;
+                      const of = (n: number) => v.plays ? `${num(n)} (${Math.round((n / v.plays) * 100)}%)` : num(n);
+                      return [a.key, num(v.reach), v.frequency == null ? '—' : v.frequency.toFixed(2),
+                        num(v.plays), num(v.views3s), v.impressions ? pct((v.views3s / v.impressions) * 100) : '—',
+                        num(v.thruplays), v.views3s ? pct((v.thruplays / v.views3s) * 100) : '—',
+                        of(v.p25), of(v.p50), of(v.p75), of(v.p100),
+                        v.avgWatchSec == null ? '—' : `${v.avgWatchSec.toFixed(1)} s`];
+                    })}
+                    okCol={5} limit={5} />
+                </Card>
+                <p style={{ fontSize: 12, color: MUT, margin: '-10px 0 20px' }}>
+                  Read live from Meta for exactly this date range. Hook rate = 3-second views ÷ impressions (did the first 3 seconds stop the scroll). Hold rate = ThruPlays ÷ 3-second views (of those who stopped, how many watched 15 s or to the end). 25–100% = people who reached that point, with the share of plays in brackets. Frequency = impressions ÷ reach, how many times the average person saw the ad.
+                </p>
+              </>) : (
+                <p style={{ fontSize: 13, color: MUT, margin: '0 0 20px' }}>Video numbers could not be read from Meta just now. Press Refresh from Meta to try again.</p>
+              )}
             </>)}
 
             <H>Daily spend</H>

@@ -364,3 +364,61 @@ export async function liveAccountSnapshot(): Promise<LiveSnapshot> {
     })),
   };
 }
+
+/** Per-ad reach, frequency and video watch numbers for one date range, read live
+ *  from Meta. Reach isn't additive across days, so it can't come from the daily
+ *  tables: one call for the whole range gives Meta's own de-duplicated reach.
+ *  Keyed by ad name (same key as the per-ad rows); ads sharing a name are added
+ *  together and their frequency recomputed from the sums. */
+export interface AdVideoStats {
+  impressions: number; reach: number; frequency: number | null;
+  plays: number; views3s: number; thruplays: number;
+  p25: number; p50: number; p75: number; p100: number;
+  avgWatchSec: number | null;
+}
+export async function adVideoStats(since: string, until: string): Promise<Record<string, AdVideoStats>> {
+  type Act = { action_type: string; value: string }[] | undefined;
+  type Row = {
+    ad_name?: string; impressions?: string; reach?: string; actions?: Act;
+    video_play_actions?: Act; video_thruplay_watched_actions?: Act;
+    video_p25_watched_actions?: Act; video_p50_watched_actions?: Act;
+    video_p75_watched_actions?: Act; video_p100_watched_actions?: Act;
+    video_avg_time_watched_actions?: Act;
+  };
+  const sum = (a: Act, type = 'video_view') => (a || []).filter((x) => x.action_type === type).reduce((s, x) => s + (Number(x.value) || 0), 0);
+  const out: Record<string, AdVideoStats & { watchSecTotal: number }> = {};
+  let params: Record<string, string> | null = {
+    level: 'ad',
+    fields: 'ad_name,impressions,reach,actions,video_play_actions,video_thruplay_watched_actions,video_p25_watched_actions,video_p50_watched_actions,video_p75_watched_actions,video_p100_watched_actions,video_avg_time_watched_actions',
+    time_range: JSON.stringify({ since, until }),
+    limit: '200',
+  };
+  for (let page = 0; page < 10 && params; page++) {
+    const res: { data: Row[]; paging?: { cursors?: { after?: string } } } = await graph(`act_${AD_ACCOUNT_ID}/insights`, params);
+    for (const r of res.data || []) {
+      const k = r.ad_name || '(no name)';
+      const plays = sum(r.video_play_actions);
+      const avg = sum(r.video_avg_time_watched_actions);
+      const cur = out[k] || { impressions: 0, reach: 0, frequency: null, plays: 0, views3s: 0, thruplays: 0, p25: 0, p50: 0, p75: 0, p100: 0, avgWatchSec: null, watchSecTotal: 0 };
+      cur.impressions += Number(r.impressions) || 0;
+      cur.reach += Number(r.reach) || 0;
+      cur.plays += plays;
+      cur.views3s += sum(r.actions); // action_type video_view = 3-second views
+      cur.thruplays += sum(r.video_thruplay_watched_actions);
+      cur.p25 += sum(r.video_p25_watched_actions);
+      cur.p50 += sum(r.video_p50_watched_actions);
+      cur.p75 += sum(r.video_p75_watched_actions);
+      cur.p100 += sum(r.video_p100_watched_actions);
+      cur.watchSecTotal += avg * plays; // weight the average by plays so same-name ads combine correctly
+      out[k] = cur;
+    }
+    const after = res.paging?.cursors?.after;
+    params = after && (res.data || []).length ? { ...params, after } : null;
+  }
+  const final: Record<string, AdVideoStats> = {};
+  for (const [k, v] of Object.entries(out)) {
+    const { watchSecTotal, ...rest } = v;
+    final[k] = { ...rest, frequency: v.reach ? v.impressions / v.reach : null, avgWatchSec: v.plays ? watchSecTotal / v.plays : null };
+  }
+  return final;
+}

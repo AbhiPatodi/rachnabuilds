@@ -3,7 +3,7 @@
 // totals, a day series, top-ups, and the state / platform / audience cuts.
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { AD_ACCOUNT_ID, hasAdsToken, liveAccountSnapshot, type LiveSnapshot } from '@/lib/metaAds';
+import { AD_ACCOUNT_ID, hasAdsToken, liveAccountSnapshot, adVideoStats, type LiveSnapshot, type AdVideoStats } from '@/lib/metaAds';
 import { getMoneySettings, channelOf, toInr } from '@/lib/money';
 
 export const dynamic = 'force-dynamic';
@@ -32,6 +32,10 @@ export async function GET(req: NextRequest) {
   // Live account shape straight from Meta, capped so a slow Graph API can't stall the page.
   const livePromise: Promise<LiveSnapshot | null> = hasAdsToken()
     ? Promise.race([liveAccountSnapshot(), new Promise<null>((ok) => setTimeout(() => ok(null), 8000))]).catch(() => null)
+    : Promise.resolve(null);
+  // Per-ad reach / frequency / video watch numbers for exactly this range, same 8 s cap.
+  const videoPromise: Promise<Record<string, AdVideoStats> | null> = hasAdsToken()
+    ? Promise.race([adVideoStats(from, to), new Promise<null>((ok) => setTimeout(() => ok(null), 8000))]).catch(() => null)
     : Promise.resolve(null);
   const [days, topUps, breakdowns, settings, syncAgg, adLeads] = await Promise.all([
     prisma.adSpendDay.findMany({
@@ -164,6 +168,7 @@ export async function GET(req: NextRequest) {
   };
 
   const live = await livePromise;
+  const video = await videoPromise;
   const spend = days.reduce((s, d) => s + d.spend, 0);
   const impressions = days.reduce((s, d) => s + d.impressions, 0);
   const clicks = days.reduce((s, d) => s + d.clicks, 0);
@@ -205,8 +210,10 @@ export async function GET(req: NextRequest) {
     ads: rollup('ad').map((a) => {
       const la = live?.ads.find((x) => x.name === a.key);
       return { ...withRates(a), cpl: a.leads ? a.spend / a.leads : null, crmLeads: leadRows.filter((x) => x.ad === a.key).length,
-        status: la?.effectiveStatus || null, createdAt: la?.createdAt || null, issues: la?.issues || null };
+        status: la?.effectiveStatus || null, createdAt: la?.createdAt || null, issues: la?.issues || null,
+        video: video?.[a.key] || null };
     }),
+    videoLoaded: !!video,
     live: live ? { ...live, balance: settings.metaBalance, balanceAt: settings.metaBalanceAt } : null,
     states: rollup('region').map(withRates),
     platforms: rollup('platform').map((a) => withRates({ ...a, key: a.key === 'instagram' ? 'Instagram' : a.key === 'facebook' ? 'Facebook' : 'Unattributed' })),
