@@ -137,7 +137,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ token
 
         {c.recap.length > 0 && (
           <div data-track="recap">
-            <h2 className="pp-h2">What we heard on our call</h2>
+            <h2 className="pp-h2">{c.recapTitle || 'What we heard on our call'}</h2>
             <div className="pp-recap">
               {c.recap.map((r, i) => <div key={i}><small>{r.label}</small><b>{r.value}</b></div>)}
             </div>

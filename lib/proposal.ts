@@ -20,6 +20,7 @@ export interface ProposalContent {
   headline: string;
   intro: string;
   recap: { label: string; value: string }[];      // what we heard on the call
+  recapTitle?: string;                            // heading over recap; default "What we heard on our call"
   problems: { title: string; body: string }[];    // outcome-level, never the how-to
   tiers: ProposalTier[];
   whyNow: string;
@@ -101,6 +102,7 @@ export function parseContent(raw: unknown): ProposalContent | null {
     headline: String(c.headline || ''),
     intro: String(c.intro || ''),
     recap: Array.isArray(c.recap) ? c.recap : [],
+    ...(c.recapTitle ? { recapTitle: String(c.recapTitle) } : {}),
     problems: Array.isArray(c.problems) ? c.problems : [],
     tiers: c.tiers,
     whyNow: String(c.whyNow || ''),
