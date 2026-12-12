@@ -1,5 +1,6 @@
 import { sendViaGmail } from './googleCalendar';
 import { prisma } from './prisma';
+import { CHECKLIST } from './croChecklist';
 
 const ADMIN_EMAIL = 'hello@rachnabuilds.com';
 
@@ -397,11 +398,14 @@ export async function notifyNewLead(opts: {
   };
   const emoji = subjectEmoji[source] ?? '📩';
 
+  const when = new Date().toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
+  });
   const html = base(
     `New ${source} submission on rachnabuilds.com`,
     `
     ${heading(`${emoji} New lead — ${source}`)}
-    ${subheading(`Submitted just now via rachnabuilds.com`)}
+    ${subheading(`Submitted ${when} IST via rachnabuilds.com`)}
     ${infoBox([
       { label: 'Source', value: source },
       ...fields,
@@ -410,10 +414,45 @@ export async function notifyNewLead(opts: {
     ${adminCtaButton('View lead in admin', `${SITE_URL}${adminPath}`)}
     ${divider()}
     ${bodyText(`<span style="font-size:13px;color:#94A3B8;">Reply directly to the lead's email or manage them in your admin panel.</span>`)}
-    `,
+    `, 'this is an internal lead alert from rachnabuilds.com',
   );
 
   return sendEmail(ADMIN_EMAIL, `${emoji} New ${source} — rachnabuilds.com`, html);
+}
+
+/** Delivers the 50-point CRO checklist to the lead. The checklist is ONLY
+ *  sent by email (no on-page unlock), so a fake address gets nothing, and
+ *  opening the link inside proves the inbox is real. */
+export async function sendCroChecklist(opts: {
+  name: string | null; email: string; accessUrl: string;
+}): Promise<{ ok: boolean; reason?: string }> {
+  const firstName = (opts.name || '').trim().split(' ')[0];
+  const subject = 'Your 50-point Shopify CRO checklist 📋';
+  const sections = CHECKLIST.map(sec => `
+    <p style="margin:22px 0 8px;font-size:15px;font-weight:800;color:#0F172A;">${esc(sec.category)}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      ${sec.items.map(item => `
+      <tr>
+        <td width="22" style="vertical-align:top;padding:4px 0;font-size:14px;color:#94A3B8;">☐</td>
+        <td style="vertical-align:top;padding:4px 0;font-size:14px;color:#334155;line-height:1.55;">${esc(item)}</td>
+      </tr>`).join('')}
+    </table>`).join('');
+  const html = base(
+    subject,
+    `
+    ${heading(firstName ? `Here's your checklist, ${firstName}` : `Here's your checklist`)}
+    ${bodyText('This is the same 50-point list we run on every Shopify store before we change anything. Go through it with your store open on your phone, since most shoppers will see it that way.')}
+    ${bodyText('Prefer to tick items off and get a score? Open the interactive version:')}
+    ${ctaButton('Open the Interactive Checklist', opts.accessUrl)}
+    ${divider()}
+    ${sections}
+    ${divider()}
+    ${bodyText(`Stuck on a few of these? Reply to this email with your store link and we'll tell you which ones to fix first.`)}
+    `, 'you asked for the Shopify CRO checklist on rachnabuilds.com',
+  );
+  const result = await sendEmail(opts.email, subject, html);
+  await logFunnelEmail(opts.email, 'cro_checklist', subject, result);
+  return result;
 }
 
 /** Proposal accepted — sent to Rachna */

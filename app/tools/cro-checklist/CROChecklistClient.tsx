@@ -1,86 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import '../tools.css';
-
-const CHECKLIST = [
-  {
-    category: '🏠 Homepage',
-    items: [
-      'Hero section is fully visible above the fold without scrolling',
-      'Value proposition is clear within 5 seconds of landing',
-      'Primary CTA button is high contrast and immediately visible',
-      'Social proof (reviews, logos, stats) is visible on the homepage',
-      'Navigation is simple — maximum 6 items in the menu',
-      'Page loads in under 3 seconds on mobile',
-      'Trust badges are visible (secure checkout, return policy)',
-      'Announcement bar is used for urgency (free shipping, sale deadline)',
-      'Email capture or exit-intent popup is in place',
-      'Mobile hero displays correctly on small screens (iPhone SE size)',
-    ],
-  },
-  {
-    category: '🛍 Product Pages',
-    items: [
-      'Product images are high quality and support zoom on desktop',
-      'Minimum 3–5 product images shown per variant',
-      'Price is clearly visible — no hunting required',
-      'Add to Cart button is above the fold on both desktop and mobile',
-      'Product descriptions answer the top 3 buyer questions',
-      'Size/variant selector is clear and easy to interact with',
-      'Customer reviews are visible on the product page',
-      'Stock scarcity is shown where real (e.g., "Only 3 left")',
-      'Shipping time and cost is visible before reaching the cart',
-      'Related products or upsells are shown to increase AOV',
-    ],
-  },
-  {
-    category: '🛒 Cart & Checkout',
-    items: [
-      'Cart is accessible with one click or tap from any page',
-      'Cart shows product image, name, price, and quantity together',
-      'Free shipping threshold progress bar shown in cart',
-      'Checkout button is prominent and high contrast in the cart',
-      'Guest checkout is available (no forced account creation)',
-      'Accepted payment methods are shown with icons',
-      'Checkout form is minimal — only necessary fields collected',
-      'Order summary stays visible throughout the checkout flow',
-      'Security badges are visible at the checkout page',
-      'Abandoned cart email sequence is set up and tested',
-    ],
-  },
-  {
-    category: '🧭 Navigation & UX',
-    items: [
-      'Mobile menu is easy to open and navigate with one hand',
-      'Search is accessible from all pages',
-      'Collection pages have working filter and sort options',
-      '404 page has clear navigation back to the store',
-      'All links and buttons work — no broken CTAs',
-      'Back button behaves as expected throughout the site',
-      'Body text is at least 16px on mobile for readability',
-      'Touch targets (buttons, links) are at least 44px tall on mobile',
-      'No horizontal scroll appears on any mobile screen',
-      'Page transitions and animations don\'t block interaction',
-    ],
-  },
-  {
-    category: '⭐ Trust & Social Proof',
-    items: [
-      'Star ratings are visible on product cards in collection pages',
-      'Total review count is shown alongside star rating',
-      'User-generated content (customer photos) is displayed',
-      'Money-back guarantee or return policy is prominently shown',
-      'SSL certificate is active and padlock shows in browser bar',
-      'About page tells a genuine brand story',
-      'Contact information (email or chat) is easy to find',
-      'Real customer photos are used (not just stock images)',
-      'Response time promise is visible ("We reply within 24h")',
-      'Press or media mentions are displayed if available',
-    ],
-  },
-];
+import { CHECKLIST } from '@/lib/croChecklist';
 
 const PREVIEW_ITEMS = [
   'Hero section is fully visible above the fold without scrolling',
@@ -90,7 +13,26 @@ const PREVIEW_ITEMS = [
 
 export default function CROChecklistClient() {
   const [unlocked, setUnlocked] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '' });
+  const [sentTo, setSentTo] = useState('');
+  const [linkError, setLinkError] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', storeUrl: '' });
+
+  // Unlock only from the emailed link (?lead=&access=) or a cookie it set.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const lead = params.get('lead');
+    const access = params.get('access');
+    if (lead && access) {
+      fetch(`/api/tools/cro-checklist?lead=${encodeURIComponent(lead)}&access=${encodeURIComponent(access)}`)
+        .then(r => {
+          if (r.ok) setUnlocked(true); else setLinkError(true);
+          window.history.replaceState(null, '', window.location.pathname);
+        })
+        .catch(() => setLinkError(true));
+      return;
+    }
+    if (document.cookie.split('; ').some(c => c === 'checklist_access=1')) setUnlocked(true);
+  }, []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [checked, setChecked] = useState<Set<string>>(new Set());
@@ -115,7 +57,7 @@ export default function CROChecklistClient() {
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || 'Something went wrong'); return; }
-      setUnlocked(true);
+      setSentTo(form.email.trim());
     } catch {
       setError('Network error. Please try again.');
     } finally {
@@ -131,7 +73,7 @@ export default function CROChecklistClient() {
       <div style={{ height: 72 }} />
 
       <div className="tool-hero">
-        <div className="tool-tag">Free · Instant Access</div>
+        <div className="tool-tag">Free · Sent to your inbox</div>
         <h1 className="tool-h1">50-Point Shopify<br />CRO Checklist</h1>
         <p className="tool-sub">
           The exact checklist I run through on every client store audit.<br />
@@ -163,10 +105,19 @@ export default function CROChecklistClient() {
       )}
 
       {/* Email gate */}
-      {!unlocked && (
+      {!unlocked && sentTo && (
         <div className="checklist-gate">
-          <h2>Get instant access — free</h2>
-          <p>Enter your email to unlock the full 50-point checklist.</p>
+          <h2>Check your inbox 📬</h2>
+          <p>We&apos;ve emailed the full 50-point checklist to <strong>{sentTo}</strong>. Open the link in that email for the interactive version with a score.</p>
+          <p className="tool-privacy">Nothing there in 5 minutes? Check spam or Promotions, or <button type="button" onClick={() => setSentTo('')} style={{ background: 'none', border: 0, padding: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>try a different email</button>.</p>
+        </div>
+      )}
+
+      {!unlocked && !sentTo && (
+        <div className="checklist-gate">
+          <h2>Get the checklist — free</h2>
+          <p>We&apos;ll email you the full 50-point checklist.</p>
+          {linkError && <p className="tool-error">That link has expired or isn&apos;t valid. Enter your email to get a fresh one.</p>}
           <form className="checklist-gate-form" onSubmit={handleSubmit}>
             <input
               type="text"
@@ -181,9 +132,16 @@ export default function CROChecklistClient() {
               value={form.email}
               onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
             />
+            <input
+              type="text"
+              inputMode="url"
+              placeholder="Your store link (optional), e.g. yourstore.com"
+              value={form.storeUrl}
+              onChange={e => setForm(f => ({ ...f, storeUrl: e.target.value }))}
+            />
             {error && <p className="tool-error">{error}</p>}
             <button type="submit" className="tool-submit-btn" disabled={loading}>
-              {loading ? 'Unlocking…' : 'Unlock Free Checklist →'}
+              {loading ? 'Sending…' : 'Email Me the Checklist →'}
             </button>
           </form>
           <p className="tool-privacy">No spam. Unsubscribe any time.</p>

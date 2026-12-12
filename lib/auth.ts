@@ -213,3 +213,16 @@ export function sessionCookieOptions(maxAgeSec: number) {
     secure: process.env.NODE_ENV === 'production',
   };
 }
+
+// ─── CRO checklist access link (emailed to the lead) ─────────────────────────
+// The checklist is only delivered by email, so opening the link proves the
+// inbox is real. Token is bound to the lead id; valid 60 days.
+export const CHECKLIST_LINK_TTL_MS = 60 * 24 * 3600_000;
+
+export async function mintChecklistToken(leadId: string): Promise<string> {
+  return mint('cro_checklist', leadId, 'v1', CHECKLIST_LINK_TTL_MS);
+}
+
+export async function isChecklistToken(leadId: string, token?: string | null): Promise<boolean> {
+  return check('cro_checklist', leadId, 'v1', token);
+}

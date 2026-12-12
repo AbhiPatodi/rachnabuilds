@@ -5,7 +5,7 @@ import SiteFooter from '@/app/components/SiteFooter';
 
 export const metadata: Metadata = {
   title: '50-Point Shopify CRO Checklist | Rachna Builds',
-  description: 'The exact 50-point checklist used for every Shopify store audit. Free download — homepage, product pages, cart, navigation, and trust signals.',
+  description: 'The exact 50-point checklist used for every Shopify store audit. Free, emailed to you — homepage, product pages, cart, navigation, and trust signals.',
   alternates: {
     canonical: 'https://rachnabuilds.com/tools/cro-checklist',
   },
