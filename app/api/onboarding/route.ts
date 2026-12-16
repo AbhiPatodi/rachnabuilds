@@ -6,6 +6,7 @@ import crypto from 'crypto';
 import { notifyNewLead } from '@/lib/email';
 import { sendPushToAll } from '@/lib/webpush';
 import { rateLimitIp } from '@/lib/rateLimit';
+import { savedVia } from '@/lib/foundVia';
 
 export async function POST(req: NextRequest) {
   if (!(await rateLimitIp(req, 'onboarding', 5, 3600_000))) {
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
         clientType: String(clientType || 'new_build').slice(0, 40),
         platform: platform ? String(platform).slice(0, 40) : null,
         message: message?.trim()?.slice(0, 5000) || null,
+        foundVia: savedVia(req),
       },
     });
 

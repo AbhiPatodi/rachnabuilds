@@ -38,15 +38,15 @@ export async function GET(req: NextRequest) {
     // Older leads are included when their status moved recently, so a late "won" still arrives.
     const where = { OR: [{ createdAt: { gte: since } }, { updatedAt: { gte: since } }] };
     const opts = { where, orderBy: { createdAt: 'desc' as const }, take: LIMIT };
-    const base = { id: true, name: true, email: true, status: true, createdAt: true };
+    const base = { id: true, name: true, email: true, status: true, createdAt: true, foundVia: true };
     const [contact, portal, funnel] = await Promise.all([
       prisma.contactLead.findMany({ ...opts, select: { ...base, service: true, message: true } }),
       prisma.portalLead.findMany({ ...opts, select: base }),
       prisma.funnelLead.findMany({ ...opts, select: { ...base, stage: true, utmSource: true, utmMedium: true, utmCampaign: true } }),
     ]);
 
-    const row = (kind: string, form: string, channel: string, l: { id: string; name: string; email: string; status: string; createdAt: Date }) =>
-      ({ id: `${kind}:${l.id}`, name: l.name, email: realEmail(l.email), form, channel, status: l.status, createdAt: l.createdAt.toISOString() });
+    const row = (kind: string, form: string, channel: string, l: { id: string; name: string; email: string; status: string; createdAt: Date; foundVia: string | null }) =>
+      ({ id: `${kind}:${l.id}`, name: l.name, email: realEmail(l.email), form, channel, status: l.status, createdAt: l.createdAt.toISOString(), foundVia: l.foundVia });
 
     const leads = [
       ...contact

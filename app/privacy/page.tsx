@@ -102,7 +102,8 @@ export default function PrivacyPolicyPage() {
         <p>
           We use cookies for analytics and advertising measurement as described above. You can block
           or delete cookies in your browser settings; the site will continue to work normally
-          without them.
+          without them. We also keep a short note of how you reached our site (for example, Google or
+          Instagram) during your visit, and save it with your enquiry if you send one.
         </p>
 
         <h2>Children</h2>

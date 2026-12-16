@@ -3,6 +3,7 @@ import { rateLimitIp } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import { sendPushToAll } from "@/lib/webpush";
 import { notifyNewLead } from "@/lib/email";
+import { savedVia } from "@/lib/foundVia";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,7 @@ export async function POST(req: NextRequest) {
         service: service?.trim()?.slice(0, 80) || null,
         budget: budget?.trim()?.slice(0, 80) || null,
         message: message.trim(),
+        foundVia: savedVia(req),
       },
     });
 

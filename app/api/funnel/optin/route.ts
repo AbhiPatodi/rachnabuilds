@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { savedVia } from '@/lib/foundVia';
 import { sendPushToAll } from '@/lib/webpush';
 import { notifyNewLead } from '@/lib/email';
 import { sendMetaCapiEvent, clientIpFromHeaders } from '@/lib/metaCapi';
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
         utmMedium: utmMedium || null,
         utmCampaign: utmCampaign || null,
         utmContent: utmContent || null,
+        foundVia: savedVia(req),
       },
       // Re-optin with an email that already exists must NOT clobber the stored
       // contact record — anyone can submit any email here, so overwriting would

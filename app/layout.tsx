@@ -4,6 +4,7 @@ import { AnalyticsScripts } from "./components/AnalyticsScripts";
 import { TawkChat } from "./components/TawkChat";
 import { ExitIntentPopup } from "./components/ExitIntentPopup";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { FoundVia } from "./components/FoundVia";
 
 // viewport-fit=cover lets env(safe-area-inset-*) resolve in the installed PWA,
 // so the admin bottom bar can sit above the iPhone home indicator.
@@ -138,6 +139,7 @@ export default function RootLayout({
           <AnalyticsScripts />
           <TawkChat />
           <ExitIntentPopup />
+          <FoundVia />
         </ThemeProvider>
       </body>
     </html>

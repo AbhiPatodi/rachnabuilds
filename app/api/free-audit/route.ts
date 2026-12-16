@@ -5,6 +5,7 @@ import { notifyNewLead } from '@/lib/email';
 import { rateLimitIp } from '@/lib/rateLimit';
 import { normalizeStoreUrl } from '@/lib/storeUrl';
 import { autoAssign } from '@/lib/team';
+import { savedVia } from '@/lib/foundVia';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,7 @@ export async function POST(req: NextRequest) {
         revenue: cleanRevenue,
         utmSource: 'website',
         utmMedium: 'free-audit',
+        foundVia: savedVia(req),
       },
       update: { storeUrl: store.url, ...(cleanRevenue ? { revenue: cleanRevenue } : {}) },
     });

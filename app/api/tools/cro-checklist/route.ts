@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { rateLimitIp } from '@/lib/rateLimit';
 import { prisma } from '@/lib/prisma';
+import { savedVia } from '@/lib/foundVia';
 import { notifyNewLead, sendCroChecklist } from '@/lib/email';
 import { mintChecklistToken, isChecklistToken, CHECKLIST_LINK_TTL_MS } from '@/lib/auth';
 
@@ -55,6 +56,7 @@ export async function POST(req: NextRequest) {
           EMAILED_NOTE,
         ].join('\n'),
         status: 'new',
+        foundVia: savedVia(req),
       },
     });
 

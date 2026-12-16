@@ -192,6 +192,7 @@ model ContactLead {
   service   String?
   budget    String?
   message   String
+  foundVia  String?  // lib/foundVia: google, chatgpt, instagram…
   status    String   @default("new")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -447,6 +448,7 @@ model PortalLead {
   clientType        String    @default("new_build")
   platform          String?
   message           String?
+  foundVia          String?   // lib/foundVia: google, chatgpt, instagram…
   status            String    @default("new")   // new | contacted | converted | archived
   convertedClientId String?
   createdAt         DateTime  @default(now())
@@ -521,6 +523,7 @@ model FunnelLead {
   utmMedium     String?
   utmCampaign   String?
   utmContent    String?
+  foundVia      String?   // lib/foundVia: google, chatgpt, instagram… (website forms only)
   notes         String?
   formAnswers   Json?     // Instant Form qualifying answers: { "question text": "answer" }
   leadIntel     Json?     // lib/leadIntel: Meta details, area-code state/time zone, email type, device/location visits
