@@ -211,5 +211,14 @@ export const stores: Store[] = [
   { slug: 'be-healthy-food', name: 'Be Healthy', url: 'https://behealthyfood.in', sells: 'Food', country: 'India', homeH: 7000 },
 ];
 
+// Display order: best-looking stores first (owner, 18 Dec 2026). Anything not
+// listed keeps its place after these.
+const FRONT = [
+  'sage-and-veda', 'the-rising', 'house-of-bling', 'anrib', 'labelina', 'nuwa',
+  'staud', 'lokansh', 'sinhali', 'vovia-bags', 'ynny', 'welevate', 'cellumove', 'gold-bjj',
+];
+const rank = (slug: string) => { const i = FRONT.indexOf(slug); return i < 0 ? FRONT.length : i; };
+stores.sort((a, b) => rank(a.slug) - rank(b.slug));
+
 export const storyStores = stores.filter(s => s.story);
 export const getStore = (slug: string) => stores.find(s => s.slug === slug);

@@ -406,8 +406,8 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
 
                 <div className="form-row">
                   <div className="field">
-                    <label htmlFor="phone">Phone (optional)</label>
-                    <input id="phone" name="phone" type="tel" placeholder="+1 234 567 8900" value={formData.phone} onChange={handleChange} autoComplete="tel" />
+                    <label htmlFor="phone">Phone / WhatsApp *</label>
+                    <input id="phone" name="phone" type="tel" placeholder="With country code, e.g. +1 555 123 4567" value={formData.phone} onChange={handleChange} autoComplete="tel" required />
                   </div>
                   <div className="field">
                     <label htmlFor="service">Service interested in</label>

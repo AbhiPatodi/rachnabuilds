@@ -24,3 +24,15 @@ export function phoneKey(raw: string | null | undefined): string | null {
   const d = (raw || '').replace(/[^0-9]/g, '');
   return d.length >= 8 ? d.slice(-10) : null;
 }
+
+/** Required phone / WhatsApp field on the site's lead forms: 7–15 digits, with
+ *  an optional +, spaces, dashes, dots or brackets. Returns the number
+ *  normalised as above, or null when it isn't a number we can call. */
+export function cleanPhone(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  const s = v.trim().slice(0, 40);
+  if (!/^[+\d][\d\s().-]*$/.test(s)) return null;
+  const digits = s.replace(/\D/g, '').length;
+  return digits >= 7 && digits <= 15 ? normalizePhone(s) : null;
+}
+export const PHONE_ERROR = 'Please enter a phone or WhatsApp number we can reach you on, with the country code.';

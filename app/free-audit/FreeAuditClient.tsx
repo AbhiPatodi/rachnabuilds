@@ -14,7 +14,7 @@ const REVENUE_OPTIONS = [
 ];
 
 export default function FreeAuditClient({ children }: { children?: ReactNode }) {
-  const [form, setForm] = useState({ name: '', email: '', storeUrl: '', revenue: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', storeUrl: '', revenue: '' });
   // Prefill from the exit-intent popup (?email=)
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -119,7 +119,12 @@ export default function FreeAuditClient({ children }: { children?: ReactNode }) 
             </div>
 
             <div className="tool-field">
-              <label htmlFor="audit-store">Store URL * <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>(Shopify or WordPress)</span></label>
+              <label htmlFor="audit-phone">Phone / WhatsApp *</label>
+              <input id="audit-phone" name="phone" autoComplete="tel" type="tel" placeholder="With country code, e.g. +1 555 123 4567" required value={form.phone} onChange={e => set('phone', e.target.value)} />
+            </div>
+
+            <div className="tool-field">
+              <label htmlFor="audit-store">Store URL *</label>
               <input id="audit-store" name="storeUrl" autoComplete="url" type="text" inputMode="url" autoCapitalize="none" spellCheck={false} placeholder="yourstore.com" required value={form.storeUrl} onChange={e => set('storeUrl', e.target.value)} />
             </div>
 

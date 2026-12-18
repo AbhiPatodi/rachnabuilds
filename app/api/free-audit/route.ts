@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { sendPushToAll } from '@/lib/webpush';
 import { notifyNewLead } from '@/lib/email';
+import { cleanPhone, PHONE_ERROR } from '@/lib/phone';
 import { rateLimitIp } from '@/lib/rateLimit';
 import { normalizeStoreUrl } from '@/lib/storeUrl';
 import { autoAssign } from '@/lib/team';
@@ -14,12 +15,14 @@ export async function POST(req: NextRequest) {
     if (!(await rateLimitIp(req, 'free-audit', 5, 3600_000))) {
       return NextResponse.json({ error: 'Too many requests — please try again in an hour.' }, { status: 429 });
     }
-    const { name, email, storeUrl, revenue } = await req.json();
+    const { name, email, storeUrl, revenue, phone } = await req.json();
 
     if (!name?.trim() || String(name).length > 120) return NextResponse.json({ error: 'Name required' }, { status: 400 });
     if (!email?.trim() || String(email).length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
     }
+    const cleanPhoneNo = cleanPhone(phone);
+    if (!cleanPhoneNo) return NextResponse.json({ error: PHONE_ERROR }, { status: 400 });
     const store = normalizeStoreUrl(storeUrl);
     if (!store) {
       return NextResponse.json({ error: 'Please enter your store’s public web address (e.g. yourstore.com)' }, { status: 400 });
@@ -37,12 +40,13 @@ export async function POST(req: NextRequest) {
         name: name.trim(),
         email: cleanEmail,
         storeUrl: store.url,
+        phone: cleanPhoneNo,
         revenue: cleanRevenue,
         utmSource: 'website',
         utmMedium: 'free-audit',
         foundVia: savedVia(req),
       },
-      update: { storeUrl: store.url, ...(cleanRevenue ? { revenue: cleanRevenue } : {}) },
+      update: { storeUrl: store.url, phone: cleanPhoneNo, ...(cleanRevenue ? { revenue: cleanRevenue } : {}) },
     });
 
     // A double submit by the same person shouldn't burn two audit runs — but a
@@ -72,6 +76,7 @@ export async function POST(req: NextRequest) {
         fields: [
           { label: 'Name', value: name.trim() },
           { label: 'Email', value: cleanEmail },
+          { label: 'Phone / WhatsApp', value: cleanPhoneNo },
           { label: 'Store URL', value: store.url },
           ...(cleanRevenue ? [{ label: 'Revenue', value: cleanRevenue }] : []),
         ],

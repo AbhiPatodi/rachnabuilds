@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const UPWORK = 'https://www.upwork.com/freelancers/~01806f752cdfa1ed0e';
 
-const work = ['sage-and-veda', 'nuwa', 'the-rising', 'labelina'].map(slug => getStore(slug)!);
+const work = ['sage-and-veda', 'the-rising', 'house-of-bling', 'staud'].map(slug => getStore(slug)!);
 
 const SVC_SLUG: Record<string, string> = { '01': 'new-shopify-store', '02': 'fix-shopify-store', '03': 'move-to-shopify', '04': 'shopify-speed' };
 

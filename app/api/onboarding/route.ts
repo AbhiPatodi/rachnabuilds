@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import crypto from 'crypto';
 import { notifyNewLead } from '@/lib/email';
 import { sendPushToAll } from '@/lib/webpush';
+import { cleanPhone, PHONE_ERROR } from '@/lib/phone';
 import { rateLimitIp } from '@/lib/rateLimit';
 import { savedVia } from '@/lib/foundVia';
 
@@ -25,12 +26,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 });
     }
 
+    if (!cleanPhone(phone)) {
+      return NextResponse.json({ error: PHONE_ERROR }, { status: 400 });
+    }
+
     const lead = await prisma.portalLead.create({
       data: {
         id: crypto.randomBytes(12).toString('hex'),
         name: String(name).trim().slice(0, 120),
         email: String(email).trim().toLowerCase().slice(0, 200),
-        phone: phone?.trim()?.slice(0, 40) || null,
+        phone: cleanPhone(phone),
         businessName: businessName?.trim()?.slice(0, 160) || null,
         website: website?.trim()?.slice(0, 300) || null,
         clientType: String(clientType || 'new_build').slice(0, 40),

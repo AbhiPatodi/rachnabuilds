@@ -12,6 +12,8 @@ const CLIENT_TYPES = [
   { key: 'speed', value: 'existing_optimisation', service: 'Speed work',                     label: 'Speed work',         desc: 'A faster store on phones' },
 ];
 
+const okPhone = (v: string) => /^[+\d][\d\s().-]*$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15;
+
 const MOVE_FROM = ['WooCommerce', 'WordPress', 'Wix', 'Squarespace', 'Etsy', 'Something else'];
 
 export default function StartClient() {
@@ -50,6 +52,10 @@ export default function StartClient() {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       setError('Please check your email address.');
+      return;
+    }
+    if (!okPhone(form.phone)) {
+      setError('Please add a phone or WhatsApp number, with the country code.');
       return;
     }
     setError('');
@@ -168,8 +174,8 @@ export default function StartClient() {
                 {/* Phone + Business */}
                 <div className="start-row-2">
                   <div>
-                    <label className="start-label" htmlFor="start-phone">Phone (optional)</label>
-                    <input id="start-phone" name="phone" type="tel" autoComplete="tel" className="start-input" placeholder="+91 98765 43210" value={form.phone} onChange={e => set('phone', e.target.value)} />
+                    <label className="start-label" htmlFor="start-phone">Phone / WhatsApp *</label>
+                    <input id="start-phone" name="phone" type="tel" autoComplete="tel" className="start-input" placeholder="With country code, e.g. +1 555 123 4567" required value={form.phone} onChange={e => set('phone', e.target.value)} />
                   </div>
                   <div>
                     <label className="start-label" htmlFor="start-business">Business / Brand Name</label>

@@ -3,6 +3,7 @@ import { rateLimitIp } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import { sendPushToAll } from "@/lib/webpush";
 import { notifyNewLead } from "@/lib/email";
+import { cleanPhone, PHONE_ERROR } from "@/lib/phone";
 import { savedVia } from "@/lib/foundVia";
 
 export const dynamic = "force-dynamic";
@@ -33,11 +34,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Message is required" }, { status: 400 });
     }
 
+    if (!cleanPhone(phone)) {
+      return NextResponse.json({ error: PHONE_ERROR }, { status: 400 });
+    }
+
     await prisma.contactLead.create({
       data: {
         name: name.trim(),
         email: email.trim().toLowerCase(),
-        phone: phone?.trim()?.slice(0, 40) || null,
+        phone: cleanPhone(phone),
         service: service?.trim()?.slice(0, 80) || null,
         budget: budget?.trim()?.slice(0, 80) || null,
         message: message.trim(),
