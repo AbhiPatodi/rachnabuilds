@@ -246,7 +246,7 @@ export default function StartClient() {
                 <button type="submit" className="start-submit" disabled={submitting}>
                   {submitting ? 'Sending…' : 'Send My Brief →'}
                 </button>
-                <p className="start-note">No spam. No sales calls. Just a focused conversation about your project.</p>
+                <p className="start-note">No spam. Just a focused conversation about your project.</p>
               </form>
             </>
           )}
