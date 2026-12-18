@@ -5,6 +5,7 @@ import { StudioHeader, StudioFooter } from './components/studio/Shell';
 import { StoreCard } from './components/studio/StoreCard';
 import { StudioLogos } from './components/studio/Logos';
 import { Country } from './components/studio/Flag';
+import { ServiceList } from './components/studio/ServiceList';
 import { LiveTiles } from './components/studio/LiveTiles';
 import { getStore } from '@/content/work/stores';
 
@@ -117,20 +118,7 @@ export default function Home() {
         <ReceiptEdge fill="#204C39" flip />
         <p className="c-label c-label-light">What we do</p>
         <h2 className="c-h2 c-h2-light">What we do.</h2>
-        <div className="c-svc-list">
-          {services.map(s => (
-            <details key={s.n} className="c-svc" open={s.n === '01'}>
-              <summary><span className="c-svc-n">+ {s.n}</span><span className="c-svc-name">{s.name}</span></summary>
-              <div className="c-svc-body">
-                <ul>{s.items.map(i => <li key={i}>{i}</li>)}</ul>
-                <div className="c-svc-ctas">
-                  <a className="c-btn c-btn-yellow" href={`/services/${SVC_SLUG[s.n]}`}>How it works →</a>
-                  <a className="c-svc-start" href="/start">Start a project</a>
-                </div>
-              </div>
-            </details>
-          ))}
-        </div>
+        <ServiceList services={services.map(s => ({ ...s, slug: SVC_SLUG[s.n] }))} />
       </section>
 
       {/* MARQUEE — yellow band */}
