@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./components/studio/studio.css";
+import { studioFonts } from "./components/studio/fonts";
 import { AnalyticsScripts } from "./components/AnalyticsScripts";
 import { TawkChat } from "./components/TawkChat";
 import { ExitIntentPopup } from "./components/ExitIntentPopup";
@@ -122,7 +124,7 @@ export default function RootLayout({
           })}}
         />
       </head>
-      <body suppressHydrationWarning>
+      <body className={studioFonts} suppressHydrationWarning>
         {process.env.NEXT_PUBLIC_META_PIXEL_ID && (
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}

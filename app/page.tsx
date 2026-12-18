@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { Fira_Sans_Condensed, Urbanist } from 'next/font/google';
 import './components/studio/studio.css';
+import { studioFonts } from './components/studio/fonts';
+import { StudioHeader, StudioFooter } from './components/studio/Shell';
 import { StoreCard } from './components/studio/StoreCard';
+import { StudioLogos } from './components/studio/Logos';
 import { LiveTiles } from './components/studio/LiveTiles';
 import { getStore } from '@/content/work/stores';
 
@@ -10,8 +12,6 @@ import { getStore } from '@/content/work/stores';
    condensed caps). Shapes, words and pictures are our own. Every claim and
    review here is real. The old home (HomeV2Client) is kept, unrouted. */
 
-const heading = Fira_Sans_Condensed({ subsets: ['latin'], weight: ['600', '800'], variable: '--c-head' });
-const body = Urbanist({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--c-body' });
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://rachnabuilds.com' },
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 const UPWORK = 'https://www.upwork.com/freelancers/~01806f752cdfa1ed0e';
 
 const work = ['sage-and-veda', 'nuwa', 'the-rising', 'labelina'].map(slug => getStore(slug)!);
+
+const SVC_SLUG: Record<string, string> = { '01': 'new-shopify-store', '02': 'fix-shopify-store', '03': 'move-to-shopify', '04': 'shopify-speed' };
 
 const services = [
   { n: '01', name: 'New Shopify store', text: 'A store built around your products, from the theme to the last checkout setting.', items: ['Theme set-up and custom sections', 'Product and collection pages', 'Payments, shipping and taxes', 'Phone-first layouts'] },
@@ -53,18 +55,11 @@ function ReceiptEdge({ fill, flip }: { fill: string; flip?: boolean }) {
 
 export default function Home() {
   return (
-    <div className={`c-root ${heading.variable} ${body.variable}`}>
+    <div className={`c-root ${studioFonts}`}>
 
       {/* HERO — deep green block, cream condensed caps */}
       <section className="c-hero">
-        <header className="c-top">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/branding/rachna-builds-wordmark-white.svg" alt="Rachna Builds" className="c-logo" />
-          <div className="c-links">
-            <a href="/work">Work</a><a href="#services">Services</a><a href="/blog">Blog</a><a href="/free-audit">Free review</a>
-          </div>
-          <a className="c-btn c-btn-yellow" href="/start">Start a project</a>
-        </header>
+        <StudioHeader />
 
         <p className="c-kicker"><span>(Shopify Partner)</span></p>
         <h1 className="c-h1">Stores<br />that sell.</h1>
@@ -80,6 +75,9 @@ export default function Home() {
             <span className="c-tag-hole" />
             Top Rated<br />on Upwork
           </div>
+        </div>
+        <div className="c-hero-tools">
+          <StudioLogos ids={['shopify', 'shoppay', 'razorpay', 'klaviyo', 'judgeme', 'meta', 'whatsapp', 'googleanalytics']} label="The stores we build run on" />
         </div>
         <ReceiptEdge fill="#FAF4DF" />
       </section>
@@ -119,7 +117,10 @@ export default function Home() {
               <summary><span className="c-svc-n">+ {s.n}</span><span className="c-svc-name">{s.name}</span></summary>
               <div className="c-svc-body">
                 <ul>{s.items.map(i => <li key={i}>{i}</li>)}</ul>
-                <a className="c-btn c-btn-yellow" href="/start">Start a project</a>
+                <div className="c-svc-ctas">
+                  <a className="c-btn c-btn-yellow" href={`/services/${SVC_SLUG[s.n]}`}>How it works →</a>
+                  <a className="c-svc-start" href="/start">Start a project</a>
+                </div>
               </div>
             </details>
           ))}
@@ -162,18 +163,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER — green, giant wordmark */}
-      <footer className="c-foot">
-        <p className="c-foot-ask">Got a store that should sell more?</p>
-        <a className="c-btn c-btn-yellow c-btn-big" href="/start">Start a project →</a>
-        <p className="c-foot-raahi">Rachna Builds is the Shopify studio of <a href="https://raahilabs.com" target="_blank" rel="noopener noreferrer">RaahiLabs</a>.</p>
-        <div className="c-foot-links">
-          <a href="/work">Work</a><a href="/contact">Contact</a><a href="/blog">Blog</a><a href="/tools">Free tools</a><a href="/free-audit">Free store review</a><a href="/privacy">Privacy</a>
-          <a href={UPWORK} target="_blank" rel="noopener noreferrer">Upwork</a>
-        </div>
-        <p className="c-giant">Rachna Builds<span>.</span></p>
-      </footer>
-      <LiveTiles fonts={`${heading.variable} ${body.variable}`} />
+      <StudioFooter />
+      <LiveTiles />
     </div>
   );
 }

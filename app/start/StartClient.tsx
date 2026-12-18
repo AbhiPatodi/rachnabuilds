@@ -114,10 +114,15 @@ export default function StartClient() {
       `}</style>
 
       <div className="start-wrap">
-        <nav className="start-nav">
-          <Link href="/" className="start-logo">RB</Link>
-          <Link href="/" className="start-nav-back">← Back to site</Link>
-        </nav>
+        <div className="c-root c-navband">
+          <header className="c-top">
+            <Link href="/" aria-label="Rachna Builds home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/branding/rachna-builds-wordmark-white.svg" alt="Rachna Builds" className="c-logo" />
+            </Link>
+            <Link href="/" className="c-back">← Back to site</Link>
+          </header>
+        </div>
 
         <div className="start-body">
           {step === 'done' ? (

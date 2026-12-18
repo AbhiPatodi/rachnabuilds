@@ -1,0 +1,74 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../../components/studio/Shell';
+import { StoreCard } from '../../components/studio/StoreCard';
+import { services, getService } from '@/content/services';
+import { getStore } from '@/content/work/stores';
+
+export function generateStaticParams() {
+  return services.map(s => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const s = getService(slug);
+  if (!s) return {};
+  return { title: s.title, description: s.description, alternates: { canonical: `https://rachnabuilds.com/services/${s.slug}` } };
+}
+
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const s = getService(slug);
+  if (!s) notFound();
+  const proof = s.proof.map(p => getStore(p)).filter(st => st?.story);
+  const others = services.filter(o => o.slug !== s.slug);
+
+  return (
+    <StudioRoot flag={false}>
+      <section className="c-hero c-pagehero">
+        <StudioHeader />
+        <p className="c-kicker"><span>(Service +{s.n})</span></p>
+        <h1 className="c-h1">{s.name}</h1>
+        <p className="c-pagehero-sub">{s.intro}</p>
+        <ReceiptEdge fill="#FAF4DF" />
+      </section>
+
+      <div className="c-story">
+        <article className="c-story-text">
+          <section style={{ padding: 0 }}>
+            <h2>Who it is for</h2>
+            <ul>{s.forWho.map(f => <li key={f}>{f}</li>)}</ul>
+          </section>
+          <section style={{ padding: 0 }}>
+            <h2>What is included</h2>
+            {s.includes.map(i => (<div key={i.h} className="c-inc"><h3>{i.h}</h3><p>{i.p}</p></div>))}
+          </section>
+          <section style={{ padding: 0 }}>
+            <h2>How it works</h2>
+            <ol className="c-steps">{s.steps.map(st => <li key={st.h}><b>{st.h}.</b> {st.p}</li>)}</ol>
+          </section>
+          <section style={{ padding: 0 }}>
+            <h2>Questions</h2>
+            <div className="c-faq-list">
+              {s.faq.map(f => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+            </div>
+          </section>
+          <p style={{ marginTop: 36 }}><a className="c-btn c-btn-yellow c-btn-big" href="/start">Start a project →</a></p>
+        </article>
+        <aside className="c-story-side">
+          <p className="c-label">Stores where we did this</p>
+          {proof.map(st => <StoreCard key={st!.slug} s={st!} />)}
+        </aside>
+      </div>
+
+      <section className="c-svc-more">
+        <p className="c-label">Other services</p>
+        <div className="c-svc-more-row">
+          {others.map(o => <a key={o.slug} className="c-btn c-btn-dark" href={`/services/${o.slug}`}>{o.name} →</a>)}
+        </div>
+      </section>
+
+      <StudioFooter />
+    </StudioRoot>
+  );
+}
