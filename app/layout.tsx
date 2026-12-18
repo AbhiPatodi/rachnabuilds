@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://rachnabuilds.com'),
   title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
   description:
-    "Rachna Jain — Shopify conversion optimization specialist & store developer. I turn underperforming stores into 2%+ converting storefronts, and build new ones that convert from day one. 50+ stores, 4+ years.",
+    "Rachna Jain — Shopify conversion optimization specialist & store developer. I fix underperforming stores and build new ones made to convert from day one. 50+ stores, 4+ years.",
   keywords: [
     'Shopify conversion optimization', 'Shopify CRO specialist', 'Shopify conversion rate',
     'Shopify developer', 'Shopify expert', 'Shopify store build',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
     description:
-      "Shopify stores that convert — built, fixed, and scaled. 2%+ converting storefronts for D2C brands. 50+ stores, 4+ years.",
+      "Shopify stores that convert — built, fixed, and scaled, for D2C brands. 50+ stores, 4+ years.",
     url: "https://rachnabuilds.com",
     siteName: "Rachna Builds",
     type: "website",
@@ -87,7 +87,7 @@ export default function RootLayout({
                 "url": "https://rachnabuilds.com",
                 "image": "https://rachnabuilds.com/og-image.png",
                 "jobTitle": "Shopify Conversion Optimization Specialist & E-Commerce Developer",
-                "description": "Shopify conversion optimization specialist and store developer with 4+ years experience and 50+ stores launched. Turns underperforming stores into 2%+ converting storefronts.",
+                "description": "Shopify conversion optimization specialist and store developer with 4+ years experience and 50+ stores launched.",
                 "sameAs": [
                   "https://www.linkedin.com/in/rachna-jain-a2150110b",
                   "https://www.instagram.com/rachnabuilds"

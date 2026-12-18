@@ -7,33 +7,23 @@ import './v2-home.css';
    DATA
    ============================================================ */
 /* Pexels image/video URLs */
-const PEXELS_VIDEO = 'https://videos.pexels.com/video-files/5981981/5981981-sd_640_338_25fps.mp4';
+
+/* Real client reviews, copied word for word from Rachna's public Upwork
+   profile (5.0 jobs with written feedback). Source: RaahiLabs project
+   lib/testimonials.ts + lib/reviews-more.json, collected 20 Nov 2026 with a
+   proof screenshot per review (~/Desktop/raahi-testimonials). "…" marks a cut.
+   Never reword. No client names unless the client agreed. */
+const UPWORK_PROFILE = 'https://www.upwork.com/freelancers/~01806f752cdfa1ed0e';
 
 const testimonials = [
-  {
-    logo: 'Welevate Club',
-    quote: 'Their project management was outstanding. Rachna delivered our Shopify store in under a week — pixel-perfect and blazing fast. Our conversion rate went up 30% in the first month.',
-    name: 'Sarah M.',
-    company: 'Welevate Club',
-    photo: 'https://images.pexels.com/photos/26728098/pexels-photo-26728098.jpeg?auto=compress&cs=tinysrgb&h=630&w=1200',
-    platform: 'Shopify',
-  },
-  {
-    logo: 'MywaveX',
-    quote: 'Migrated our entire WooCommerce store to Shopify without losing a single product or SEO ranking. Incredible attention to detail and constant communication throughout.',
-    name: 'James K.',
-    company: 'MywaveX',
-    photo: 'https://images.pexels.com/photos/6077664/pexels-photo-6077664.jpeg?auto=compress&cs=tinysrgb&h=630&w=1200',
-    platform: 'Upwork',
-  },
-  {
-    logo: 'Halo Coffee',
-    quote: 'Rachna optimised our PageSpeed from 42 to 96 and set up our Klaviyo flows. Revenue from email alone jumped ₹3L in 60 days. Genuinely transformative work.',
-    name: 'Priya S.',
-    company: 'Halo Coffee',
-    photo: 'https://images.pexels.com/photos/8560313/pexels-photo-8560313.jpeg?auto=compress&cs=tinysrgb&h=630&w=1200',
-    platform: 'Clutch',
-  },
+  { quote: "I've worked with several developers in the past, and I can confidently say that Rachna is one of the best I've ever worked with. Highly recommended!", job: 'Shopify home and product pages', country: 'Netherlands' },
+  { quote: 'I would highly recommend Rachna, she was highly responsive, knowledgeable on shopify and sorted my website!', job: 'Complete Shopify website', country: 'Australia' },
+  { quote: "After having unsuccessful Upwork relationships in the past, working with Rachna was a dream. … someone in my corner who isn't just ticking through the tasks but cares about the holistic project and my success.", job: 'Website transfer and backend audit', country: 'United States' },
+  { quote: 'It is a pleasure working with Rachna! We have been looking for a custom Shopify developer for a while, and tried multiple collaborations, but nothing came close to working with Rachna. …', job: 'Custom Shopify development', country: 'Netherlands' },
+  { quote: 'Rachna is great communicator who is able to work quickly and efficiently. She is willing to quickly pivot on projects when the timeline is short.', job: 'Shopify setup for a national food brand', country: 'Canada' },
+  { quote: "Rachna sorted out the issue with my Shopify within a day. I'm so grateful to her! She was always professional and easy to communicate with.", job: 'Shopify and Printify fix', country: 'South Africa' },
+  { quote: 'Rachna helped with last minute Shopify updates and changes to help us go live. She is quick, detail oriented and listens well for instructions. I will be working with her on future projects.', job: 'Shopify final touches and go-live' },
+  { quote: 'Project deadlines were met ahead of schedule, exceeding expectations. I will definitely be working with Rachna again.', job: 'Shopify design, web and mobile', country: 'Canada' },
 ];
 
 // Success-stories marquee cards. `img` is a real screenshot of the live
@@ -56,23 +46,17 @@ const portfolioProjects: PortfolioProject[] = [
 ];
 
 const marqueeItems = [
-  'Shopify Expert', 'Custom Themes', 'Migrations', 'Speed Optimisation',
+  'Shopify Partner', 'Custom Themes', 'Migrations', 'Speed Optimisation',
   'Shopify Plus', 'CRO Specialist', 'Klaviyo', 'Figma to Code', 'Mobile-First', 'Liquid Dev',
 ];
 
 const clients = [
-  { name: 'Welevate Club', top: '12%', left: '4%' },
-  { name: 'MywaveX', top: '8%', left: '38%' },
-  { name: 'Halo Coffee', top: '6%', left: '66%' },
-  { name: 'Oh Little Wren', top: '34%', left: '2%' },
-  { name: 'Galatea', top: '38%', left: '44%' },
-  { name: 'Revoo Concept', top: '32%', left: '62%' },
-  { name: 'Bloom & Co.', top: '60%', left: '8%' },
-  { name: 'NativeSkins', top: '62%', left: '40%' },
-  { name: 'Arcadia Home', top: '58%', left: '68%' },
-  { name: 'CloudKart', top: '84%', left: '6%' },
-  { name: 'LuminaFit', top: '80%', left: '46%' },
-  { name: 'Craftfolk', top: '82%', left: '70%' },
+  { name: 'Welevate Club', top: '14%', left: '4%' },
+  { name: 'MywaveX', top: '14%', left: '52%' },
+  { name: 'Halo Coffee', top: '44%', left: '14%' },
+  { name: 'Oh Little Wren', top: '44%', left: '56%' },
+  { name: 'Galatea', top: '74%', left: '6%' },
+  { name: 'Revoo Concept', top: '74%', left: '46%' },
 ];
 
 /* ============================================================
@@ -136,7 +120,6 @@ export default function HomeV2Client() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [playingVideo, setPlayingVideo] = useState<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -229,7 +212,7 @@ export default function HomeV2Client() {
           <div className="reveal">
             <div className="hero-badge">
               <span className="hero-badge-dot" />
-              Certified Shopify Expert · Available for New Projects
+              Shopify Partner · Available for New Projects
             </div>
           </div>
 
@@ -296,8 +279,8 @@ export default function HomeV2Client() {
           {[
             { num: '50+', label: 'Shopify Stores Built' },
             { num: '4+', label: 'Years Experience' },
-            { num: '12+', label: 'Countries Served' },
-            { num: '5.0 ★', label: 'Upwork Rating' },
+            { num: '10+', label: 'Countries Served' },
+            { num: '100%', label: 'Job Success on Upwork' },
           ].map((stat, i) => (
             <div className="hero-stat" key={i}>
               <div className="hero-stat-inner">
@@ -326,15 +309,15 @@ export default function HomeV2Client() {
       <section className="join-section" id="about">
         <div className="join-inner">
           <div className="join-text-block">
-            <p className="join-label reveal">Certified Shopify Expert</p>
+            <p className="join-label reveal">Shopify Partner</p>
             <h2 className="join-headline reveal reveal-delay-1">
               Traffic isn&apos;t the problem.<br />
               <em>Conversion is.</em>
             </h2>
             <p className="join-sub reveal reveal-delay-2">
               Most founders keep paying for visitors their store can&apos;t convert.
-              I turn underperforming Shopify stores into 2%+ converting storefronts —
-              and build new ones that convert from day one. Partnering with D2C brands
+              I fix underperforming Shopify stores and build new ones
+              that are made to convert from day one. Partnering with D2C brands
               across the globe.
             </p>
             <p className="join-sub reveal reveal-delay-2" style={{ marginTop: 14 }}>
@@ -527,35 +510,35 @@ export default function HomeV2Client() {
           <div className="proof-partner-badge reveal">
             <div className="proof-partner-icon">S</div>
             <div className="proof-partner-text">
-              <p className="proof-partner-label">Verified Partner</p>
-              <p className="proof-partner-name">Shopify Expert</p>
+              <p className="proof-partner-label">Shopify Partner</p>
+              <p className="proof-partner-name">Top Rated on Upwork · 100% Job Success</p>
             </div>
           </div>
           <h3 className="proof-headline reveal reveal-delay-1">
-            Highest-rated across every major platform
+            Rated by real clients on Upwork
           </h3>
           <div className="proof-cards">
-            <div className="proof-card reveal reveal-delay-1">
-              <div className="proof-card-emoji">⭐</div>
+            <a className="proof-card reveal reveal-delay-1" href={UPWORK_PROFILE} target="_blank" rel="noopener noreferrer">
+              <div className="proof-card-emoji">✓</div>
               <div>
-                <p className="proof-card-main">Highest-rated · 5/5 Star</p>
-                <p className="proof-card-sub">Verified Shopify Expert</p>
+                <p className="proof-card-main">100% Job Success</p>
+                <p className="proof-card-sub">Upwork profile ↗</p>
               </div>
-            </div>
-            <div className="proof-card reveal reveal-delay-2">
+            </a>
+            <a className="proof-card reveal reveal-delay-2" href={UPWORK_PROFILE} target="_blank" rel="noopener noreferrer">
               <div className="proof-card-emoji">🏆</div>
               <div>
-                <p className="proof-card-main">Top Rated · 100% JSS</p>
-                <p className="proof-card-sub">Upwork Verified · 100+ Reviews</p>
+                <p className="proof-card-main">Top Rated</p>
+                <p className="proof-card-sub">Upwork profile ↗</p>
               </div>
-            </div>
-            <div className="proof-card reveal reveal-delay-3">
-              <div className="proof-card-emoji">🥇</div>
+            </a>
+            <a className="proof-card reveal reveal-delay-3" href={UPWORK_PROFILE} target="_blank" rel="noopener noreferrer">
+              <div className="proof-card-emoji">🛍</div>
               <div>
-                <p className="proof-card-main">Perfect 5.0 Score</p>
-                <p className="proof-card-sub">Clutch · Verified Client Reviews</p>
+                <p className="proof-card-main">58 jobs on Upwork</p>
+                <p className="proof-card-sub">Shopify and website work ↗</p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -565,61 +548,25 @@ export default function HomeV2Client() {
       ==================================================== */}
       <section className="testimonials-section">
         <div className="testimonials-header">
-          <p className="section-label reveal">Client Love</p>
+          <p className="section-label reveal">Client reviews</p>
           <h2 className="section-title reveal reveal-delay-1">
-            Here is What Our Clients<br />Say About Us
+            What clients wrote<br />on Upwork
           </h2>
         </div>
 
-        {testimonials.map((t, i) => (
-          <div
-            className="testimonial-item"
-            key={i}
-            style={i % 2 === 1 ? { direction: 'rtl' } : {}}
-          >
-            {/* Quote side */}
-            <div style={i % 2 === 1 ? { direction: 'ltr' } : {}}>
-              <span className="testimonial-logo reveal">{t.logo}</span>
-              <p className="testimonial-quote-big reveal reveal-delay-1">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <p className="testimonial-source reveal reveal-delay-2">
-                <strong>{t.name}</strong> · {t.company}
-              </p>
-            </div>
-            {/* Video thumbnail side */}
-            <div
-              className="testimonial-video-wrap reveal reveal-delay-1"
-              style={i % 2 === 1 ? { direction: 'ltr' } : {}}
-            >
-              {playingVideo === i ? (
-                <video
-                  src={PEXELS_VIDEO}
-                  autoPlay
-                  controls
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 2 }}
-                />
-              ) : (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="testimonial-video-bg" src={t.photo} alt={t.name} />
-                  <div className="testimonial-video-overlay" />
-                  <div className="testimonial-video-name">{t.name} · {t.company}</div>
-                  <button
-                    className="testimonial-play"
-                    aria-label="Play testimonial"
-                    onClick={() => setPlayingVideo(i)}
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path d="M5 3l14 9-14 9V3z" />
-                    </svg>
-                  </button>
-                  <span className="testimonial-platform">{t.platform}</span>
-                </>
-              )}
-            </div>
-          </div>
-        ))}
+        <div className="review-grid">
+          {testimonials.map((t, i) => (
+            <figure className="review-card reveal" key={i}>
+              <blockquote className="review-quote">&ldquo;{t.quote}&rdquo;</blockquote>
+              <figcaption className="review-meta">
+                <span className="review-job">{t.job}{t.country ? ` · ${t.country}` : ''}</span>
+                <a className="review-verified" href={UPWORK_PROFILE} target="_blank" rel="noopener noreferrer">
+                  Verified on Upwork ↗
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* ====================================================
@@ -630,7 +577,7 @@ export default function HomeV2Client() {
           <div className="logos-card-left">
             <p className="logos-card-label">Trusted by</p>
             <h3 className="logos-card-title">
-              Brands from<br />12+ Countries
+              Brands from<br />10+ Countries
             </h3>
           </div>
           <div className="logos-grid">
@@ -660,9 +607,8 @@ export default function HomeV2Client() {
           </div>
           <div className="stats-grid">
             <StatItem value={50} suffix="+" label="Shopify Stores Built" />
-            <StatItem value={7} suffix=" Days" label="Average Build Time" />
-            <StatItem value={12} suffix="+" label="Countries Served" />
-            <StatItem value={90} suffix="+" label="PageSpeed Score" />
+            <StatItem value={10} suffix="+" label="Countries Served" />
+            <StatItem value={100} suffix="%" label="Job Success on Upwork" />
           </div>
         </div>
       </section>
@@ -722,24 +668,19 @@ export default function HomeV2Client() {
           <div className="awards-header">
             <p className="awards-label reveal">Recognition</p>
             <h2 className="awards-title reveal reveal-delay-1">
-              Awards &amp; Certification
+              Shopify Partner &amp; Upwork
             </h2>
           </div>
           <div className="awards-grid">
             <div className="award-card reveal">
               <div className="award-icon">🛍</div>
-              <h3 className="award-name">Certified Shopify Expert</h3>
-              <p className="award-desc">In-house Certified Shopify Professional with development, migration, and optimisation expertise. Perfect 5.0 rating on Shopify.</p>
+              <h3 className="award-name">Shopify Partner</h3>
+              <p className="award-desc">Rachna works through her own Shopify Partner account: store builds, migrations and speed work.</p>
             </div>
             <div className="award-card reveal reveal-delay-1">
               <div className="award-icon">⭐</div>
               <h3 className="award-name">Recognised by Upwork</h3>
-              <p className="award-desc">Top Rated freelancer with 100% Job Success Score. Trusted by 100+ clients across India, UK, US, Australia, and Europe.</p>
-            </div>
-            <div className="award-card reveal reveal-delay-2">
-              <div className="award-icon">🏅</div>
-              <h3 className="award-name">Verified by Clients</h3>
-              <p className="award-desc">Every review earned. 5.0 score across Clutch and Shopify — backed by real brands, real results, and measurable growth.</p>
+              <p className="award-desc">Top Rated freelancer with a 100% Job Success Score on Upwork, with clients across India, the UK, the US, Australia and Europe.</p>
             </div>
           </div>
         </div>
@@ -780,7 +721,7 @@ export default function HomeV2Client() {
         <div className="footer-inner">
           <div>
             <p className="footer-logo"><img src="/branding/rachna-builds-wordmark-on-dark.svg" alt="Rachna Builds" style={{ height: 20, width: 'auto', display: 'block' }} /></p>
-            <p className="footer-tagline">Certified Shopify Expert &amp; E-Commerce Developer. Custom stores, migrations, and speed optimisation.</p>
+            <p className="footer-tagline">Shopify Partner &amp; e-commerce developer. Custom stores, migrations, and speed optimisation.</p>
             <div className="footer-contact">
               <a href="mailto:hello@rachnabuilds.com">hello@rachnabuilds.com</a>
               <a href="https://wa.me/919404643510" target="_blank" rel="noopener noreferrer">WhatsApp</a>
