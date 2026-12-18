@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
     const res = await fetch(psiUrl, { next: { revalidate: 0 } });
     if (!res.ok) {
       if (res.status === 429) {
-        return NextResponse.json({ error: 'Rate limit reached. Please wait a minute and try again, or add a Google API key.' }, { status: 429 });
+        return NextResponse.json({ error: 'Google\'s speed test is busy right now. Please try again in a minute.' }, { status: 429 });
       }
       const err = await res.json().catch(() => ({}));
       return NextResponse.json({ error: err?.error?.message || 'PageSpeed API error' }, { status: 502 });

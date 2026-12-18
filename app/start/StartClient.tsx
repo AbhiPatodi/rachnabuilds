@@ -3,24 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
+// The 4 services on the site. `value` keeps the portal's existing project
+// types (lib/portal-config); `service` is the name the visitor picked.
 const CLIENT_TYPES = [
-  { value: 'new_build',             label: 'New Build',              desc: 'Brand new website from scratch' },
-  { value: 'existing_optimisation', label: 'Optimisation',           desc: 'Improve an existing site' },
-  { value: 'audit_only',            label: 'Audit / Review',         desc: 'Detailed report & action plan' },
-  { value: 'landing_page',          label: 'Landing Page',           desc: 'Single high-converting page' },
-  { value: 'retainer',              label: 'Monthly Retainer',       desc: 'Ongoing support & updates' },
-  { value: 'migration',             label: 'Platform Migration',     desc: 'Move to a new platform' },
+  { key: 'new',   value: 'new_build',             service: 'New Shopify store',              label: 'New Shopify store',  desc: 'A store built around your products' },
+  { key: 'fix',   value: 'existing_optimisation', service: 'Fix a store that does not sell', label: 'Fix my store',       desc: 'It gets visits but not enough orders' },
+  { key: 'move',  value: 'migration',             service: 'Move to Shopify',                label: 'Move to Shopify',    desc: 'From another platform, without losing products or links' },
+  { key: 'speed', value: 'existing_optimisation', service: 'Speed work',                     label: 'Speed work',         desc: 'A faster store on phones' },
 ];
 
-const PLATFORMS = [
-  { value: 'shopify',     label: 'Shopify' },
-  { value: 'wordpress',   label: 'WordPress' },
-  { value: 'woocommerce', label: 'WooCommerce' },
-  { value: 'webflow',     label: 'Webflow' },
-  { value: 'custom',      label: 'Custom / Other' },
-];
-
-const NEEDS_PLATFORM = ['new_build', 'existing_optimisation', 'landing_page', 'migration', 'retainer'];
+const MOVE_FROM = ['WooCommerce', 'WordPress', 'Wix', 'Squarespace', 'Etsy', 'Something else'];
 
 export default function StartClient() {
   const [step, setStep] = useState<'form' | 'done'>('form');
@@ -34,21 +26,30 @@ export default function StartClient() {
     businessName: '',
     website: '',
     clientType: '',
-    platform: '',
+    choice: '',
+    moveFrom: '',
     message: '',
   });
 
   function set(key: string, val: string) {
     setForm(f => ({ ...f, [key]: val }));
-    if (key === 'clientType') setForm(f => ({ ...f, clientType: val, platform: '' }));
   }
 
-  const showPlatform = NEEDS_PLATFORM.includes(form.clientType);
+  function choose(key: string) {
+    const t = CLIENT_TYPES.find(c => c.key === key)!;
+    setForm(f => ({ ...f, choice: key, clientType: t.value, moveFrom: key === 'move' ? f.moveFrom : '' }));
+  }
+
+  const picked = CLIENT_TYPES.find(c => c.key === form.choice);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.clientType) {
+    if (!form.name.trim() || !form.email.trim() || !form.choice) {
       setError('Please fill in your name, email, and what you need.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError('Please check your email address.');
       return;
     }
     setError('');
@@ -57,7 +58,16 @@ export default function StartClient() {
       const res = await fetch('/api/onboarding', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name, email: form.email, phone: form.phone, businessName: form.businessName, website: form.website,
+          clientType: form.clientType,
+          platform: 'shopify',
+          message: [
+            picked ? `Service: ${picked.service}` : '',
+            form.moveFrom ? `Moving from: ${form.moveFrom}` : '',
+            form.message.trim(),
+          ].filter(Boolean).join('\n'),
+        }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || 'Something went wrong.'); return; }
@@ -142,7 +152,7 @@ export default function StartClient() {
                 Fill in the brief below. I&apos;ll review it and send you portal access within 24 hours.
               </p>
 
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} noValidate>
                 {/* Name + Email */}
                 <div className="start-row-2">
                   <div>
@@ -179,11 +189,11 @@ export default function StartClient() {
                   <div className="start-type-grid" role="group" aria-labelledby="start-need-label">
                     {CLIENT_TYPES.map(t => (
                       <button
-                        key={t.value}
+                        key={t.key}
                         type="button"
-                        aria-pressed={form.clientType === t.value}
-                        className={`start-type-btn${form.clientType === t.value ? ' selected' : ''}`}
-                        onClick={() => set('clientType', t.value)}
+                        aria-pressed={form.choice === t.key}
+                        className={`start-type-btn${form.choice === t.key ? ' selected' : ''}`}
+                        onClick={() => choose(t.key)}
                       >
                         <div className="start-type-name">{t.label}</div>
                         <div className="start-type-desc">{t.desc}</div>
@@ -192,20 +202,20 @@ export default function StartClient() {
                   </div>
                 </div>
 
-                {/* Platform (conditional) */}
-                {showPlatform && (
+                {/* Where they are moving from */}
+                {form.choice === 'move' && (
                   <div className="start-row">
-                    <span className="start-label" id="start-platform-label">Platform</span>
+                    <span className="start-label" id="start-platform-label">Moving from</span>
                     <div className="start-platform-grid" role="group" aria-labelledby="start-platform-label">
-                      {PLATFORMS.map(p => (
+                      {MOVE_FROM.map(p => (
                         <button
-                          key={p.value}
+                          key={p}
                           type="button"
-                          aria-pressed={form.platform === p.value}
-                          className={`start-platform-btn${form.platform === p.value ? ' selected' : ''}`}
-                          onClick={() => set('platform', p.value)}
+                          aria-pressed={form.moveFrom === p}
+                          className={`start-platform-btn${form.moveFrom === p ? ' selected' : ''}`}
+                          onClick={() => set('moveFrom', p)}
                         >
-                          {p.label}
+                          {p}
                         </button>
                       ))}
                     </div>

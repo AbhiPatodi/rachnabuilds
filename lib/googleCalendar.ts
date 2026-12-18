@@ -76,7 +76,11 @@ export async function getAuthedClient() {
 
 /** Send an HTML email via the Gmail API using the connected Google account. */
 export async function sendViaGmail(to: string, subject: string, html: string): Promise<{ ok: boolean; reason?: string }> {
-  const auth = await getAuthedClient();
+  let auth;
+  try { auth = await getAuthedClient(); } catch (err) {
+    console.error('[email] Gmail not configured:', err);
+    return { ok: false, reason: 'not configured' };
+  }
   if (!auth) {
     console.log(`[email] Google account not connected — skipping email to ${to} | subject: ${subject}`);
     return { ok: false, reason: 'not connected' };

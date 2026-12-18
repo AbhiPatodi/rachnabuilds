@@ -17,7 +17,10 @@ export default function FreeAuditClient({ children }: { children?: ReactNode }) 
   const [form, setForm] = useState({ name: '', email: '', storeUrl: '', revenue: '' });
   // Prefill from the exit-intent popup (?email=)
   useEffect(() => {
-    const e = new URLSearchParams(window.location.search).get('email');
+    const q = new URLSearchParams(window.location.search);
+    const n = q.get('name');
+    if (n && n.trim()) setForm((f) => ({ ...f, name: n.trim().slice(0, 120) }));
+    const e = q.get('email');
     if (e && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) setForm((f) => ({ ...f, email: e.slice(0, 200) }));
   }, []);
   const [loading, setLoading] = useState(false);
@@ -117,7 +120,7 @@ export default function FreeAuditClient({ children }: { children?: ReactNode }) 
 
             <div className="tool-field">
               <label htmlFor="audit-store">Store URL * <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>(Shopify or WordPress)</span></label>
-              <input id="audit-store" name="storeUrl" autoComplete="url" type="url" placeholder="https://yourstore.com" required value={form.storeUrl} onChange={e => set('storeUrl', e.target.value)} />
+              <input id="audit-store" name="storeUrl" autoComplete="url" type="text" inputMode="url" autoCapitalize="none" spellCheck={false} placeholder="yourstore.com" required value={form.storeUrl} onChange={e => set('storeUrl', e.target.value)} />
             </div>
 
             <div className="tool-field">

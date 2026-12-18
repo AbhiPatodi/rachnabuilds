@@ -413,12 +413,11 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
                     <label htmlFor="service">Service interested in</label>
                     <select id="service" name="service" value={formData.service} onChange={handleChange}>
                       <option value="">Select a service…</option>
-                      <option value="Shopify Development">Shopify Development</option>
-                      <option value="WordPress/WooCommerce">WordPress / WooCommerce</option>
-                      <option value="Webflow">Webflow</option>
-                      <option value="Speed Optimization">Speed Optimization</option>
-                      <option value="Email Marketing (Klaviyo)">Email Marketing (Klaviyo)</option>
-                      <option value="Other">Other</option>
+                      <option value="New Shopify store">New Shopify store</option>
+                      <option value="Fix a store that does not sell">Fix a store that does not sell</option>
+                      <option value="Move to Shopify">Move to Shopify</option>
+                      <option value="Speed work">Speed work</option>
+                      <option value="Something else">Something else</option>
                     </select>
                   </div>
                 </div>

@@ -85,7 +85,7 @@ export function ExitIntentPopup() {
     // The audit needs a store URL, which this tiny form doesn't collect —
     // hand off to the real free-audit flow (email prefilled) so a job runs.
     setLoading(true)
-    window.location.href = `/free-audit?email=${encodeURIComponent(email)}`
+    window.location.href = `/free-audit?email=${encodeURIComponent(email)}${name.trim() ? `&name=${encodeURIComponent(name.trim())}` : ''}`
   }
 
   if (!visible) return null
