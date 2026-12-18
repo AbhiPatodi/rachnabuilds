@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#0B0F1A"/>
-  <g transform="translate(160, 128)" fill="#06D6A0">
-    <rect width="55" height="360"/>
-    <rect width="210" height="55"/>
-    <path d="M210 0Q320 0 320 80Q320 160 210 160" stroke="#06D6A0" stroke-width="55" fill="none"/>
-    <rect y="135" width="190" height="55"/>
-    <path d="M180 190L320 360" stroke="#06D6A0" stroke-width="55" stroke-linecap="square"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 926 926" role="img" aria-label="Rachna Builds">
+<rect width="926" height="926" rx="200" fill="#204C39"/>
+<g transform="translate(463 463) scale(0.78) translate(-475.5 -469)">
+<path fill="#FAF4DF" d="M115.0 811.5V114.5H345.0Q430.0 114.5 482.0 139.0Q534.0 163.5 558.5 209.0Q583.0 254.5 583.0 316.5Q583.0 412.5 528.5 465.0Q474.0 517.5 373.0 523.5Q350.0 524.5 326.0 524.5Q302.0 524.5 285.0 524.5H244.0V811.5ZM494.0 811.5 319.0 509.5 451.0 493.5 643.0 811.5ZM244.0 408.5H332.0Q365.0 408.5 392.5 401.0Q420.0 393.5 437.0 374.0Q454.0 354.5 454.0 318.5Q454.0 281.5 437.0 262.5Q420.0 243.5 392.5 237.0Q365.0 230.5 332.0 230.5H244.0Z"/>
+<path fill="#FBDA26" d="M680.12 823.38V667.62H835.88V823.38Z"/>
+</g>
 </svg>

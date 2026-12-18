@@ -5,6 +5,7 @@ import { studioFonts } from "./components/studio/fonts";
 import { AnalyticsScripts } from "./components/AnalyticsScripts";
 import { TawkChat } from "./components/TawkChat";
 import { ExitIntentPopup } from "./components/ExitIntentPopup";
+import { WhatsAppFloat } from "./components/WhatsAppFloat";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { FoundVia } from "./components/FoundVia";
 
@@ -142,6 +143,7 @@ export default function RootLayout({
           <AnalyticsScripts />
           <TawkChat />
           <ExitIntentPopup />
+          <WhatsAppFloat />
           <FoundVia />
         </ThemeProvider>
       </body>

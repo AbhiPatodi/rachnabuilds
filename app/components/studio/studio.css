@@ -292,3 +292,10 @@ html:has(.c-navband) .post-container{padding-top:48px}
 .c-story-text > section + section{margin-top:52px}
 .c-story-text ul,.c-story-text ol{margin:0 0 14px}
 .c-story-text li{margin-bottom:6px}
+
+/* floating WhatsApp button (public pages) */
+.wa-float{white-space:nowrap;width:max-content;position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#03200C;border:2px solid #03200C;border-radius:999px;padding:10px 18px 10px 12px;font:700 15px/1 var(--c-body),system-ui,sans-serif;box-shadow:3px 3px 0 #03200C;transition:transform .15s,box-shadow .15s;text-decoration:none}
+.wa-float:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #03200C}
+.wa-float i{flex:0 0 26px;width:26px;height:26px;background:#03200C;-webkit-mask:url(/logos/whatsapp.svg) center/contain no-repeat;mask:url(/logos/whatsapp.svg) center/contain no-repeat}
+@media (max-width:600px){.wa-float{padding:12px}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{.wa-float{display:none}}
