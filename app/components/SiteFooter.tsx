@@ -14,7 +14,7 @@ export default function SiteFooter() {
             <a href="/work">Work</a>
             <a href="/#services">Services</a>
             <a href="/blog">Blog</a>
-            <a href="/#contact">Contact</a>
+            <a href="/contact">Contact</a>
           </div>
           <div className="foot-socials">
             <a href="https://linkedin.com/in/rachna-jain-a2150110b" target="_blank" rel="noopener" aria-label="LinkedIn">

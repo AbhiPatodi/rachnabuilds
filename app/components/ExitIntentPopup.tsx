@@ -93,7 +93,7 @@ export function ExitIntentPopup() {
   return (
     <div className="exit-overlay" onClick={() => setVisible(false)}>
       <div
-        className={`exit-popup${pathname?.startsWith('/work') || pathname?.startsWith('/concept') ? ' exit-studio' : ''}`}
+        className={`exit-popup${pathname === '/' || pathname?.startsWith('/work') ? ' exit-studio' : ''}`}
         role="dialog" aria-modal="true" aria-labelledby="exit-title"
         onClick={e => e.stopPropagation()}>
         <button className="exit-close" aria-label="Close" onClick={() => setVisible(false)}>✕</button>
