@@ -8,7 +8,7 @@ import { FoundVia } from "./components/FoundVia";
 
 // viewport-fit=cover lets env(safe-area-inset-*) resolve in the installed PWA,
 // so the admin bottom bar can sit above the iPhone home indicator.
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0B3D2E" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FBF8F1" };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rachnabuilds.com'),
@@ -61,7 +61,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Prevent flash: set theme before paint */}
-        <script dangerouslySetInnerHTML={{ __html: `try{const m=localStorage.getItem('rb_theme');const admin=location.pathname.startsWith('/admin');document.documentElement.setAttribute('data-theme',m==='light'||m==='dark'?m:(admin?'light':'dark'));}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{const m=localStorage.getItem('rb_theme');const a=location.pathname.indexOf('/admin')===0;document.documentElement.setAttribute('data-theme',a&&m==='dark'?'dark':'light');}catch(e){}` }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

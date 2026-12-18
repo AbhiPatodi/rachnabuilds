@@ -72,6 +72,13 @@ export function ExitIntentPopup() {
     }
   }, [pathname])
 
+  useEffect(() => {
+    if (!visible) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setVisible(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [visible])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email) return
@@ -85,8 +92,11 @@ export function ExitIntentPopup() {
 
   return (
     <div className="exit-overlay" onClick={() => setVisible(false)}>
-      <div className="exit-popup" onClick={e => e.stopPropagation()}>
-        <button className="exit-close" onClick={() => setVisible(false)}>✕</button>
+      <div
+        className={`exit-popup${pathname?.startsWith('/work') || pathname?.startsWith('/concept') ? ' exit-studio' : ''}`}
+        role="dialog" aria-modal="true" aria-labelledby="exit-title"
+        onClick={e => e.stopPropagation()}>
+        <button className="exit-close" aria-label="Close" onClick={() => setVisible(false)}>✕</button>
         {done ? (
           <div className="exit-done">
             <div className="exit-done-icon">🎉</div>
@@ -96,7 +106,7 @@ export function ExitIntentPopup() {
         ) : (
           <>
             <div className="exit-badge">FREE AUDIT</div>
-            <h3>Wait — before you go!</h3>
+            <h3 id="exit-title">Before you go</h3>
             <p>Get a <strong>free 15-minute Shopify store audit</strong> — we&apos;ll find the top 3 things killing your conversions.</p>
             <form onSubmit={handleSubmit} className="exit-form">
               <input

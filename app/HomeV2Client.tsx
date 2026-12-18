@@ -40,7 +40,6 @@ const portfolioProjects: PortfolioProject[] = [
   { name: 'Welevate Club', url: 'welevateclub.com', img: '/portfolio/welevateclub.jpg' },
   { name: 'Oh Little Wren', url: 'ohlittlewren.com', img: '/portfolio/ohlittlewren.jpg' },
   { name: 'Galatea', url: 'shop.galatea.com', img: '/portfolio/galatea.jpg' },
-  { name: 'MyWaveX', url: 'us.mywavex.com', img: '/portfolio/mywavex.jpg' },
   { name: 'Halo Coffee', url: 'halo.coffee', img: '/portfolio/halocoffee.jpg' },
   { name: 'Revoo Concept', url: 'revooconcept.com', img: '/portfolio/revooconcept.jpg' },
 ];
@@ -52,7 +51,6 @@ const marqueeItems = [
 
 const clients = [
   { name: 'Welevate Club', top: '14%', left: '4%' },
-  { name: 'MywaveX', top: '14%', left: '52%' },
   { name: 'Halo Coffee', top: '44%', left: '14%' },
   { name: 'Oh Little Wren', top: '44%', left: '56%' },
   { name: 'Galatea', top: '74%', left: '6%' },
@@ -164,7 +162,7 @@ export default function HomeV2Client() {
       <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
         <div className="nav-inner">
           <a href="#" className="nav-logo">
-            <img src="/branding/rachna-builds-wordmark-on-dark.svg" alt="Rachna Builds" style={{ height: 20, width: 'auto', display: 'block' }} />
+            <img src="/branding/rachna-builds-wordmark.svg" alt="Rachna Builds" style={{ height: 20, width: 'auto', display: 'block' }} />
           </a>
           <div className="nav-links">
             <a href="#work">Our Work</a>
@@ -625,7 +623,7 @@ export default function HomeV2Client() {
                 Success Stories<br />Worth Exploring
               </h2>
             </div>
-            <a href="#contact" className="btn-ghost reveal reveal-delay-2">View All Work →</a>
+            <a href="/work" className="btn-ghost reveal reveal-delay-2">View All Work →</a>
           </div>
 
           <div className="portfolio-watermark">Portfolio</div>
@@ -720,7 +718,7 @@ export default function HomeV2Client() {
       <footer className="footer">
         <div className="footer-inner">
           <div>
-            <p className="footer-logo"><img src="/branding/rachna-builds-wordmark-on-dark.svg" alt="Rachna Builds" style={{ height: 20, width: 'auto', display: 'block' }} /></p>
+            <p className="footer-logo"><img src="/branding/rachna-builds-wordmark.svg" alt="Rachna Builds" style={{ height: 20, width: 'auto', display: 'block' }} /></p>
             <p className="footer-tagline">Shopify Partner &amp; e-commerce developer. Custom stores, migrations, and speed optimisation.</p>
             <div className="footer-contact">
               <a href="mailto:hello@rachnabuilds.com">hello@rachnabuilds.com</a>
@@ -742,7 +740,7 @@ export default function HomeV2Client() {
           <div>
             <p className="footer-col-title">Pages</p>
             <ul className="footer-links">
-              <li><a href="#work">Portfolio</a></li>
+              <li><a href="/work">Portfolio</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#contact">Contact</a></li>
               <li><a href="/blog">Blog</a></li>

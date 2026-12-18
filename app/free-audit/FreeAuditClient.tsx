@@ -116,7 +116,7 @@ export default function FreeAuditClient({ children }: { children?: ReactNode }) 
             </div>
 
             <div className="tool-field">
-              <label htmlFor="audit-store">Store URL * <span style={{ opacity: 0.5, fontWeight: 400 }}>(Shopify or WordPress)</span></label>
+              <label htmlFor="audit-store">Store URL * <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>(Shopify or WordPress)</span></label>
               <input id="audit-store" name="storeUrl" autoComplete="url" type="url" placeholder="https://yourstore.com" required value={form.storeUrl} onChange={e => set('storeUrl', e.target.value)} />
             </div>
 

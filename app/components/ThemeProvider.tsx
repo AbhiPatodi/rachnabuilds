@@ -7,21 +7,21 @@ export type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'rb_theme';
 
 export function autoTheme(): Theme {
-  // Marketing site defaults to the dark forest brand; the admin defaults to light.
-  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) return 'light';
-  return 'dark';
+  // Light everywhere by default (18 Dec 2026). Visitors can still pick dark.
+  return 'light';
 }
 
 interface ThemeCtx { theme: Theme; mode: ThemeMode; toggle: () => void; }
-const ThemeCtx = createContext<ThemeCtx>({ theme: 'dark', mode: 'auto', toggle: () => {} });
+const ThemeCtx = createContext<ThemeCtx>({ theme: 'light', mode: 'auto', toggle: () => {} });
 export const useTheme = () => useContext(ThemeCtx);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>('auto');
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
 
   const apply = useCallback((m: ThemeMode) => {
-    const t = m === 'auto' ? autoTheme() : m;
+    // Public pages have one look (light, no switch). Only the admin keeps the dark option.
+    const t = !location.pathname.startsWith('/admin') ? 'light' : m === 'auto' ? autoTheme() : m;
     setTheme(t);
     document.documentElement.setAttribute('data-theme', t);
   }, []);
@@ -42,10 +42,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [mode, apply]);
 
   const toggle = useCallback(() => {
-    // Admin: plain light ↔ dark. Marketing site keeps the auto → light → dark cycle.
-    const inAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-    const next: ThemeMode = inAdmin ? (theme === 'light' ? 'dark' : 'light')
-      : mode === 'auto' ? 'light' : mode === 'light' ? 'dark' : 'auto';
+    // Plain light ↔ dark everywhere.
+    const next: ThemeMode = theme === 'light' ? 'dark' : 'light';
     setMode(next);
     localStorage.setItem(STORAGE_KEY, next);
     apply(next);

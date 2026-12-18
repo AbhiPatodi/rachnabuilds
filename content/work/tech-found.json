@@ -1,0 +1,387 @@
+{
+ "nuwa": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "loox",
+   "gorgias",
+   "meta",
+   "googleanalytics",
+   "googletagmanager",
+   "microsoftclarity",
+   "instagram"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "maestro",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "bancontact"
+  ]
+ },
+ "ynny": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "googleanalytics",
+   "microsoftclarity",
+   "shopifyinbox",
+   "instagram"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "unionpay",
+   "maestro",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay",
+   "klarna"
+  ]
+ },
+ "sage-and-veda": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "judgeme",
+   "meta",
+   "googleanalytics",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": []
+ },
+ "sinhali": {
+  "tech": [
+   "shopify",
+   "whatsapp",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": []
+ },
+ "labelina": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "meta",
+   "googleanalytics",
+   "microsoftclarity",
+   "instagram"
+  ],
+  "payments": []
+ },
+ "lokansh": {
+  "tech": [
+   "shopify",
+   "instagram"
+  ],
+  "payments": []
+ },
+ "anrib": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "meta",
+   "googleanalytics",
+   "microsoftclarity",
+   "whatsapp",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": []
+ },
+ "house-of-bling": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "whatsapp",
+   "instagram"
+  ],
+  "payments": []
+ },
+ "the-rising": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "googleanalytics",
+   "microsoftclarity",
+   "paypal",
+   "instagram"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "unionpay",
+   "maestro",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay",
+   "klarna",
+   "bancontact"
+  ]
+ },
+ "staud": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "meta",
+   "googleanalytics",
+   "googletagmanager",
+   "hotjar",
+   "microsoftclarity",
+   "attentive"
+  ],
+  "payments": []
+ },
+ "gold-bjj": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "googleanalytics"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay"
+  ]
+ },
+ "cellumove": {
+  "tech": [
+   "shopify",
+   "meta",
+   "googleanalytics"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay"
+  ]
+ },
+ "vitality-cycles": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "loox",
+   "gorgias",
+   "gempages",
+   "meta",
+   "googleanalytics",
+   "omnisend"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay",
+   "amazonpay"
+  ]
+ },
+ "sl-finest-food": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "meta",
+   "googleanalytics",
+   "instagram",
+   "webflow",
+   "googlefonts"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "applepay",
+   "googlepay"
+  ]
+ },
+ "vovia-bags": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "judgeme",
+   "meta",
+   "googleanalytics",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "unionpay",
+   "maestro",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay",
+   "klarna",
+   "bancontact",
+   "ideal"
+  ]
+ },
+ "vinco": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "judgeme",
+   "yotpo",
+   "meta",
+   "googleanalytics",
+   "shopifyinbox",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "jcb",
+   "unionpay",
+   "maestro",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay",
+   "klarna",
+   "bancontact",
+   "ideal"
+  ]
+ },
+ "revahealth": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "meta",
+   "instagram"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "unionpay",
+   "maestro",
+   "applepay",
+   "googlepay",
+   "klarna"
+  ]
+ },
+ "sadm-shiny": {
+  "tech": [
+   "shopify",
+   "meta",
+   "googleanalytics",
+   "instagram"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "discover",
+   "dinersclub",
+   "jcb",
+   "applepay",
+   "googlepay"
+  ]
+ },
+ "erweit": {
+  "tech": [
+   "shopify",
+   "meta",
+   "googleanalytics",
+   "googletagmanager",
+   "microsoftclarity",
+   "razorpay",
+   "whatsapp",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": [
+   "cod"
+  ]
+ },
+ "honest-roots": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "meta",
+   "googleanalytics",
+   "microsoftclarity",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": []
+ },
+ "ruphe19": {
+  "tech": [
+   "shopify",
+   "meta",
+   "googleanalytics",
+   "googletagmanager",
+   "whatsapp",
+   "instagram",
+   "googlefonts"
+  ],
+  "payments": []
+ },
+ "be-healthy-food": {
+  "tech": [
+   "shopify",
+   "judgeme",
+   "meta"
+  ],
+  "payments": []
+ },
+ "welevate": {
+  "tech": [
+   "shopify",
+   "klaviyo",
+   "judgeme",
+   "meta"
+  ],
+  "payments": [
+   "visa",
+   "mastercard",
+   "americanexpress",
+   "unionpay",
+   "maestro",
+   "paypal",
+   "applepay",
+   "googlepay",
+   "shoppay",
+   "klarna",
+   "bancontact"
+  ]
+ }
+}

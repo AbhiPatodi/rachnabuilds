@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ThemeToggle } from "./ThemeToggle";
 
 export default function SiteNav({ whatsappNumber = "919404643510" }: { whatsappNumber?: string }) {
   useEffect(() => {
@@ -58,14 +57,13 @@ export default function SiteNav({ whatsappNumber = "919404643510" }: { whatsappN
             <img className="logo-img logo-on-light" src="/branding/rachna-builds-wordmark.svg" alt="Rachna Builds" />
           </Link>
           <div className="nav-mid">
-            <Link href="/#work">Work</Link>
+            <Link href="/work">Work</Link>
             <Link href="/#services">Services</Link>
             <Link href="/tools">Free Tools</Link>
             <Link href="/blog">Blog</Link>
             <Link href="/free-audit">Free Audit</Link>
           </div>
           <div className="nav-actions">
-            <ThemeToggle className="theme-toggle" />
             <Link href="/start" className="nav-cta">
               Start a Project
             </Link>
@@ -79,7 +77,7 @@ export default function SiteNav({ whatsappNumber = "919404643510" }: { whatsappN
       </nav>
 
       <div className="mob-menu" id="siteMobMenu">
-        <Link href="/#work" className="ml">Work</Link>
+        <Link href="/work" className="ml">Work</Link>
         <Link href="/#services" className="ml">Services</Link>
         <Link href="/tools" className="ml">Free Tools</Link>
         <Link href="/blog" className="ml">Blog</Link>

@@ -11,7 +11,7 @@ export default function SiteFooter() {
             <p>Building stores that sell.</p>
           </div>
           <div className="foot-links">
-            <a href="/#work">Work</a>
+            <a href="/work">Work</a>
             <a href="/#services">Services</a>
             <a href="/blog">Blog</a>
             <a href="/#contact">Contact</a>

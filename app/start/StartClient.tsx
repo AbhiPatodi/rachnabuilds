@@ -78,10 +78,10 @@ export default function StartClient() {
         .start-nav-back { font-size: 13px; color: var(--text-muted); text-decoration: none; }
         .start-nav-back:hover { color: var(--accent); }
         .start-body { max-width: 640px; margin: 0 auto; padding: 60px 24px 80px; }
-        .start-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+        .start-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
         .start-title { font-size: 36px; font-weight: 800; line-height: 1.15; color: var(--text); margin-bottom: 12px; letter-spacing: -.03em; }
         .start-sub { font-size: 15px; color: var(--text-muted); line-height: 1.65; margin-bottom: 44px; }
-        .start-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+        .start-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
         .start-input { width: 100%; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 14px; color: var(--text); outline: none; box-sizing: border-box; transition: border-color .15s; }
         .start-input:focus { border-color: var(--accent); }
         .start-input::placeholder { color: var(--text-muted); }
@@ -94,7 +94,7 @@ export default function StartClient() {
         .start-type-btn:hover { border-color: var(--accent-glow); }
         .start-type-btn.selected { border-color: var(--accent); background: var(--accent-dim); }
         .start-type-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
-        .start-type-desc { font-size: 11px; color: var(--text-muted); }
+        .start-type-desc { font-size: 12px; color: var(--text-muted); }
         .start-platform-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
         .start-platform-btn { background: var(--bg-elevated); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all .15s; }
         .start-platform-btn:hover { border-color: var(--accent-glow); color: var(--text); }

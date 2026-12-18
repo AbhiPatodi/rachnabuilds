@@ -174,7 +174,7 @@ export default async function BlogPostPage({
         }
         .post-tag {
           font-family: var(--mono);
-          font-size: 10px;
+          font-size: 12px;
           font-weight: 600;
           padding: 4px 10px;
           border-radius: 100px;

@@ -73,7 +73,7 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
           align-items: center;
           gap: 8px;
           font-family: var(--mono);
-          font-size: 11px;
+          font-size: 12px;
           font-weight: 600;
           letter-spacing: .14em;
           text-transform: uppercase;

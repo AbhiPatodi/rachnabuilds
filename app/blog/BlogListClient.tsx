@@ -51,7 +51,7 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
         }
         .tag-pill {
           font-family: var(--mono);
-          font-size: 11px;
+          font-size: 12px;
           font-weight: 600;
           padding: 6px 14px;
           border-radius: 100px;
@@ -116,7 +116,7 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
           align-items: center;
           justify-content: center;
           font-family: var(--mono);
-          font-size: 11px;
+          font-size: 12px;
           letter-spacing: .1em;
           text-transform: uppercase;
           color: var(--text-muted);
@@ -135,7 +135,7 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
         }
         .blog-tag {
           font-family: var(--mono);
-          font-size: 9px;
+          font-size: 12px;
           font-weight: 600;
           padding: 3px 8px;
           border-radius: 100px;
@@ -176,7 +176,7 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
         }
         .blog-card-date {
           font-family: var(--mono);
-          font-size: 10px;
+          font-size: 12px;
           color: var(--text-muted);
           letter-spacing: .04em;
         }

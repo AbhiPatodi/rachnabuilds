@@ -14,20 +14,9 @@ const Moon = () => (
   </svg>
 );
 
-const Auto = () => (
-  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="9"/>
-    <path d="M12 7v5l3 3"/>
-  </svg>
-);
-
 export function ThemeToggle({ className = 'theme-toggle' }: { className?: string }) {
-  const { mode, theme, toggle } = useTheme();
-  const labels: Record<string, string> = {
-    auto: 'Auto (time-based) — click for Light',
-    light: 'Light mode — click for Dark',
-    dark: 'Dark mode — click for Auto',
-  };
+  const { theme, toggle } = useTheme();
+  const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
   if (className === 'admin-theme-toggle') {
     const next = theme === 'light' ? 'dark' : 'light';
     return (
@@ -38,8 +27,8 @@ export function ThemeToggle({ className = 'theme-toggle' }: { className?: string
     );
   }
   return (
-    <button className={className} onClick={toggle} aria-label={labels[mode]} title={labels[mode]}>
-      {mode === 'auto' ? <Auto /> : theme === 'light' ? <Sun /> : <Moon />}
+    <button className={className} onClick={toggle} aria-label={label} title={label}>
+      {theme === 'light' ? <Moon /> : <Sun />}
     </button>
   );
 }
