@@ -2,23 +2,25 @@ import type { Metadata } from 'next';
 import FreeAuditClient from './FreeAuditClient';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
+import Markdown, { markdownStyles } from '@/app/components/Markdown';
+import { FREE_AUDIT_GUIDE } from '@/content/freeAuditGuide';
 
 export const metadata: Metadata = {
-  title: 'Free Shopify Conversion Audit | Rachna Builds',
-  description: 'Find out why your store gets traffic but not enough sales. Free automated conversion audit of your Shopify store — a report naming your real products and pages, in about 15 minutes. No pitch, no obligation.',
+  title: 'Free Shopify Store Review: See What to Fix First | Rachna Builds',
+  description: 'Send your store link and get a free review: what stops shoppers, on which page, and what to fix first. No login needed. Or check it yourself.',
   alternates: {
     canonical: 'https://rachnabuilds.com/free-audit',
   },
   openGraph: {
-    title: 'Free Shopify Conversion Audit',
-    description: "Why isn't your store converting? A full conversion audit of your actual store, delivered in ~15 minutes. Free, no obligation.",
+    title: 'Free Shopify Store Review: See What to Fix First',
+    description: 'Send your store link and get a free review: what stops shoppers, on which page, and what to fix first. No login needed. Or check it yourself.',
     url: 'https://rachnabuilds.com/free-audit',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Free Store Audit — Rachna Builds' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Shopify Conversion Audit',
-    description: "Why isn't your store converting? A full conversion audit of your actual store, delivered in ~15 minutes. Free, no obligation.",
+    title: 'Free Shopify Store Review: See What to Fix First',
+    description: 'Send your store link and get a free review: what stops shoppers, on which page, and what to fix first. No login needed. Or check it yourself.',
     images: ['/og-image.png'],
   },
 };
@@ -27,7 +29,12 @@ export default function FreeAuditPage() {
   return (
     <>
       <SiteNav />
-      <FreeAuditClient />
+      <FreeAuditClient>
+        <style>{`.audit-guide { max-width: 760px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 8px; } .audit-guide .md > h2:first-child { font-size: clamp(24px, 3.5vw, 32px); margin-top: 0; } ${markdownStyles}`}</style>
+        <section className="audit-guide" aria-label="About the free store review">
+          <Markdown text={FREE_AUDIT_GUIDE} />
+        </section>
+      </FreeAuditClient>
       <SiteFooter />
     </>
   );

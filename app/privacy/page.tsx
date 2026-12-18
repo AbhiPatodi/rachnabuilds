@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <SiteNav />
-      <LegalPage title="Privacy Policy" updated="13 September 2026">
+      <LegalPage title="Privacy Policy" updated="17 December 2026">
         <p>
           Rachna Builds (&ldquo;we&rdquo;, &ldquo;us&rdquo;) designs and builds Shopify and
           WordPress stores for e-commerce brands. This policy explains what personal information we
@@ -77,6 +77,12 @@ export default function PrivacyPolicyPage() {
             <strong>Meta Pixel and Conversions API</strong> — tells us which ads led to enquiries.
             When we send Meta a conversion event, any email address or phone number is hashed
             (irreversibly scrambled) before it leaves our server.
+          </li>
+          <li>
+            <strong>Microsoft Clarity</strong> — shows us where visitors click and how far they
+            scroll, and records visits so we can see where the site is confusing. Anything you type
+            into a form is hidden from these recordings, and Clarity runs with its cookies turned
+            off. It is not used on private client pages (reports, proposals, the client portal).
           </li>
         </ul>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import Link from 'next/link';
 import '../tools/tools.css';
 
@@ -13,7 +13,7 @@ const REVENUE_OPTIONS = [
   '$50K+ / month',
 ];
 
-export default function FreeAuditClient() {
+export default function FreeAuditClient({ children }: { children?: ReactNode }) {
   const [form, setForm] = useState({ name: '', email: '', storeUrl: '', revenue: '' });
   // Prefill from the exit-intent popup (?email=)
   useEffect(() => {
@@ -57,8 +57,8 @@ export default function FreeAuditClient() {
         <p className="tool-sub">
           Getting traffic but not enough sales? We run a full conversion audit of your store —
           the way a real shopper experiences it, on a phone, from first visit to checkout —
-          and send you a report naming your actual products and pages, in about 15 minutes.<br />
-          No pitch. No obligation. Just what&apos;s costing you sales.
+          and email you a free report naming your actual products and pages, usually within a day.<br />
+          No obligation. Just what&apos;s costing you sales.
         </p>
       </div>
 
@@ -89,8 +89,8 @@ export default function FreeAuditClient() {
             <h2>Your audit is running!</h2>
             <p>
               We're going through your store right now — the way a real shopper does, on a phone,
-              from first visit to checkout. Your report link lands in{' '}
-              <strong>{form.email}</strong> in about <strong>15–20 minutes</strong>.
+              from first visit to checkout. Your report link will be emailed to{' '}
+              <strong>{form.email}</strong>, usually <strong>within a day</strong>.
             </p>
             <p style={{ marginTop: 12, fontSize: 14, opacity: 0.7 }}>
               While you wait — check your store's speed score:
@@ -102,27 +102,27 @@ export default function FreeAuditClient() {
         ) : (
           <form className="audit-form" onSubmit={handleSubmit}>
             <h2 className="audit-form-title">Request Your Free Audit</h2>
-            <p className="audit-form-sub">Takes 2 minutes. I personally review every submission.</p>
+            <p className="audit-form-sub">Takes 2 minutes. No login or store access needed.</p>
 
             <div className="tool-field-row">
               <div className="tool-field">
-                <label>Your Name *</label>
-                <input type="text" placeholder="Jane Smith" required value={form.name} onChange={e => set('name', e.target.value)} />
+                <label htmlFor="audit-name">Your Name *</label>
+                <input id="audit-name" name="name" autoComplete="name" type="text" placeholder="Jane Smith" required value={form.name} onChange={e => set('name', e.target.value)} />
               </div>
               <div className="tool-field">
-                <label>Email Address *</label>
-                <input type="email" placeholder="jane@yourstore.com" required value={form.email} onChange={e => set('email', e.target.value)} />
+                <label htmlFor="audit-email">Email Address *</label>
+                <input id="audit-email" name="email" autoComplete="email" type="email" placeholder="jane@yourstore.com" required value={form.email} onChange={e => set('email', e.target.value)} />
               </div>
             </div>
 
             <div className="tool-field">
-              <label>Store URL * <span style={{ opacity: 0.5, fontWeight: 400 }}>(Shopify or WordPress)</span></label>
-              <input type="url" placeholder="https://yourstore.com" required value={form.storeUrl} onChange={e => set('storeUrl', e.target.value)} />
+              <label htmlFor="audit-store">Store URL * <span style={{ opacity: 0.5, fontWeight: 400 }}>(Shopify or WordPress)</span></label>
+              <input id="audit-store" name="storeUrl" autoComplete="url" type="url" placeholder="https://yourstore.com" required value={form.storeUrl} onChange={e => set('storeUrl', e.target.value)} />
             </div>
 
             <div className="tool-field">
-              <label>Monthly Revenue</label>
-              <select value={form.revenue} onChange={e => set('revenue', e.target.value)}>
+              <label htmlFor="audit-revenue">Monthly Revenue</label>
+              <select id="audit-revenue" name="revenue" value={form.revenue} onChange={e => set('revenue', e.target.value)}>
                 <option value="">Select range (optional)</option>
                 {REVENUE_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
               </select>
@@ -146,6 +146,8 @@ export default function FreeAuditClient() {
         <p className="audit-proof-label">Trusted by store owners across</p>
         <div className="audit-proof-countries">🇮🇳 India &nbsp;·&nbsp; 🇬🇧 UK &nbsp;·&nbsp; 🇫🇷 France &nbsp;·&nbsp; 🇺🇸 USA &nbsp;·&nbsp; 🇦🇺 Australia</div>
       </div>
+
+      {children}
 
       <div style={{ textAlign: 'center', padding: '24px 0 64px' }}>
         <Link href="/tools" style={{ color: 'var(--text-muted)', fontSize: 14 }}>← Back to Free Tools</Link>

@@ -46,14 +46,14 @@ export default function ToolsPage() {
           <div className="tools-card-badge">Most Popular</div>
           <h2>Free Store Audit</h2>
           <p>
-            Get a personal 15-minute Loom video review of your Shopify or WordPress store
-            with specific, actionable recommendations. No pitch. No obligation.
+            Send your Shopify or WordPress store link and we email you a free report naming
+            your own products and pages, with the fixes in order. No obligation.
           </p>
           <ul className="tools-card-list">
-            <li>✓ Personal video walkthrough</li>
+            <li>✓ Checked the way a shopper sees it, on a phone</li>
             <li>✓ Speed + conversion analysis</li>
             <li>✓ Prioritised action list</li>
-            <li>✓ Delivered within 24–48 hours</li>
+            <li>✓ Emailed to you, usually within a day</li>
           </ul>
           <div className="tools-card-cta">Request Free Audit →</div>
         </Link>
@@ -73,6 +73,25 @@ export default function ToolsPage() {
           </ul>
           <div className="tools-card-cta">Get Free Checklist →</div>
         </Link>
+
+<Link href="/tools/pagespeed" className="tools-card tools-card-wide">
+          <div className="tools-card-icon">⚡</div>
+          <h2>Store Speed Check</h2>
+          <p>
+            Check how fast your store loads on a phone, using Google&apos;s PageSpeed test,
+            and see what slows it down.
+          </p>
+          <div className="tools-card-cta" style={{ marginTop: 14 }}>Check My Store Speed →</div>
+        </Link>
+      </div>
+
+      <div className="tools-reading">
+        <h2>Free guides</h2>
+        <ul>
+          <li><Link href="/blog/shopify-apps-stop-working-march-2027">Will your Shopify apps stop working on 1 March 2027?</Link></li>
+          <li><Link href="/blog/shopify-traffic-but-no-sales">Shopify store getting traffic but no sales? Check this</Link></li>
+          <li><Link href="/free-audit">Check your own store in 15 minutes</Link></li>
+        </ul>
       </div>
 
       <div className="tools-footer-cta">

@@ -196,7 +196,7 @@ export default function CROChecklistClient() {
 
           <div className="speed-cta" style={{ marginTop: 40 }}>
             <h3>Score below 90%? Let's fix it.</h3>
-            <p>I'll personally review your store and record a Loom video with specific recommendations — free, no obligation.</p>
+            <p>Send your store link and we email you a free report naming your own products and pages, with the fixes in order. No obligation.</p>
             <Link href="/free-audit" className="tool-cta-btn">Get My Free Store Audit →</Link>
           </div>
         </>

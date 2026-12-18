@@ -7,7 +7,8 @@ import { Analytics } from '@vercel/analytics/react'
 // trackers there inflated every GA number with our own sessions, and — worse —
 // fed the Meta Pixel our team's behaviour, which teaches the ad algorithm to
 // find more people like us instead of like our prospects.
-const INTERNAL_PREFIXES = ['/admin', '/admin-login', '/portal', '/reports']
+// /report/<token> and /proposal/<token> are private client pages: no trackers.
+const INTERNAL_PREFIXES = ['/admin', '/admin-login', '/portal', '/reports', '/report', '/proposal']
 
 export function AnalyticsScripts() {
   const pathname = usePathname()
@@ -49,6 +50,8 @@ export function AnalyticsScripts() {
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           })(window,document,"clarity","script","${clarityId}");
+          // Cookieless mode: Clarity sets no cookies on visitors.
+          window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
         `}</Script>
       )}
 

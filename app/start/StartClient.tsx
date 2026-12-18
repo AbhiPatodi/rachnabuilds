@@ -141,41 +141,42 @@ export default function StartClient() {
                 {/* Name + Email */}
                 <div className="start-row-2">
                   <div>
-                    <label className="start-label">Your Name *</label>
-                    <input className="start-input" placeholder="Priya Sharma" value={form.name} onChange={e => set('name', e.target.value)} />
+                    <label className="start-label" htmlFor="start-name">Your Name *</label>
+                    <input id="start-name" name="name" autoComplete="name" className="start-input" placeholder="Priya Sharma" value={form.name} onChange={e => set('name', e.target.value)} />
                   </div>
                   <div>
-                    <label className="start-label">Email *</label>
-                    <input className="start-input" type="email" placeholder="priya@brand.com" value={form.email} onChange={e => set('email', e.target.value)} />
+                    <label className="start-label" htmlFor="start-email">Email *</label>
+                    <input id="start-email" name="email" autoComplete="email" className="start-input" type="email" placeholder="priya@brand.com" value={form.email} onChange={e => set('email', e.target.value)} />
                   </div>
                 </div>
 
                 {/* Phone + Business */}
                 <div className="start-row-2">
                   <div>
-                    <label className="start-label">Phone (optional)</label>
-                    <input className="start-input" placeholder="+91 98765 43210" value={form.phone} onChange={e => set('phone', e.target.value)} />
+                    <label className="start-label" htmlFor="start-phone">Phone (optional)</label>
+                    <input id="start-phone" name="phone" type="tel" autoComplete="tel" className="start-input" placeholder="+91 98765 43210" value={form.phone} onChange={e => set('phone', e.target.value)} />
                   </div>
                   <div>
-                    <label className="start-label">Business / Brand Name</label>
-                    <input className="start-input" placeholder="Sage & Veda" value={form.businessName} onChange={e => set('businessName', e.target.value)} />
+                    <label className="start-label" htmlFor="start-business">Business / Brand Name</label>
+                    <input id="start-business" name="businessName" autoComplete="organization" className="start-input" placeholder="Sage & Veda" value={form.businessName} onChange={e => set('businessName', e.target.value)} />
                   </div>
                 </div>
 
                 {/* Website */}
                 <div className="start-row">
-                  <label className="start-label">Current Website (if any)</label>
-                  <input className="start-input" placeholder="https://yourbrand.com" value={form.website} onChange={e => set('website', e.target.value)} />
+                  <label className="start-label" htmlFor="start-website">Current Website (if any)</label>
+                  <input id="start-website" name="website" autoComplete="url" className="start-input" placeholder="https://yourbrand.com" value={form.website} onChange={e => set('website', e.target.value)} />
                 </div>
 
                 {/* What do you need */}
                 <div className="start-row">
-                  <label className="start-label">What do you need? *</label>
-                  <div className="start-type-grid">
+                  <span className="start-label" id="start-need-label">What do you need? *</span>
+                  <div className="start-type-grid" role="group" aria-labelledby="start-need-label">
                     {CLIENT_TYPES.map(t => (
                       <button
                         key={t.value}
                         type="button"
+                        aria-pressed={form.clientType === t.value}
                         className={`start-type-btn${form.clientType === t.value ? ' selected' : ''}`}
                         onClick={() => set('clientType', t.value)}
                       >
@@ -189,12 +190,13 @@ export default function StartClient() {
                 {/* Platform (conditional) */}
                 {showPlatform && (
                   <div className="start-row">
-                    <label className="start-label">Platform</label>
-                    <div className="start-platform-grid">
+                    <span className="start-label" id="start-platform-label">Platform</span>
+                    <div className="start-platform-grid" role="group" aria-labelledby="start-platform-label">
                       {PLATFORMS.map(p => (
                         <button
                           key={p.value}
                           type="button"
+                          aria-pressed={form.platform === p.value}
                           className={`start-platform-btn${form.platform === p.value ? ' selected' : ''}`}
                           onClick={() => set('platform', p.value)}
                         >
@@ -207,8 +209,10 @@ export default function StartClient() {
 
                 {/* Message */}
                 <div className="start-row">
-                  <label className="start-label">Anything else? (optional)</label>
+                  <label className="start-label" htmlFor="start-message">Anything else? (optional)</label>
                   <textarea
+                    id="start-message"
+                    name="message"
                     className="start-input start-textarea"
                     placeholder="Tell me about your brand, goals, timeline, or budget range..."
                     value={form.message}

@@ -172,7 +172,7 @@ export default function PageSpeedClient() {
           {/* CTA */}
           <div className="speed-cta">
             <h3>Want us to fix these issues?</h3>
-            <p>I offer a free personal audit where I'll record a Loom video walking through your store and telling you exactly what to do.</p>
+            <p>Send your store link and we email you a free report naming your own products and pages, with the fixes in order. No obligation.</p>
             <Link href="/free-audit" className="tool-cta-btn">Get My Free Store Audit →</Link>
           </div>
         </div>

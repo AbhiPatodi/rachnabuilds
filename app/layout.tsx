@@ -89,7 +89,7 @@ export default function RootLayout({
                 "jobTitle": "Shopify Conversion Optimization Specialist & E-Commerce Developer",
                 "description": "Shopify conversion optimization specialist and store developer with 4+ years experience and 50+ stores launched. Turns underperforming stores into 2%+ converting storefronts.",
                 "sameAs": [
-                  "https://www.linkedin.com/in/rachnabuilds",
+                  "https://www.linkedin.com/in/rachna-jain-a2150110b",
                   "https://www.instagram.com/rachnabuilds"
                 ]
               },
@@ -99,6 +99,7 @@ export default function RootLayout({
                 "name": "Rachna Builds",
                 "url": "https://rachnabuilds.com",
                 "image": "https://rachnabuilds.com/og-image.png",
+                "logo": "https://rachnabuilds.com/branding/rachna-builds-logo-512.png",
                 "description": "Shopify store development, CRO, speed optimisation, and e-commerce consulting for global brands.",
                 "founder": { "@id": "https://rachnabuilds.com/#person" },
                 "areaServed": ["IN", "GB", "US", "AU", "FR"],

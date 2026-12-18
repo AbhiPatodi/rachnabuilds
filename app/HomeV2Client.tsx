@@ -337,6 +337,12 @@ export default function HomeV2Client() {
               and build new ones that convert from day one. Partnering with D2C brands
               across the globe.
             </p>
+            <p className="join-sub reveal reveal-delay-2" style={{ marginTop: 14 }}>
+              Getting visitors but no orders?{' '}
+              <a href="/blog/shopify-traffic-but-no-sales" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>See what to check first</a>
+              {' '}or{' '}
+              <a href="/free-audit" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>get a free store review</a>.
+            </p>
           </div>
           <div className="join-cta reveal reveal-delay-3">
             <a href="#contact" className="btn-primary">Start a Project →</a>
@@ -476,7 +482,7 @@ export default function HomeV2Client() {
               <p className="service-card-tagline">Full replatforming — clean and complete.</p>
               <p className="service-card-desc">
                 You focus on business growth while we handle every detail of your migration.
-                Zero data loss, full SEO preservation, and a seamless launch on Shopify.
+                Careful data transfer, redirects for your old pages, and checks before and after launch.
               </p>
               <ul className="service-card-list">
                 <li>
@@ -752,7 +758,7 @@ export default function HomeV2Client() {
             </p>
           </div>
           <div className="cta-actions reveal reveal-delay-2">
-            <a href="mailto:rachna@rachnabuilds.com" className="btn-primary">
+            <a href="mailto:hello@rachnabuilds.com" className="btn-primary">
               Let&apos;s discuss your expectations →
             </a>
             <a
@@ -776,7 +782,7 @@ export default function HomeV2Client() {
             <p className="footer-logo"><img src="/branding/rachna-builds-wordmark-on-dark.svg" alt="Rachna Builds" style={{ height: 20, width: 'auto', display: 'block' }} /></p>
             <p className="footer-tagline">Certified Shopify Expert &amp; E-Commerce Developer. Custom stores, migrations, and speed optimisation.</p>
             <div className="footer-contact">
-              <a href="mailto:rachna@rachnabuilds.com">rachna@rachnabuilds.com</a>
+              <a href="mailto:hello@rachnabuilds.com">hello@rachnabuilds.com</a>
               <a href="https://wa.me/919404643510" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>

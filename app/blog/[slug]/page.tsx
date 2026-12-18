@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { JSX } from "react";
+import Markdown, { markdownStyles } from "@/app/components/Markdown";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
 
@@ -17,75 +17,45 @@ function formatDate(date: Date | null): string {
   });
 }
 
-function renderContent(text: string): JSX.Element[] {
-  const paragraphs = text.split(/\n\n+/);
-  const elements: JSX.Element[] = [];
-
-  paragraphs.forEach((block, i) => {
-    const lines = block.split("\n");
-
-    // Check if this block is a list
-    if (lines.every((l) => l.trimStart().startsWith("- "))) {
-      elements.push(
-        <ul key={i} className="post-list">
-          {lines.map((l, j) => (
-            <li key={j} dangerouslySetInnerHTML={{ __html: inlineFormat(l.replace(/^-\s+/, "")) }} />
-          ))}
-        </ul>
-      );
-      return;
-    }
-
-    // Single line checks
-    if (lines.length === 1) {
-      const line = lines[0];
-      if (line.startsWith("# ")) {
-        elements.push(
-          <h1 key={i} className="post-h1" dangerouslySetInnerHTML={{ __html: inlineFormat(line.slice(2)) }} />
-        );
-        return;
-      }
-      if (line.startsWith("## ")) {
-        elements.push(
-          <h2 key={i} className="post-h2" dangerouslySetInnerHTML={{ __html: inlineFormat(line.slice(3)) }} />
-        );
-        return;
-      }
-      if (line.startsWith("### ")) {
-        elements.push(
-          <h3 key={i} className="post-h3" dangerouslySetInnerHTML={{ __html: inlineFormat(line.slice(4)) }} />
-        );
-        return;
-      }
-    }
-
-    // Multi-line or normal paragraph
-    const html = lines
-      .map((l) => {
-        if (l.startsWith("# ")) return `<h1 class="post-h1">${inlineFormat(l.slice(2))}</h1>`;
-        if (l.startsWith("## ")) return `<h2 class="post-h2">${inlineFormat(l.slice(3))}</h2>`;
-        if (l.startsWith("### ")) return `<h3 class="post-h3">${inlineFormat(l.slice(4))}</h3>`;
-        if (l.trimStart().startsWith("- ")) return `<li>${inlineFormat(l.replace(/^-\s+/, ""))}</li>`;
-        return inlineFormat(l);
-      })
-      .join("<br />");
-
-    elements.push(
-      <p key={i} className="post-p" dangerouslySetInnerHTML={{ __html: html }} />
-    );
-  });
-
-  return elements;
+/** If the text starts with a "# Heading" line, that is the heading people
+ *  see (post.title stays the title for Google and the browser tab). It is
+ *  taken out of the body so it never shows twice. */
+function splitHeading(text: string, fallback: string): { heading: string; body: string } {
+  const m = text.match(/^\s*#\s+([^\n]+)\n+/);
+  if (!m) return { heading: fallback, body: text };
+  return { heading: m[1].trim(), body: text.slice(m[0].length) };
 }
 
-function inlineFormat(text: string): string {
-  // Bold: **text**
-  let result = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  // Inline code: `code`
-  result = result.replace(/`([^`]+)`/g, "<code class=\"post-code\">$1</code>");
-  // Italic: *text*
-  result = result.replace(/\*(.+?)\*/g, "<em>$1</em>");
-  return result;
+/** Hand-picked "read next" links per post; falls back to shared tags. */
+const RELATED: Record<string, string[]> = {
+  "shopify-traffic-but-no-sales": ["shopify-conversion-audit-checklist", "reduce-cart-abandonment-shopify", "shopify-speed-benchmarks-2026"],
+  "shopify-conversion-audit-checklist": ["shopify-traffic-but-no-sales", "sticky-add-to-cart-shopify", "reduce-cart-abandonment-shopify"],
+  "reduce-cart-abandonment-shopify": ["shopify-traffic-but-no-sales", "sticky-add-to-cart-shopify", "shopify-conversion-audit-checklist"],
+  "sticky-add-to-cart-shopify": ["shopify-conversion-audit-checklist", "reduce-cart-abandonment-shopify", "shopify-traffic-but-no-sales"],
+  "shopify-speed-benchmarks-2026": ["shopify-apps-stop-working-march-2027", "shopify-seo-checklist-2026", "shopify-traffic-but-no-sales"],
+  "shopify-seo-checklist-2026": ["shopify-speed-benchmarks-2026", "shopify-conversion-audit-checklist", "woocommerce-vs-shopify-2026"],
+  "woocommerce-vs-shopify-2026": ["7-day-shopify-store-build-process", "shopify-seo-checklist-2026", "shopify-speed-benchmarks-2026"],
+  "7-day-shopify-store-build-process": ["woocommerce-vs-shopify-2026", "shopify-conversion-audit-checklist", "shopify-speed-benchmarks-2026"],
+  "shopify-apps-stop-working-march-2027": ["shopify-speed-benchmarks-2026", "shopify-traffic-but-no-sales", "shopify-conversion-audit-checklist"],
+};
+
+async function relatedPosts(slug: string, tags: string[]) {
+  const live = { isPublished: true, publishedAt: { lte: new Date() } };
+  const picked = RELATED[slug] ?? [];
+  const chosen = picked.length
+    ? await prisma.blogPost.findMany({ where: { ...live, slug: { in: picked } }, select: { slug: true, title: true } })
+    : [];
+  const ordered = picked.map((s) => chosen.find((p) => p.slug === s)).filter(Boolean) as { slug: string; title: string }[];
+  if (ordered.length < 2) {
+    const more = await prisma.blogPost.findMany({
+      where: { ...live, slug: { notIn: [slug, ...ordered.map((p) => p.slug)] }, ...(tags.length ? { tags: { hasSome: tags } } : {}) },
+      orderBy: { publishedAt: "desc" },
+      take: 3 - ordered.length,
+      select: { slug: true, title: true },
+    });
+    ordered.push(...more);
+  }
+  return ordered.slice(0, 3);
 }
 
 export async function generateMetadata({
@@ -134,6 +104,9 @@ export default async function BlogPostPage({
   });
 
   if (!post) notFound();
+
+  const related = await relatedPosts(post.slug, post.tags);
+  const { heading, body } = splitHeading(post.content, post.title);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -232,70 +205,38 @@ export default async function BlogPostPage({
           background: var(--border);
           margin-bottom: 40px;
         }
-        .post-content {
-          color: var(--text-secondary);
-          line-height: 1.75;
-          font-size: 16px;
+        .post-related {
+          margin-top: 56px;
+          padding-top: 28px;
+          border-top: 1px solid var(--border);
         }
-        .post-content .post-h1 {
-          font-family: var(--heading);
-          font-size: clamp(24px, 3.5vw, 32px);
-          font-weight: 700;
-          color: var(--text);
-          margin: 40px 0 16px;
-          letter-spacing: -.03em;
-          line-height: 1.15;
-        }
-        .post-content .post-h2 {
-          font-family: var(--heading);
-          font-size: clamp(20px, 2.5vw, 26px);
-          font-weight: 700;
-          color: var(--text);
-          margin: 32px 0 12px;
-          letter-spacing: -.02em;
-          line-height: 1.2;
-        }
-        .post-content .post-h3 {
-          font-family: var(--heading);
-          font-size: 18px;
+        .post-related h2 {
+          font-family: var(--mono);
+          font-size: 12px;
           font-weight: 600;
-          color: var(--text);
-          margin: 24px 0 10px;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          color: var(--text-muted);
+          margin-bottom: 14px;
         }
-        .post-content .post-p {
-          margin-bottom: 20px;
-        }
-        .post-content .post-list {
-          margin: 0 0 20px 0;
-          padding-left: 20px;
+        .post-related ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 10px;
         }
-        .post-content .post-list li {
-          list-style: none;
-          position: relative;
-          padding-left: 16px;
+        .post-related a {
+          color: var(--text);
+          font-weight: 600;
+          text-decoration: underline;
+          text-decoration-color: var(--border);
+          text-underline-offset: 4px;
         }
-        .post-content .post-list li::before {
-          content: '';
-          position: absolute;
-          left: 0;
-          top: 10px;
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: var(--accent);
-          flex-shrink: 0;
-        }
-        .post-content .post-code {
-          font-family: var(--mono);
-          font-size: .85em;
-          background: var(--bg-elevated);
-          border: 1px solid var(--border);
-          border-radius: 6px;
-          padding: 2px 6px;
+        .post-related a:hover {
           color: var(--accent);
+          text-decoration-color: var(--accent);
         }
         .cta-card {
           margin-top: 56px;
@@ -342,7 +283,7 @@ export default async function BlogPostPage({
           transform: translateY(-2px);
           box-shadow: 0 8px 32px var(--accent-glow);
         }
-      `}</style>
+      ${markdownStyles}`}</style>
 
       <div className="post-page">
         <div className="post-container">
@@ -372,7 +313,7 @@ export default async function BlogPostPage({
             </div>
           )}
 
-          <h1 className="post-title">{post.title}</h1>
+          <h1 className="post-title">{heading}</h1>
 
           <div className="post-meta">
             {formatDate(post.publishedAt ?? post.createdAt)}
@@ -380,9 +321,20 @@ export default async function BlogPostPage({
 
           <div className="post-divider" />
 
-          <div className="post-content">
-            {renderContent(post.content)}
-          </div>
+          <Markdown text={body} />
+
+          {related.length > 0 && (
+            <aside className="post-related" aria-label="Related posts">
+              <h2>Read next</h2>
+              <ul>
+                {related.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/blog/${r.slug}`}>{r.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
 
           {/* CTA */}
           <div className="cta-card">
