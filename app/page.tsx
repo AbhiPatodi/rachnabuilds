@@ -4,6 +4,7 @@ import { studioFonts } from './components/studio/fonts';
 import { StudioHeader, StudioFooter } from './components/studio/Shell';
 import { StoreCard } from './components/studio/StoreCard';
 import { StudioLogos } from './components/studio/Logos';
+import { Country } from './components/studio/Flag';
 import { LiveTiles } from './components/studio/LiveTiles';
 import { getStore } from '@/content/work/stores';
 
@@ -61,7 +62,12 @@ export default function Home() {
       <section className="c-hero">
         <StudioHeader />
 
-        <p className="c-kicker"><span>(Shopify Partner)</span></p>
+        <p className="c-kicker c-kicker-partner">
+          <span className="c-partner-pill">
+            <i aria-hidden="true" className="c-shopify-mark" />
+            Shopify Partner
+          </span>
+        </p>
         <h1 className="c-h1">Stores<br />that sell.</h1>
 
         <div className="c-hero-row">
@@ -145,7 +151,7 @@ export default function Home() {
             <figure key={i} className="c-slip">
               <blockquote>&ldquo;{r.q}&rdquo;</blockquote>
               <figcaption>
-                <span>{r.job} · {r.c}</span>
+                <span>{r.job} · <Country name={r.c} /></span>
                 <a href={UPWORK} target="_blank" rel="noopener noreferrer">Read it on Upwork ↗</a>
               </figcaption>
             </figure>

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../../components/studio/Shell';
 import { StudioLogos } from '../../components/studio/Logos';
-import { getStore, storyStores, scrollSecs, techIds } from '@/content/work/stores';
+import { getStore, storyStores, scrollSecs, appIds, payIds } from '@/content/work/stores';
+import { Country } from '../../components/studio/Flag';
 
 export function generateStaticParams() {
   return storyStores.map(s => ({ slug: s.slug }));
@@ -57,7 +58,7 @@ export default async function StorePage({ params }: { params: Promise<{ slug: st
           <dl className="c-facts">
             <div><dt>Store</dt><dd><a href={s.url} target="_blank" rel="noopener noreferrer">{host} ↗</a></dd></div>
             <div><dt>Sells</dt><dd>{s.sells}</dd></div>
-            {s.country && <div><dt>Country</dt><dd>{s.country}</dd></div>}
+            {s.country && <div><dt>Country</dt><dd><Country name={s.country} /></dd></div>}
             {s.when && <div><dt>Our work</dt><dd>{s.when}</dd></div>}
           </dl>
           <div className="c-frame c-scrollshot">
@@ -84,7 +85,11 @@ export default async function StorePage({ params }: { params: Promise<{ slug: st
               <p className="c-cap">Product page, phone</p>
             </div>
           </div>
-          <StudioLogos ids={techIds(s.slug)} label="Runs on" />
+          <div className="c-found">
+            <StudioLogos ids={appIds(s.slug)} label="Apps and tools" />
+            <StudioLogos ids={payIds(s.slug)} label="Payments" />
+            <p className="c-found-note">Found on the live store in November 2026.</p>
+          </div>
         </aside>
       </div>
 

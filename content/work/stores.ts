@@ -5,6 +5,7 @@
    Pictures: public/work/<slug>/ (home.webp = full home page, phone.webp,
    phone-product.webp, product.webp). Tech ids: tech-found.json (scanned live). */
 import techFound from './tech-found.json';
+import { tech } from './tech';
 
 export type Section = { h: string; p?: string[]; list?: string[]; after?: string[] };
 export type Store = {
@@ -21,6 +22,8 @@ export type Store = {
 
 const found = techFound as Record<string, { tech?: string[]; payments?: string[] }>;
 export const techIds = (slug: string) => [...(found[slug]?.tech ?? []), ...(found[slug]?.payments ?? [])];
+export const appIds = (slug: string) => (found[slug]?.tech ?? []).filter(id => tech[id]?.group !== 'payments');
+export const payIds = (slug: string) => found[slug]?.payments ?? [];
 export const scrollSecs = (h: number) => Math.round(Math.min(16, Math.max(5, h / 560)) * 10) / 10;
 
 export const stores: Store[] = [
