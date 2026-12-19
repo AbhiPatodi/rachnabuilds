@@ -37,6 +37,10 @@ const RELATED: Record<string, string[]> = {
   "woocommerce-vs-shopify-2026": ["7-day-shopify-store-build-process", "shopify-seo-checklist-2026", "shopify-speed-benchmarks-2026"],
   "7-day-shopify-store-build-process": ["woocommerce-vs-shopify-2026", "shopify-conversion-audit-checklist", "shopify-speed-benchmarks-2026"],
   "shopify-apps-stop-working-march-2027": ["shopify-speed-benchmarks-2026", "shopify-traffic-but-no-sales", "shopify-conversion-audit-checklist"],
+  "shopify-checkout-reached-no-orders": ["reduce-cart-abandonment-shopify", "shopify-traffic-but-no-sales", "meta-purchases-different-from-shopify-orders"],
+  "move-woocommerce-to-shopify-google-traffic": ["woocommerce-vs-shopify-2026", "shopify-seo-checklist-2026", "7-day-shopify-store-build-process"],
+  "meta-purchases-different-from-shopify-orders": ["shopify-traffic-but-no-sales", "shopify-apps-stop-working-march-2027", "shopify-checkout-reached-no-orders"],
+  "shopify-products-in-chatgpt": ["shopify-seo-checklist-2026", "shopify-traffic-but-no-sales", "move-woocommerce-to-shopify-google-traffic"],
 };
 
 async function relatedPosts(slug: string, tags: string[]) {

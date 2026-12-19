@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 interface Props {
   whatsappNumber: string;
@@ -329,6 +330,8 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
           font-weight: 500;
         }
         .response-note svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .sidebar-note { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .sidebar-note a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
         .expect-list {
           list-style: none;
           display: flex;
@@ -500,6 +503,11 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
                 <li>Regular updates throughout the project</li>
                 <li>Post-launch support included</li>
               </ul>
+            </div>
+
+            <div className="sidebar-card">
+              <h3>Moving from WooCommerce?</h3>
+              <p className="sidebar-note">Read <Link href="/blog/move-woocommerce-to-shopify-google-traffic">how to move to Shopify and protect your Google traffic</Link> before you start.</p>
             </div>
           </div>
         </div>

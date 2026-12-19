@@ -94,7 +94,8 @@ export default function RootLayout({
                 "description": "Shopify conversion optimization specialist and store developer with 4+ years experience and 50+ stores launched.",
                 "sameAs": [
                   "https://www.linkedin.com/in/rachna-jain-a2150110b",
-                  "https://www.instagram.com/rachnabuilds"
+                  "https://www.instagram.com/rachnabuilds",
+                  "https://www.upwork.com/freelancers/~01806f752cdfa1ed0e"
                 ]
               },
               {
