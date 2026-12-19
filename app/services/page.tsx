@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../components/studio/Shell';
 import { services } from '@/content/services';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/services',
   title: 'Shopify services: new stores, fixes, moves and speed | Rachna Builds',
   description: 'What we do on Shopify: build new stores, fix stores that do not sell, move stores to Shopify, and make slow stores faster.',
-  alternates: { canonical: 'https://rachnabuilds.com/services' },
-};
+});
 
 export default function ServicesPage() {
   return (

@@ -8,6 +8,8 @@ import { Country } from './components/studio/Flag';
 import { ServiceList } from './components/studio/ServiceList';
 import { LiveTiles } from './components/studio/LiveTiles';
 import { getStore } from '@/content/work/stores';
+import { pageMeta, faqSchema } from '@/lib/seo';
+import { JsonLd } from './components/JsonLd';
 
 /* Home page, studio design (live 18 Dec 2026). Colour use and fonts inspired
    by a reference the owner liked (deep green blocks, cream page, yellow accent,
@@ -15,9 +17,12 @@ import { getStore } from '@/content/work/stores';
    review here is real. The old home (HomeV2Client) is kept, unrouted. */
 
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://rachnabuilds.com' },
-};
+export const metadata: Metadata = pageMeta({
+  path: '',
+  title: 'Rachna Builds — Shopify Conversion Optimization & Store Development',
+  description: 'Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.',
+  imageAlt: 'Rachna Builds — Shopify & E-Commerce Developer',
+});
 
 const UPWORK = 'https://www.upwork.com/freelancers/~01806f752cdfa1ed0e';
 
@@ -58,6 +63,7 @@ function ReceiptEdge({ fill, flip }: { fill: string; flip?: boolean }) {
 export default function Home() {
   return (
     <div className={`c-root ${studioFonts}`}>
+      <JsonLd data={faqSchema(faq)} />
 
       {/* HERO — deep green block, cream condensed caps */}
       <section className="c-hero">

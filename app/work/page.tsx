@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../components/studio/Shell';
 import { StudioLogos } from '../components/studio/Logos';
 import { stores } from '@/content/work/stores';
 import { StoreCard as Card } from '../components/studio/StoreCard';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/work',
   title: 'Shopify stores we have built and fixed | Rachna Builds',
   description: 'Real Shopify stores we have built, fixed and moved for brands in the UK, US, Europe and India. See each live store and what we did.',
-  alternates: { canonical: 'https://rachnabuilds.com/work' },
-};
+});
 
 const TOOLS = ['shopify', 'meta', 'whatsapp', 'instagram', 'klaviyo', 'judgeme', 'loox', 'gorgias', 'googleanalytics', 'microsoftclarity', 'razorpay', 'paypal', 'shoppay', 'applepay', 'googlepay', 'klarna'];
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://rachnabuilds.com'),
   title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
   description:
-    "Rachna Jain — Shopify conversion optimization specialist & store developer. I fix underperforming stores and build new ones made to convert from day one. 50+ stores, 4+ years.",
+    "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
   keywords: [
     'Shopify conversion optimization', 'Shopify CRO specialist', 'Shopify conversion rate',
     'Shopify developer', 'Shopify expert', 'Shopify store build',
@@ -37,8 +37,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
     description:
-      "Shopify stores that convert — built, fixed, and scaled, for D2C brands. 50+ stores, 4+ years.",
-    url: "https://rachnabuilds.com",
+      "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
+    // No url here on purpose: each page sets its own (lib/seo.ts pageMeta),
+    // so a page can never share the home address by accident.
     siteName: "Rachna Builds",
     type: "website",
     images: [
@@ -53,6 +54,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@rachnabuilds",
+    description:
+      "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
   },
 };
 

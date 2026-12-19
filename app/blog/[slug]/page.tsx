@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import Markdown, { markdownStyles } from "@/app/components/Markdown";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
+import { pageMeta, ogImageFor, faqFromMarkdown, faqSchema, breadcrumbSchema, ldJson } from "@/lib/seo";
 
 function formatDate(date: Date | null): string {
   if (!date) return "";
@@ -73,27 +74,17 @@ export async function generateMetadata({
     select: { title: true, excerpt: true, coverImage: true, publishedAt: true, slug: true },
   });
   if (!post) return {};
-  const ogImage = post.coverImage || 'https://rachnabuilds.com/og-image.png';
-  return {
+  // Posts with their own cover keep it; the rest get a picture made from the title.
+  const ogImage = post.coverImage || ogImageFor('blog', post.slug);
+  return pageMeta({
+    path: `/blog/${post.slug}`,
     title: `${post.title} | Rachna Builds`,
-    description: post.excerpt ?? undefined,
-    alternates: { canonical: `https://rachnabuilds.com/blog/${post.slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt ?? undefined,
-      url: `https://rachnabuilds.com/blog/${post.slug}`,
-      type: 'article',
-      publishedTime: post.publishedAt?.toISOString(),
-      authors: ['Rachna Jain'],
-      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt ?? undefined,
-      images: [ogImage],
-    },
-  };
+    description: post.excerpt ?? '',
+    ogTitle: post.title,
+    image: ogImage,
+    type: 'article',
+    extraOg: { publishedTime: post.publishedAt?.toISOString(), authors: ['Rachna Jain'] },
+  });
 }
 
 export default async function BlogPostPage({
@@ -117,7 +108,7 @@ export default async function BlogPostPage({
     "@type": "Article",
     "headline": post.title,
     "description": post.excerpt ?? '',
-    "image": post.coverImage ?? 'https://rachnabuilds.com/og-image.png',
+    "image": post.coverImage || ogImageFor('blog', post.slug),
     "datePublished": post.publishedAt?.toISOString() ?? post.createdAt.toISOString(),
     "dateModified": post.updatedAt.toISOString(),
     "author": { "@type": "Person", "name": "Rachna Jain", "url": "https://rachnabuilds.com" },
@@ -125,9 +116,15 @@ export default async function BlogPostPage({
     "mainEntityOfPage": { "@type": "WebPage", "@id": `https://rachnabuilds.com/blog/${post.slug}` },
   };
 
+  // Built from the post's own "Common questions" section, so the words match the page.
+  const faq = faqSchema(faqFromMarkdown(body));
+  const crumbs = breadcrumbSchema([["Blog", "/blog"], [post.title, `/blog/${post.slug}`]]);
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs) }} />
+      {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faq) }} />}
       <SiteNav />
       <style>{`
         .post-page {

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { breadcrumbSchema } from '@/lib/seo';
+import { JsonLd } from '@/app/components/JsonLd';
 import PageSpeedClient from './PageSpeedClient';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
 export default function PageSpeedPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([['Free tools', '/tools'], ['Free Shopify Speed Checker', '/tools/pagespeed']])} />
       <SiteNav />
       <PageSpeedClient />
       <SiteFooter />

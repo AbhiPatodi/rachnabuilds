@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
 import LegalPage from '@/app/components/LegalPage';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/privacy',
   title: 'Privacy Policy | Rachna Builds',
   description:
     'How Rachna Builds collects, uses, stores and protects your personal information — including data received from Facebook and Instagram lead forms.',
-  alternates: { canonical: 'https://rachnabuilds.com/privacy' },
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { faqFromMarkdown, faqSchema } from '@/lib/seo';
+import { JsonLd } from '@/app/components/JsonLd';
 import FreeAuditClient from './FreeAuditClient';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
@@ -28,6 +30,7 @@ export const metadata: Metadata = {
 export default function FreeAuditPage() {
   return (
     <>
+      <JsonLd data={faqSchema(faqFromMarkdown(FREE_AUDIT_GUIDE))} />
       <SiteNav />
       <FreeAuditClient>
         <style>{`.audit-guide { max-width: 760px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 8px; } .audit-guide .md > h2:first-child { font-size: clamp(24px, 3.5vw, 32px); margin-top: 0; } ${markdownStyles}`}</style>

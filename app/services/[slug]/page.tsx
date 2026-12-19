@@ -4,6 +4,8 @@ import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../../compo
 import { StoreCard } from '../../components/studio/StoreCard';
 import { services, getService } from '@/content/services';
 import { getStore } from '@/content/work/stores';
+import { pageMeta, ogImageFor, faqSchema, breadcrumbSchema } from '@/lib/seo';
+import { JsonLd } from '../../components/JsonLd';
 
 export function generateStaticParams() {
   return services.map(s => ({ slug: s.slug }));
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: s.title, description: s.description, alternates: { canonical: `https://rachnabuilds.com/services/${s.slug}` } };
+  return pageMeta({ path: `/services/${s.slug}`, title: s.title, description: s.description, image: ogImageFor('services', s.slug), imageAlt: s.name });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,6 +27,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <StudioRoot flag={false}>
+      <JsonLd data={[faqSchema(s.faq), breadcrumbSchema([['Services', '/services'], [s.name, `/services/${s.slug}`]])]} />
       <section className="c-hero c-pagehero">
         <StudioHeader />
         <p className="c-kicker"><span>(Service +{s.n})</span></p>

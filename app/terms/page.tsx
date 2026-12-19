@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
 import LegalPage from '@/app/components/LegalPage';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/terms',
   title: 'Terms of Service | Rachna Builds',
   description:
     'The terms that apply when you use rachnabuilds.com, book a free store audit, or engage Rachna Builds for Shopify design and development work.',
-  alternates: { canonical: 'https://rachnabuilds.com/terms' },
-};
+});
 
 export default function TermsPage() {
   return (

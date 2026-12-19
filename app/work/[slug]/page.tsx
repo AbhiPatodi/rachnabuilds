@@ -4,6 +4,8 @@ import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../../compo
 import { StudioLogos } from '../../components/studio/Logos';
 import { getStore, storyStores, scrollSecs, appIds, payIds } from '@/content/work/stores';
 import { Country } from '../../components/studio/Flag';
+import { pageMeta, ogImageFor, breadcrumbSchema } from '@/lib/seo';
+import { JsonLd } from '../../components/JsonLd';
 
 export function generateStaticParams() {
   return storyStores.map(s => ({ slug: s.slug }));
@@ -13,11 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getStore(slug);
   if (!s?.story) return {};
-  return {
-    title: `${s.story.title} | Rachna Builds`,
-    description: s.story.description,
-    alternates: { canonical: `https://rachnabuilds.com/work/${s.slug}` },
-    };
+  return pageMeta({ path: `/work/${s.slug}`, title: `${s.story.title} | Rachna Builds`, description: s.story.description, image: ogImageFor('work', s.slug), imageAlt: s.story.title });
 }
 
 export default async function StorePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,6 +29,7 @@ export default async function StorePage({ params }: { params: Promise<{ slug: st
 
   return (
     <StudioRoot flag={false}>
+      <JsonLd data={breadcrumbSchema([['Work', '/work'], [s.name, `/work/${s.slug}`]])} />
       <section className="c-hero c-pagehero">
         <StudioHeader />
         <p className="c-kicker"><span>({s.sells}{s.country ? ` · ${s.country}` : ''})</span></p>

@@ -25,11 +25,22 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/admin/money/ads-reviews': ['./admin-reports/**'],
     '/admin/money/ads-reviews/[slug]': ['./admin-reports/**'],
+    // Fonts for the link-preview pictures (lib/ogCard.tsx).
+    '/og/[kind]/[slug]': ['./assets/og/**'],
+    '/og-image.png': ['./assets/og/**'],
   },
   // Two old posts removed 18 Dec 2026 (unprovable numbers); send their
   // addresses to the posts that cover the topic properly.
   async redirects() {
     return [
+      // One address for the site: every www page forwards, in one hop, to the
+      // same page on rachnabuilds.com (308). Task 3b, 19 Dec 2026.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.rachnabuilds.com' }],
+        destination: 'https://rachnabuilds.com/:path*',
+        permanent: true,
+      },
       { source: '/blog/shopify-conversion-mistakes', destination: '/blog/shopify-conversion-audit-checklist', permanent: true },
       { source: '/blog/shopify-pagespeed-optimization-guide', destination: '/blog/shopify-speed-benchmarks-2026', permanent: true },
     ];

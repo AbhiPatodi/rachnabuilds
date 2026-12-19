@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { breadcrumbSchema } from '@/lib/seo';
+import { JsonLd } from '@/app/components/JsonLd';
 import CROChecklistClient from './CROChecklistClient';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
 export default function CROChecklistPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([['Free tools', '/tools'], ['50-Point Shopify CRO Checklist', '/tools/cro-checklist']])} />
       <SiteNav />
       <CROChecklistClient />
       <SiteFooter />
