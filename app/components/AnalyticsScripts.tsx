@@ -1,7 +1,9 @@
 'use client'
 import Script from 'next/script'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
+import { isOurs } from '@/lib/ours'
 
 // Our own admin/portal browsing is not marketing traffic. Loading the
 // trackers there inflated every GA number with our own sessions, and — worse —
@@ -12,19 +14,33 @@ const INTERNAL_PREFIXES = ['/admin', '/admin-login', '/portal', '/reports', '/re
 
 export function AnalyticsScripts() {
   const pathname = usePathname()
-  const isInternal = INTERNAL_PREFIXES.some(
+  // A browser marked as ours (?ours=1, see lib/ours.ts) loads no trackers.
+  // localStorage only exists in the browser, so this is decided after the
+  // first render; until then nothing loads (the scripts are afterInteractive
+  // anyway, so real visitors lose nothing).
+  const [ours, setOurs] = useState<boolean | null>(null)
+  useEffect(() => {
+    const o = isOurs()
+    setOurs(o)
+    // Google's own off switch: nothing is sent even if gtag was already
+    // loaded earlier in this tab.
+    const ga = process.env.NEXT_PUBLIC_GA4_ID
+    if (ga) (window as unknown as Record<string, boolean>)[`ga-disable-${ga}`] = o
+  }, [pathname])
+
+  const skip = ours !== false || INTERNAL_PREFIXES.some(
     (p) => pathname === p || pathname?.startsWith(p + '/') || pathname?.startsWith(p),
   )
 
-  const ga4Id = isInternal ? undefined : process.env.NEXT_PUBLIC_GA4_ID
-  const clarityId = isInternal ? undefined : process.env.NEXT_PUBLIC_CLARITY_ID
-  const metaPixelId = isInternal ? undefined : process.env.NEXT_PUBLIC_META_PIXEL_ID
+  const ga4Id = skip ? undefined : process.env.NEXT_PUBLIC_GA4_ID
+  const clarityId = skip ? undefined : process.env.NEXT_PUBLIC_CLARITY_ID
+  const metaPixelId = skip ? undefined : process.env.NEXT_PUBLIC_META_PIXEL_ID
 
   return (
     <>
-      {/* Vercel Analytics — kept on everywhere; its dashboard is ours alone
+      {/* Vercel Analytics — on everywhere except a browser marked as ours; its dashboard is ours alone
           and never feeds an ad platform. */}
-      <Analytics />
+      <Analytics beforeSend={(event) => (isOurs() ? null : event)} />
 
       {/* Google Analytics 4 */}
       {ga4Id && (
