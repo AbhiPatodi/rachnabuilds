@@ -16,6 +16,14 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rachnabuilds.com'),
+  // Lets Google show a large picture (Discover, results). A page that sets
+  // its own robots (reports, proposals, admin, portal, training, audit)
+  // replaces this whole object, so its noindex still wins.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
   title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
   description:
     "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",

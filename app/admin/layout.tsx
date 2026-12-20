@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import './admin.css';
 import Link from 'next/link';
 import LogoutButton from './LogoutButton';
@@ -8,6 +9,9 @@ import { ThemeToggle } from '@/app/components/ThemeToggle';
 import { currentSession } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
+
+// Private page: never in search results.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const LogoSVG = () => (
   <svg viewBox="0 0 64 72" fill="none" width="28" height="32">

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import crypto from 'crypto';
 import { prisma } from '@/lib/prisma';
@@ -6,6 +7,9 @@ import PortalView, { ReportWithSectionsAndDocs } from './PortalView';
 import { isAdminToken, isReportSession } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
+
+// Private page: never in search results.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 interface PageProps {
   params: Promise<{ slug: string }>;
