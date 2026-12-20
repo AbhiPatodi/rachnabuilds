@@ -39,6 +39,24 @@ const components: Components = {
   blockquote({ children }) {
     return <CopyQuote>{children}</CopyQuote>;
   },
+  // ![alt](src "caption") becomes a figure: the picture, then the caption
+  // under it. A paragraph holding only a picture is unwrapped so the figure
+  // is not put inside a <p> (invalid HTML).
+  p({ node, children }) {
+    const only = node?.children?.length === 1 ? node.children[0] : null;
+    if (only && only.type === "element" && only.tagName === "img") return <>{children}</>;
+    return <p>{children}</p>;
+  },
+  img({ src, alt, title }) {
+    if (typeof src !== "string" || !src) return null;
+    return (
+      <figure className="md-figure">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt || ""} loading="lazy" decoding="async" />
+        {title && <figcaption>{title}</figcaption>}
+      </figure>
+    );
+  },
   // A post's visible title is rendered by the page itself; any "# " line in
   // the text becomes a section heading so the page never has two h1s.
   h1({ children }) {
@@ -82,6 +100,9 @@ export const markdownStyles = `
 .md th, .md td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); }
 .md th { color: var(--text); font-weight: 700; background: var(--bg-elevated); white-space: nowrap; }
 .md tr:last-child td { border-bottom: 0; }
+.md-figure { margin: 8px 0 28px; }
+.md-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.md-figure figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted, var(--text-secondary)); }
 .md-quote { position: relative; margin: 0 0 24px; padding: 16px 18px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; }
 .md-quote-body { color: var(--text); font-size: 15px; }
 .md-quote-body p { margin: 0 0 10px; white-space: pre-line; }
