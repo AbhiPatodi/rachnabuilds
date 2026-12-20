@@ -64,6 +64,8 @@ export default function Home() {
   return (
     <div className={`c-root ${studioFonts}`}>
       <JsonLd data={faqSchema(faq)} />
+      {/* Tells Google the site name shown above search results (home page only). */}
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rachna Builds', url: 'https://rachnabuilds.com/' }} />
 
       {/* HERO — deep green block, cream condensed caps */}
       <section className="c-hero">
