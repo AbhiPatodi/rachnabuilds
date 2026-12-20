@@ -14,15 +14,6 @@ type Post = {
   createdAt: Date;
 };
 
-const GRADIENTS = [
-  "linear-gradient(135deg, rgba(6,214,160,.15) 0%, rgba(167,139,250,.1) 100%)",
-  "linear-gradient(135deg, rgba(255,107,107,.12) 0%, rgba(251,191,36,.08) 100%)",
-  "linear-gradient(135deg, rgba(167,139,250,.15) 0%, rgba(6,214,160,.08) 100%)",
-  "linear-gradient(135deg, rgba(251,191,36,.12) 0%, rgba(255,107,107,.08) 100%)",
-  "linear-gradient(135deg, rgba(99,102,241,.15) 0%, rgba(6,214,160,.1) 100%)",
-  "linear-gradient(135deg, rgba(6,214,160,.1) 0%, rgba(99,102,241,.12) 100%)",
-];
-
 function formatDate(date: Date | null): string {
   if (!date) return "";
   return new Date(date).toLocaleDateString("en-US", {
@@ -108,18 +99,6 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
           aspect-ratio: 16/9;
           object-fit: cover;
           display: block;
-        }
-        .blog-card-placeholder {
-          width: 100%;
-          aspect-ratio: 16/9;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: var(--mono);
-          font-size: 12px;
-          letter-spacing: .1em;
-          text-transform: uppercase;
-          color: var(--text-muted);
         }
         .blog-card-body {
           padding: 20px;
@@ -241,21 +220,17 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
         <div className="blog-grid">
           {filtered.map((post, idx) => (
             <Link key={post.id} href={`/blog/${post.slug}`} className="blog-card">
-              {post.coverImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={post.coverImage}
-                  alt={post.title}
-                  className="blog-card-img"
-                />
-              ) : (
-                <div
-                  className="blog-card-placeholder"
-                  style={{ background: GRADIENTS[idx % GRADIENTS.length] }}
-                >
-                  Post
-                </div>
-              )}
+              {/* A post with no cover uses its own share picture (/og/blog/<slug>,
+                  1200x630). The 16:9 card trims 40px off each side; the
+                  picture keeps 72px of margin there, so nothing is cut. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={post.coverImage || `/og/blog/${post.slug}`}
+                alt={post.title}
+                className="blog-card-img"
+                loading={idx < 3 ? undefined : 'lazy'}
+                style={post.coverImage ? undefined : { background: '#FAF4DF' }}
+              />
               <div className="blog-card-body">
                 {post.tags.length > 0 && (
                   <div className="blog-card-tags">
