@@ -8,17 +8,17 @@ export const metadata: Metadata = pageMeta({
   path: '/terms',
   title: 'Terms of Service | Rachna Builds',
   description:
-    'The terms that apply when you use rachnabuilds.com, book a free store audit, or engage Rachna Builds for Shopify design and development work.',
+    'The terms that apply when you use rachnabuilds.com, ask for a free store audit, or engage Rachna Builds for Shopify design and development work.',
 });
 
 export default function TermsPage() {
   return (
     <>
       <SiteNav />
-      <LegalPage title="Terms of Service" updated="13 September 2026">
+      <LegalPage title="Terms of Service" updated="21 December 2026">
         <p>
-          These terms apply when you use rachnabuilds.com, book a free store audit call, or engage
-          Rachna Builds for design and development work. Please read them before booking.
+          These terms apply when you use rachnabuilds.com, ask for a free store audit, or engage
+          Rachna Builds for design and development work. Please read them before you do.
         </p>
 
         <h2>Who we are</h2>
@@ -31,11 +31,11 @@ export default function TermsPage() {
         <h2>The free store audit</h2>
         <ul>
           <li>
-            The audit call is genuinely free and carries no obligation to buy anything. It typically
-            runs 30 minutes.
+            The audit is free and carries no obligation to buy anything. You send your store link
+            through the form on our free audit page, and we email you a report.
           </li>
           <li>
-            During the call we review your store and point out the issues we believe are costing you
+            In the report we review your store and point out the issues we believe are costing you
             conversions. You are welcome to act on that advice yourself, with your own team, or with
             another agency.
           </li>
@@ -45,8 +45,7 @@ export default function TermsPage() {
             product, pricing, traffic, market and execution.
           </li>
           <li>
-            We may decline or end a call if it becomes clear we are not a fit, and we ask the same
-            courtesy in return. Please give us notice if you cannot attend a booked slot.
+            We may decline an audit request if it becomes clear we are not a fit.
           </li>
         </ul>
 
@@ -104,7 +103,7 @@ export default function TermsPage() {
 
         <h2>Changes</h2>
         <p>
-          We may update these terms; the version on this page at the time you book or sign is the
+          We may update these terms; the version on this page at the time you ask for an audit or sign is the
           one that applies to you.
         </p>
 

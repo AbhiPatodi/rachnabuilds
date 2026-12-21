@@ -76,7 +76,7 @@ export default function CROChecklistClient() {
         <div className="tool-tag">Free · Sent to your inbox</div>
         <h1 className="tool-h1">50-Point Shopify<br />CRO Checklist</h1>
         <p className="tool-sub">
-          The exact checklist I run through on every client store audit.<br />
+          The exact checklist we run through on every client store audit.<br />
           Covers homepage, product pages, checkout, UX, and trust signals.
         </p>
       </div>

@@ -20,7 +20,7 @@ import { JsonLd } from './components/JsonLd';
 export const metadata: Metadata = pageMeta({
   path: '',
   title: 'Rachna Builds — Shopify Conversion Optimization & Store Development',
-  description: 'Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.',
+  description: 'Rachna Jain, Shopify conversion specialist and store developer. We fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.',
   imageAlt: 'Rachna Builds — Shopify & E-Commerce Developer',
 });
 

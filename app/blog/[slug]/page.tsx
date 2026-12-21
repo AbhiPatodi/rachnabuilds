@@ -21,7 +21,7 @@ function formatDate(date: Date | null): string {
 /** Posts whose text was really rewritten after it first went out, with the
  *  day of the rewrite. Small fixes (a link, a picture, one number) do not count. */
 const REWRITTEN: Record<string, string> = {
-  'shopify-traffic-but-no-sales': '2026-12-19',
+  'shopify-traffic-but-no-sales': '2026-12-18',
 };
 
 /** Short text about the author, shown at the end of every post. */
@@ -377,7 +377,7 @@ export default async function BlogPostPage({
             <div className="cta-card-text">
               <h3>Want to work together?</h3>
               <p>
-                Got a Shopify, WordPress, WooCommerce, or Webflow project in mind? Let&apos;s talk — I&apos;d love to help bring your store to life.
+                Got a Shopify, WordPress, WooCommerce, or Webflow project in mind? Let&apos;s talk — we&apos;d love to help bring your store to life.
               </p>
             </div>
             <Link href="/contact" className="cta-card-btn">

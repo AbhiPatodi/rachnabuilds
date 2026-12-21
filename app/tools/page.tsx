@@ -6,20 +6,20 @@ import SiteFooter from '@/app/components/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Free E-Commerce Tools | Rachna Builds',
-  description: 'Free tools for Shopify and WordPress store owners — speed checker, CRO checklist, and personal store audit. No signup required.',
+  description: 'Free tools for Shopify and WordPress store owners — speed checker, CRO checklist, and personal store audit.',
   alternates: {
     canonical: 'https://rachnabuilds.com/tools',
   },
   openGraph: {
     title: 'Free E-Commerce Tools — Rachna Builds',
-    description: 'Free Shopify & WordPress tools — speed checker, CRO checklist, and personal store audit. No signup required.',
+    description: 'Free Shopify & WordPress tools — speed checker, CRO checklist, and personal store audit.',
     url: 'https://rachnabuilds.com/tools',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Free E-Commerce Tools — Rachna Builds' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free E-Commerce Tools — Rachna Builds',
-    description: 'Free Shopify & WordPress tools — speed checker, CRO checklist, and personal store audit. No signup.',
+    description: 'Free Shopify & WordPress tools — speed checker, CRO checklist, and personal store audit.',
     images: ['/og-image.png'],
   },
 };
@@ -32,7 +32,7 @@ export default function ToolsPage() {
       <div style={{ height: 72 }} />
 
       <div className="tool-hero">
-        <div className="tool-tag">Free · No Signup Required</div>
+        <div className="tool-tag">Free</div>
         <h1 className="tool-h1">Free E-Commerce Tools</h1>
         <p className="tool-sub">
           Everything you need to diagnose and improve your Shopify or WordPress store&apos;s performance.<br />
@@ -69,7 +69,7 @@ export default function ToolsPage() {
             <li>✓ 50 actionable checkpoints</li>
             <li>✓ 5 categories covered</li>
             <li>✓ Interactive — track your score</li>
-            <li>✓ Free, instant access</li>
+            <li>✓ Free: enter your email and we send you the checklist</li>
           </ul>
           <div className="tools-card-cta">Get Free Checklist →</div>
         </Link>
@@ -95,8 +95,8 @@ export default function ToolsPage() {
       </div>
 
       <div className="tools-footer-cta">
-        <h2>Want an expert to do this for you?</h2>
-        <p>Book a free 30-minute call to discuss your store's specific challenges.</p>
+        <h2>Want us to check your store for you?</h2>
+        <p>Send us your store link and we email you a free report, with the fixes in order.</p>
         <Link href="/free-audit" className="tool-cta-btn">Get Free Audit →</Link>
       </div>
     </div>

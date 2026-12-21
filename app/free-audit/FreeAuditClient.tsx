@@ -143,7 +143,7 @@ export default function FreeAuditClient({ children }: { children?: ReactNode }) 
             </button>
 
             <p className="tool-privacy">
-              No spam. Your details are used only to send your audit.
+              No spam. We use your details to send your audit and, as our <a href="/privacy">privacy policy</a> explains, to measure which of our ads and pages work.
             </p>
           </form>
         )}

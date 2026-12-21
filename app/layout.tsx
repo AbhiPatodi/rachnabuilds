@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
   description:
-    "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
+    "Rachna Jain, Shopify conversion specialist and store developer. We fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
   keywords: [
     'Shopify conversion optimization', 'Shopify CRO specialist', 'Shopify conversion rate',
     'Shopify developer', 'Shopify expert', 'Shopify store build',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rachna Builds — Shopify Conversion Optimization & Store Development",
     description:
-      "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
+      "Rachna Jain, Shopify conversion specialist and store developer. We fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
     // No url here on purpose: each page sets its own (lib/seo.ts pageMeta),
     // so a page can never share the home address by accident.
     siteName: "Rachna Builds",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     creator: "@rachnabuilds",
     description:
-      "Rachna Jain, Shopify conversion specialist and store developer. I fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
+      "Rachna Jain, Shopify conversion specialist and store developer. We fix underperforming stores and build new ones made to convert. 50+ stores, 4+ years.",
   },
 };
 
