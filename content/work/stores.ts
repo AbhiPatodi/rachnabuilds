@@ -186,6 +186,7 @@ export const stores: Store[] = [
         ] },
         { h: 'What changed', p: [
           'The owner now runs the store on their own account, with a catalogue that matches her sheet product for product.',
+          'Why there are three product counts: the 223 moved included 11 products that were already in the store before our import of 212, and the latest sheet showed four charms twice (front and back photos of the same charm), so each pair became one product, leaving 208.',
         ] },
       ],
     },

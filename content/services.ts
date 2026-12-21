@@ -4,7 +4,9 @@
 export type Service = {
   slug: string;
   n: string;
-  name: string;          // card + h1
+  name: string;          // card, menu and buttons
+  h1?: string;           // big heading on the page (falls back to name)
+  proofLabel?: string;   // heading over the store cards
   short: string;         // one line for cards
   title: string;         // <title>
   description: string;   // meta description
@@ -19,6 +21,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'new-shopify-store',
+    h1: 'New Shopify store build',
     n: '01',
     name: 'New Shopify store',
     short: 'A store built around your products, from the theme to the last checkout setting.',
@@ -50,6 +53,8 @@ export const services: Service[] = [
   },
   {
     slug: 'fix-shopify-store',
+    h1: 'Fix a Shopify store that does not sell',
+    proofLabel: 'Stores we have worked on',
     n: '02',
     name: 'Fix a store that does not sell',
     short: 'We go through your store the way a shopper does and fix what stops the order.',
@@ -81,6 +86,7 @@ export const services: Service[] = [
   },
   {
     slug: 'move-to-shopify',
+    h1: 'Move your store to Shopify',
     n: '03',
     name: 'Move to Shopify',
     short: 'From WooCommerce, Wix, a spreadsheet or another store, without losing products or links.',
@@ -112,6 +118,7 @@ export const services: Service[] = [
   },
   {
     slug: 'shopify-speed',
+    h1: 'Shopify speed optimisation',
     n: '04',
     name: 'Speed work',
     short: 'Slow pages lose orders. We find what slows yours down and remove it.',

@@ -31,7 +31,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="c-hero c-pagehero">
         <StudioHeader />
         <p className="c-kicker"><span>(Service +{s.n})</span></p>
-        <h1 className="c-h1">{s.name}</h1>
+        <h1 className="c-h1">{s.h1 ?? s.name}</h1>
         <p className="c-pagehero-sub">{s.intro}</p>
         <ReceiptEdge fill="#FAF4DF" />
       </section>
@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p style={{ marginTop: 36 }}><a className="c-btn c-btn-yellow c-btn-big" href="/start">Start a project →</a></p>
         </article>
         <aside className="c-story-side">
-          <p className="c-label">Stores where we did this</p>
+          <p className="c-label">{s.proofLabel ?? 'Stores where we did this'}</p>
           {proof.map(st => <StoreCard key={st!.slug} s={st!} />)}
         </aside>
       </div>

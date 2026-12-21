@@ -18,6 +18,16 @@ function formatDate(date: Date | null): string {
   });
 }
 
+/** Posts whose text was really rewritten after it first went out, with the
+ *  day of the rewrite. Small fixes (a link, a picture, one number) do not count. */
+const REWRITTEN: Record<string, string> = {
+  'shopify-traffic-but-no-sales': '2026-12-19',
+};
+
+/** Short text about the author, shown at the end of every post. */
+const AUTHOR_BIO =
+  'Rachna Jain builds and fixes Shopify stores. She has worked on more than 50 stores over four years, for brands in India, the UK, France, the US and Australia. She writes these guides from the problems she sees inside real store admins. Rachna Builds is a Shopify Partner.';
+
 /** If the text starts with a "# Heading" line, that is the heading people
  *  see (post.title stays the title for Google and the browser tab). It is
  *  taken out of the body so it never shows twice. */
@@ -111,7 +121,7 @@ export default async function BlogPostPage({
     "image": post.coverImage || ogImageFor('blog', post.slug),
     "datePublished": post.publishedAt?.toISOString() ?? post.createdAt.toISOString(),
     "dateModified": post.updatedAt.toISOString(),
-    "author": { "@type": "Person", "name": "Rachna Jain", "url": "https://rachnabuilds.com" },
+    "author": { "@type": "Person", "name": "Rachna Jain", "url": `https://rachnabuilds.com/blog/${post.slug}#about-author` },
     "publisher": { "@type": "Person", "name": "Rachna Jain", "url": "https://rachnabuilds.com" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": `https://rachnabuilds.com/blog/${post.slug}` },
   };
@@ -201,6 +211,24 @@ export default async function BlogPostPage({
           letter-spacing: .06em;
           margin-bottom: 32px;
         }
+        .post-author { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .post-about {
+          margin-top: 48px;
+          padding: 20px 22px;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          scroll-margin-top: 96px;
+        }
+        .post-about h2 {
+          font-family: var(--mono);
+          font-size: 12px;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          color: var(--text-muted);
+          margin: 0 0 8px;
+        }
+        .post-about p { margin: 0; color: var(--text-secondary); line-height: 1.7; font-size: 15px; }
         .post-divider {
           height: 1px;
           background: var(--border);
@@ -317,12 +345,19 @@ export default async function BlogPostPage({
           <h1 className="post-title">{heading}</h1>
 
           <div className="post-meta">
-            {formatDate(post.publishedAt ?? post.createdAt)}
+            By <a href="#about-author" className="post-author">Rachna Jain</a>
+            {' · '}{formatDate(post.publishedAt ?? post.createdAt)}
+            {REWRITTEN[post.slug] && <> · Updated {formatDate(new Date(REWRITTEN[post.slug]))}</>}
           </div>
 
           <div className="post-divider" />
 
           <Markdown text={body} />
+
+          <section id="about-author" className="post-about" aria-label="About the author">
+            <h2>About the author</h2>
+            <p>{AUTHOR_BIO}</p>
+          </section>
 
           {related.length > 0 && (
             <aside className="post-related" aria-label="Related posts">
