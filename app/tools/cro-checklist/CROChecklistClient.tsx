@@ -5,12 +5,6 @@ import Link from 'next/link';
 import '../tools.css';
 import { CHECKLIST } from '@/lib/croChecklist';
 
-const PREVIEW_ITEMS = [
-  'Hero section is fully visible above the fold without scrolling',
-  'Add to Cart button is above the fold on both desktop and mobile',
-  'Guest checkout is available (no forced account creation)',
-];
-
 export default function CROChecklistClient() {
   const [unlocked, setUnlocked] = useState(false);
   const [sentTo, setSentTo] = useState('');
@@ -73,7 +67,7 @@ export default function CROChecklistClient() {
       <div style={{ height: 72 }} />
 
       <div className="tool-hero">
-        <div className="tool-tag">Free · Sent to your inbox</div>
+        <div className="tool-tag">Free · No sign-up needed to read it</div>
         <h1 className="tool-h1">50-Point Shopify<br />CRO Checklist</h1>
         <p className="tool-sub">
           The exact checklist we run through on every client store audit.<br />
@@ -81,26 +75,17 @@ export default function CROChecklistClient() {
         </p>
       </div>
 
-      {/* Preview (teaser) */}
+      {/* All 50 points as plain text, in the first HTML (no sign-up needed) */}
       {!unlocked && (
-        <div className="checklist-preview">
-          <div className="checklist-preview-label">Preview (3 of 50 items)</div>
-          {PREVIEW_ITEMS.map(item => (
-            <div key={item} className="checklist-preview-item">
-              <span className="checklist-preview-box" />
-              <span>{item}</span>
-            </div>
+        <div className="checklist-static">
+          {CHECKLIST.map(section => (
+            <section key={section.heading} className="checklist-section">
+              <h2 className="checklist-section-title">{section.heading}</h2>
+              <ul className="checklist-static-list">
+                {section.items.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
           ))}
-          <div className="checklist-preview-blur">
-            <div className="checklist-blur-items">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="checklist-blur-row" style={{ width: `${70 + i * 7}%` }} />
-              ))}
-            </div>
-            <div className="checklist-blur-overlay">
-              <span>+ 47 more items →</span>
-            </div>
-          </div>
         </div>
       )}
 
@@ -108,15 +93,15 @@ export default function CROChecklistClient() {
       {!unlocked && sentTo && (
         <div className="checklist-gate">
           <h2>Check your inbox 📬</h2>
-          <p>We&apos;ve emailed the full 50-point checklist to <strong>{sentTo}</strong>. Open the link in that email for the interactive version with a score.</p>
+          <p>We&apos;ve emailed your link to the interactive checklist to <strong>{sentTo}</strong>. Open the link in that email for the interactive version with a score.</p>
           <p className="tool-privacy">Nothing there in 5 minutes? Check spam or Promotions, or <button type="button" onClick={() => setSentTo('')} style={{ background: 'none', border: 0, padding: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>try a different email</button>.</p>
         </div>
       )}
 
       {!unlocked && !sentTo && (
         <div className="checklist-gate">
-          <h2>Get the checklist — free</h2>
-          <p>We&apos;ll email you the full 50-point checklist.</p>
+          <h2>Want to score your own store?</h2>
+          <p>Enter your email and we send you a link to the interactive checklist. Tick each point and see your score out of 50.</p>
           {linkError && <p className="tool-error">That link has expired or isn&apos;t valid. Enter your email to get a fresh one.</p>}
           <form className="checklist-gate-form" onSubmit={handleSubmit}>
             <input
@@ -141,7 +126,7 @@ export default function CROChecklistClient() {
             />
             {error && <p className="tool-error">{error}</p>}
             <button type="submit" className="tool-submit-btn" disabled={loading}>
-              {loading ? 'Sending…' : 'Email Me the Checklist →'}
+              {loading ? 'Sending…' : 'Email Me the Link →'}
             </button>
           </form>
           <p className="tool-privacy">No spam. Unsubscribe any time.</p>

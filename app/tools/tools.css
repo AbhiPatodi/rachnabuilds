@@ -735,3 +735,19 @@
 [data-theme="light"] .tool-field textarea {
   background: #F4F3F0;
 }
+
+/* Static 50-point list (shown to everyone, before the email form) */
+.checklist-static { margin-bottom: 8px; }
+.checklist-static-list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+.checklist-static-list li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+.checklist-static-list li::marker { color: var(--accent); }

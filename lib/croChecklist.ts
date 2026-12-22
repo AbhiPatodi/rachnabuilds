@@ -1,8 +1,10 @@
-// The 50-point Shopify CRO checklist — shared by the /tools page and the
-// email that delivers it to the lead.
+// The 50-point Shopify CRO checklist — shared by the /tools/cro-checklist page
+// and the email that delivers it to the lead. `category` (with emoji) is used in
+// the email and the scored version; `heading` is the plain sub-heading on the page.
 export const CHECKLIST = [
   {
     category: '🏠 Homepage',
+    heading: 'Homepage',
     items: [
       'Hero section is fully visible above the fold without scrolling',
       'Value proposition is clear within 5 seconds of landing',
@@ -18,6 +20,7 @@ export const CHECKLIST = [
   },
   {
     category: '🛍 Product Pages',
+    heading: 'Product pages',
     items: [
       'Product images are high quality and support zoom on desktop',
       'Minimum 3–5 product images shown per variant',
@@ -33,6 +36,7 @@ export const CHECKLIST = [
   },
   {
     category: '🛒 Cart & Checkout',
+    heading: 'Cart and checkout',
     items: [
       'Cart is accessible with one click or tap from any page',
       'Cart shows product image, name, price, and quantity together',
@@ -48,6 +52,7 @@ export const CHECKLIST = [
   },
   {
     category: '🧭 Navigation & UX',
+    heading: 'Navigation and ease of use',
     items: [
       'Mobile menu is easy to open and navigate with one hand',
       'Search is accessible from all pages',
@@ -63,6 +68,7 @@ export const CHECKLIST = [
   },
   {
     category: '⭐ Trust & Social Proof',
+    heading: 'Trust and reviews',
     items: [
       'Star ratings are visible on product cards in collection pages',
       'Total review count is shown alongside star rating',
