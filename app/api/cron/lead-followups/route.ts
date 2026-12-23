@@ -6,7 +6,11 @@ import { sendPushToAll, sendPushToMember } from '@/lib/webpush';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-// Runs every 10 minutes (GitHub Actions, call-reminders.yml). Two jobs:
+// Runs every 5 minutes on Vercel Cron (vercel.json). GitHub's scheduled runs
+// (call-reminders.yml, every 10 minutes) stay as a backup only: on 17 Nov they
+// came so late that a lead got its "1-hour" alarm after 3 hours and no
+// 15-minute alarm. Overlapping runs are safe: each alarm is claimed before it
+// is sent (updateMany on speedAlarms below). Two jobs:
 //  1. Speed-to-lead alarm — a new lead nobody has acted on gets a push at
 //     15 minutes (to whoever it's assigned to, else the owner) and at 60
 //     (to the assignee AND the owner — the escalation). "Acted on" = any
