@@ -7,6 +7,7 @@ import { rateLimitIp } from '@/lib/rateLimit';
 import { normalizeStoreUrl } from '@/lib/storeUrl';
 import { autoAssign } from '@/lib/team';
 import { savedVia } from '@/lib/foundVia';
+import { heardFromValue } from '@/lib/heardFrom';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +16,8 @@ export async function POST(req: NextRequest) {
     if (!(await rateLimitIp(req, 'free-audit', 5, 3600_000))) {
       return NextResponse.json({ error: 'Too many requests — please try again in an hour.' }, { status: 429 });
     }
-    const { name, email, storeUrl, revenue, phone } = await req.json();
+    const { name, email, storeUrl, revenue, phone, heardFrom } = await req.json();
+    const heard = heardFromValue(heardFrom);
 
     if (!name?.trim() || String(name).length > 120) return NextResponse.json({ error: 'Name required' }, { status: 400 });
     if (!email?.trim() || String(email).length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -45,8 +47,10 @@ export async function POST(req: NextRequest) {
         utmSource: 'website',
         utmMedium: 'free-audit',
         foundVia: savedVia(req),
+        heardFrom: heard,
       },
-      update: { storeUrl: store.url, phone: cleanPhoneNo, ...(cleanRevenue ? { revenue: cleanRevenue } : {}) },
+      // An answer given now is kept; a blank one never wipes an earlier answer.
+      update: { storeUrl: store.url, phone: cleanPhoneNo, ...(cleanRevenue ? { revenue: cleanRevenue } : {}), ...(heard ? { heardFrom: heard } : {}) },
     });
 
     // A double submit by the same person shouldn't burn two audit runs — but a
@@ -79,6 +83,7 @@ export async function POST(req: NextRequest) {
           { label: 'Phone / WhatsApp', value: cleanPhoneNo },
           { label: 'Store URL', value: store.url },
           ...(cleanRevenue ? [{ label: 'Revenue', value: cleanRevenue }] : []),
+          ...(heard ? [{ label: 'Heard about us', value: heard }] : []),
         ],
       }).catch(() => {});
     });

@@ -4,6 +4,7 @@ import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../componen
 import { StudioLogos } from '../components/studio/Logos';
 import { stores } from '@/content/work/stores';
 import { StoreCard as Card } from '../components/studio/StoreCard';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = pageMeta({
   path: '/work',
@@ -44,7 +45,7 @@ export default function WorkPage() {
         Need AI, automation or an app around your store? That is <a href="https://raahilabs.com" target="_blank" rel="noopener noreferrer">RaahiLabs</a>. Rachna Builds is its Shopify studio.
       </div>
 
-      <StudioFooter />
+      <StudioFooter updated={pageDate('/work')} />
     </StudioRoot>
   );
 }

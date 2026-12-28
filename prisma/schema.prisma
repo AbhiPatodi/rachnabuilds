@@ -167,6 +167,9 @@ model BlogPost {
   tags        String[]
   isPublished Boolean   @default(false)
   publishedAt DateTime?
+  // When the title, excerpt or text last changed. updatedAt moves on ANY save
+  // (publish switch, cover, tags); this moves only when the words do.
+  contentUpdatedAt DateTime @default(now())
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
@@ -193,6 +196,7 @@ model ContactLead {
   budget    String?
   message   String
   foundVia  String?  // lib/foundVia: google, chatgpt, instagram…
+  heardFrom String?  // lib/heardFrom: what they chose in "How did you hear about us?"
   status    String   @default("new")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -449,6 +453,7 @@ model PortalLead {
   platform          String?
   message           String?
   foundVia          String?   // lib/foundVia: google, chatgpt, instagram…
+  heardFrom         String?   // lib/heardFrom: what they chose in "How did you hear about us?"
   status            String    @default("new")   // new | contacted | converted | archived
   convertedClientId String?
   createdAt         DateTime  @default(now())
@@ -524,6 +529,7 @@ model FunnelLead {
   utmCampaign   String?
   utmContent    String?
   foundVia      String?   // lib/foundVia: google, chatgpt, instagram… (website forms only)
+  heardFrom     String?   // lib/heardFrom: what they chose in "How did you hear about us?"
   notes         String?
   formAnswers   Json?     // Instant Form qualifying answers: { "question text": "answer" }
   leadIntel     Json?     // lib/leadIntel: Meta details, area-code state/time zone, email type, device/location visits

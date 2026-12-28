@@ -10,6 +10,7 @@ interface Lead {
   phone: string | null;
   service: string | null;
   budget: string | null;
+  heardFrom: string | null;
   message: string;
   status: string;
   createdAt: string;
@@ -321,6 +322,12 @@ export default function LeadsPage() {
                             <>
                               <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Budget:</span>
                               <span style={{ color: 'var(--text)' }}>{lead.budget}</span>
+                            </>
+                          )}
+                          {lead.heardFrom && (
+                            <>
+                              <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Heard about us:</span>
+                              <span style={{ color: 'var(--text)' }}>{lead.heardFrom}</span>
                             </>
                           )}
                           <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Received:</span>

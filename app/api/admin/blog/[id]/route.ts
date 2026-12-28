@@ -26,6 +26,15 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
     }
   }
 
+  // The post's "Updated" date moves only when its words change, not on a
+  // publish switch, cover or tag change. Never set from outside.
+  delete body.contentUpdatedAt;
+  if (body.title !== undefined || body.excerpt !== undefined || body.content !== undefined) {
+    const before = await prisma.blogPost.findUnique({ where: { id }, select: { title: true, excerpt: true, content: true } });
+    const changed = (k: 'title' | 'excerpt' | 'content') => body[k] !== undefined && (body[k] ?? null) !== (before?.[k] ?? null);
+    if (before && (changed('title') || changed('excerpt') || changed('content'))) body.contentUpdatedAt = new Date();
+  }
+
   // Normalise tags to array if provided
   if (body.tags !== undefined && !Array.isArray(body.tags)) {
     body.tags = [];

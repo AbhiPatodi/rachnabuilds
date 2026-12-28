@@ -2,39 +2,25 @@ import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { storyStores } from '@/content/work/stores'
 import { services } from '@/content/services'
+import { pageDate, postDay } from '@/lib/pageDates'
 
 // Rebuild at most hourly so published/unpublished blog posts show up without a redeploy.
 export const revalidate = 3600
 
-/* The date each page's content last really changed (from git history,
-   19 Dec 2026). Update a date here when you change that page's words.
-   A page with no date is listed without lastmod rather than with a guess. */
-const CHANGED: Record<string, string> = {
-  '':                     '2026-12-19', // home description
-  '/work':                '2026-12-18',
-  '/services':            '2026-12-18',
-  '/contact':             '2026-12-19', // WooCommerce move link
-  '/start':               '2026-12-19', // note line
-  '/free-audit':          '2026-12-18',
-  '/tools':               '2026-12-18',
-  '/tools/cro-checklist': '2026-12-18',
-  '/tools/pagespeed':     '2026-12-18',
-  '/privacy':             '2026-12-18',
-  '/terms':               '2026-09-13',
-}
-const SERVICES_CHANGED = '2026-12-18' // content/services.ts
-const WORK_CHANGED = '2026-12-18'     // content/work/stores.ts
-
-const day = (d: string) => new Date(`${d}T00:00:00Z`)
+/* lastmod = the day the page's words last changed. Pages read lib/pageDates
+   (the same list that prints "Updated …" on each page); posts read
+   blog_posts.contentUpdatedAt. A page with no true date is listed without
+   lastmod rather than with a guess. */
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://rachnabuilds.com'
 
   const posts = await prisma.blogPost.findMany({
     where: { isPublished: true, publishedAt: { lte: new Date() } },
-    select: { slug: true, updatedAt: true },
+    select: { slug: true, contentUpdatedAt: true, publishedAt: true, createdAt: true },
   })
-  const newestPost = posts.reduce<Date | undefined>((m, p) => (!m || p.updatedAt > m ? p.updatedAt : m), undefined)
+  const postDays = posts.map(p => ({ slug: p.slug, day: postDay(p) }))
+  const newestPost = postDays.map(p => p.day).sort().pop()
 
   const staticRoutes = [
     { route: '',                    priority: 1.0, freq: 'weekly'  },
@@ -51,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: '/terms',              priority: 0.3, freq: 'monthly' },
   ].map(({ route, priority, freq }) => {
     // The blog list changes when its newest post does.
-    const last = route === '/blog' ? newestPost : CHANGED[route] ? day(CHANGED[route]) : undefined
+    const last = route === '/blog' ? newestPost : pageDate(route)
     return {
       url: `${baseUrl}${route}`,
       ...(last ? { lastModified: last } : {}),
@@ -60,23 +46,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  const blogRoutes = posts.map(post => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: post.updatedAt,
+  const blogRoutes = postDays.map(p => ({
+    url: `${baseUrl}/blog/${p.slug}`,
+    lastModified: p.day,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))
 
   const workRoutes = storyStores.map(st => ({
     url: `${baseUrl}/work/${st.slug}`,
-    lastModified: day(WORK_CHANGED),
+    lastModified: pageDate(`/work/${st.slug}`),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))
 
   const serviceRoutes = services.map(sv => ({
     url: `${baseUrl}/services/${sv.slug}`,
-    lastModified: day(SERVICES_CHANGED),
+    lastModified: pageDate(`/services/${sv.slug}`),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))

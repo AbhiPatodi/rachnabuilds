@@ -5,6 +5,7 @@ import { sendPushToAll } from "@/lib/webpush";
 import { notifyNewLead } from "@/lib/email";
 import { cleanPhone, PHONE_ERROR } from "@/lib/phone";
 import { savedVia } from "@/lib/foundVia";
+import { heardFromValue } from "@/lib/heardFrom";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,7 @@ export async function POST(req: NextRequest) {
     }
     const body = await req.json();
     const { name, email, phone, service, budget, message } = body;
+    const heard = heardFromValue(body.heardFrom);
     if (String(name ?? "").length > 120 || String(email ?? "").length > 200 || String(message ?? "").length > 5000) {
       return NextResponse.json({ error: "Message too long" }, { status: 400 });
     }
@@ -47,6 +49,7 @@ export async function POST(req: NextRequest) {
         budget: budget?.trim()?.slice(0, 80) || null,
         message: message.trim(),
         foundVia: savedVia(req),
+        heardFrom: heard,
       },
     });
 
@@ -61,6 +64,7 @@ export async function POST(req: NextRequest) {
         ...(phone?.trim()   ? [{ label: 'Phone',   value: phone.trim() }]   : []),
         ...(service?.trim() ? [{ label: 'Service', value: service.trim() }] : []),
         ...(budget?.trim()  ? [{ label: 'Budget',  value: budget.trim() }]  : []),
+        ...(heard ? [{ label: 'Heard about us', value: heard }] : []),
       ],
       message: message.trim(),
     }).catch(() => {});

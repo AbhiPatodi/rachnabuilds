@@ -118,6 +118,7 @@ export default function RootLayout({
                 "logo": "https://rachnabuilds.com/branding/rachna-builds-logo-512.png",
                 "description": "Shopify store development, CRO, speed optimisation, and e-commerce consulting for global brands.",
                 "founder": { "@id": "https://rachnabuilds.com/#person" },
+                "sameAs": ["https://www.instagram.com/rachnabuilds"],
                 "areaServed": ["IN", "GB", "US", "AU", "FR"],
                 "serviceType": [
                   "Shopify Conversion Optimization",

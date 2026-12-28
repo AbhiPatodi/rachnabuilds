@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HEARD_FROM, HEARD_FROM_LABEL } from '@/lib/heardFrom';
 import Link from "next/link";
 
 interface Props {
@@ -16,6 +17,7 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
     service: "",
     budget: "",
     message: "",
+    heardFrom: "",
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -43,7 +45,7 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
         setStatus("error");
       } else {
         setStatus("success");
-        setFormData({ name: "", email: "", phone: "", service: "", budget: "", message: "" });
+        setFormData({ name: "", email: "", phone: "", service: "", budget: "", message: "", heardFrom: "" });
       }
     } catch {
       setErrorMsg("Network error. Please check your connection and try again.");
@@ -434,6 +436,14 @@ export default function ContactClient({ whatsappNumber, contactEmail }: Props) {
                     <option value="$1,000–$3,000">$1,000 – $3,000</option>
                     <option value="$3,000+">$3,000+</option>
                     <option value="Let's discuss">Let&apos;s discuss</option>
+                  </select>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="heardFrom">{HEARD_FROM_LABEL}</label>
+                  <select id="heardFrom" name="heardFrom" value={formData.heardFrom} onChange={handleChange}>
+                    <option value="">Choose one (optional)</option>
+                    {HEARD_FROM.map(o => <option key={o} value={o}>{o}</option>)}
                   </select>
                 </div>
 

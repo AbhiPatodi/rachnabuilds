@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { HEARD_FROM, HEARD_FROM_LABEL } from '@/lib/heardFrom';
+import UpdatedLine from '../components/UpdatedLine';
 import Link from 'next/link';
 
 // The 4 services on the site. `value` keeps the portal's existing project
@@ -16,7 +18,7 @@ const okPhone = (v: string) => /^[+\d][\d\s().-]*$/.test(v.trim()) && v.replace(
 
 const MOVE_FROM = ['WooCommerce', 'WordPress', 'Wix', 'Squarespace', 'Etsy', 'Something else'];
 
-export default function StartClient() {
+export default function StartClient({ updated }: { updated?: string }) {
   const [step, setStep] = useState<'form' | 'done'>('form');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -31,6 +33,7 @@ export default function StartClient() {
     choice: '',
     moveFrom: '',
     message: '',
+    heardFrom: '',
   });
 
   function set(key: string, val: string) {
@@ -67,6 +70,7 @@ export default function StartClient() {
         body: JSON.stringify({
           name: form.name, email: form.email, phone: form.phone, businessName: form.businessName, website: form.website,
           clientType: form.clientType,
+          heardFrom: form.heardFrom,
           platform: 'shopify',
           message: [
             picked ? `Service: ${picked.service}` : '',
@@ -241,12 +245,27 @@ export default function StartClient() {
                   />
                 </div>
 
+                <div className="start-row">
+                  <label className="start-label" htmlFor="start-heard">{HEARD_FROM_LABEL}</label>
+                  <select
+                    id="start-heard"
+                    name="heardFrom"
+                    className="start-input"
+                    value={form.heardFrom}
+                    onChange={e => set('heardFrom', e.target.value)}
+                  >
+                    <option value="">Choose one (optional)</option>
+                    {HEARD_FROM.map(o => <option key={o} value={o}>{o}</option>)}
+                  </select>
+                </div>
+
                 {error && <div className="start-error">{error}</div>}
 
                 <button type="submit" className="start-submit" disabled={submitting}>
                   {submitting ? 'Sending…' : 'Send My Brief →'}
                 </button>
                 <p className="start-note">No spam. Just a focused conversation about your project.</p>
+                <UpdatedLine date={updated} className="start-note" />
               </form>
             </>
           )}

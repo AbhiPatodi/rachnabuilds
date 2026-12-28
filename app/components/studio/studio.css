@@ -122,6 +122,7 @@
 .c-foot-ask{font:800 clamp(34px,5vw,70px)/.95 var(--c-head);text-transform:uppercase;margin:0 0 30px}
 .c-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin:56px 0 0;font-weight:600;color:var(--cream-80)}
 .c-foot-links a:hover{color:var(--yellow)}
+.c-foot-updated{margin:22px 0 0;font-size:13px;color:var(--cream-80)}
 .c-giant{font-size:clamp(48px,13.2vw,250px);line-height:.8;margin:60px 0 -0.06em;color:var(--cream);white-space:nowrap}
 .c-giant span{color:var(--yellow)}
 

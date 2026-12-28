@@ -17,6 +17,7 @@ interface PortalLead {
   clientType: string;
   platform: string | null;
   message: string | null;
+  heardFrom: string | null;
   status: string;
   convertedClientId: string | null;
   createdAt: string;
@@ -207,7 +208,7 @@ export default function PortalLeadsPage() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="pl-name">{lead.businessName || lead.name}</div>
                     <div className="pl-meta">
-                      {lead.name}{lead.businessName ? ` · ${lead.name}` : ''} · {lead.email} · {fmtDate(lead.createdAt)}
+                      {lead.name}{lead.businessName ? ` · ${lead.name}` : ''} · {lead.email} · {fmtDate(lead.createdAt)}{lead.heardFrom ? ` · Heard about us: ${lead.heardFrom}` : ''}
                     </div>
                   </div>
                   <span className="pl-type-badge">{CT_LABELS[lead.clientType] || lead.clientType}{lead.platform ? ` / ${lead.platform}` : ''}</span>

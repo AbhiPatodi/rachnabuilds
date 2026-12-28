@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { rateLimitIp } from '@/lib/rateLimit';
 import { prisma } from '@/lib/prisma';
 import { savedVia } from '@/lib/foundVia';
+import { heardFromValue } from '@/lib/heardFrom';
 import { notifyNewLead, sendCroChecklist } from '@/lib/email';
 import { mintChecklistToken, isChecklistToken, CHECKLIST_LINK_TTL_MS } from '@/lib/auth';
 
@@ -32,7 +33,8 @@ export async function POST(req: NextRequest) {
     if (!(await rateLimitIp(req, 'cro-checklist', 5, 3600_000))) {
       return NextResponse.json({ error: 'Too many requests — please try again later.' }, { status: 429 });
     }
-    const { name, email, storeUrl } = await req.json();
+    const { name, email, storeUrl, heardFrom } = await req.json();
+    const heard = heardFromValue(heardFrom);
     if (!email?.trim() || String(email).length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
     }
@@ -57,6 +59,7 @@ export async function POST(req: NextRequest) {
         ].join('\n'),
         status: 'new',
         foundVia: savedVia(req),
+        heardFrom: heard,
       },
     });
 
@@ -70,6 +73,7 @@ export async function POST(req: NextRequest) {
         { label: 'Name',  value: cleanName || '—' },
         { label: 'Email', value: cleanEmail },
         { label: 'Store', value: store || 'not given' },
+        ...(heard ? [{ label: 'Heard about us', value: heard }] : []),
         { label: 'Checklist email', value: sent.ok ? 'sent — waiting for them to open the link' : `FAILED to send (${sent.reason || 'unknown'})` },
       ],
       message: 'Requested the 50-point Shopify CRO Checklist. Email counts as real only once they open the link in it — you will see "email confirmed" on the lead in admin.',

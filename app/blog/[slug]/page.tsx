@@ -8,6 +8,7 @@ import Markdown, { markdownStyles } from "@/app/components/Markdown";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
 import { pageMeta, ogImageFor, faqFromMarkdown, faqSchema, breadcrumbSchema, ldJson } from "@/lib/seo";
+import { postDay, longDay } from '@/lib/pageDates';
 
 function formatDate(date: Date | null): string {
   if (!date) return "";
@@ -18,11 +19,6 @@ function formatDate(date: Date | null): string {
   });
 }
 
-/** Posts whose text was really rewritten after it first went out, with the
- *  day of the rewrite. Small fixes (a link, a picture, one number) do not count. */
-const REWRITTEN: Record<string, string> = {
-  'shopify-traffic-but-no-sales': '2026-12-18',
-};
 
 /** Short text about the author, shown at the end of every post. */
 const AUTHOR_BIO =
@@ -112,6 +108,8 @@ export default async function BlogPostPage({
 
   const related = await relatedPosts(post.slug, post.tags);
   const { heading, body } = splitHeading(post.content, post.title);
+  // The day the post's words last changed (blog_posts.contentUpdatedAt).
+  const updated = postDay(post);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -120,7 +118,7 @@ export default async function BlogPostPage({
     "description": post.excerpt ?? '',
     "image": post.coverImage || ogImageFor('blog', post.slug),
     "datePublished": post.publishedAt?.toISOString() ?? post.createdAt.toISOString(),
-    "dateModified": post.updatedAt.toISOString(),
+    "dateModified": updated,
     "author": { "@type": "Person", "name": "Rachna Jain", "url": `https://rachnabuilds.com/blog/${post.slug}#about-author` },
     "publisher": { "@type": "Person", "name": "Rachna Jain", "url": "https://rachnabuilds.com" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": `https://rachnabuilds.com/blog/${post.slug}` },
@@ -347,7 +345,7 @@ export default async function BlogPostPage({
           <div className="post-meta">
             By <a href="#about-author" className="post-author">Rachna Jain</a>
             {' · '}{formatDate(post.publishedAt ?? post.createdAt)}
-            {REWRITTEN[post.slug] && <> · Updated {formatDate(new Date(REWRITTEN[post.slug]))}</>}
+            {' · '}Updated <time dateTime={updated}>{longDay(updated)}</time>
           </div>
 
           <div className="post-divider" />

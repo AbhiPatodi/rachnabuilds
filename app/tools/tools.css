@@ -511,7 +511,9 @@
   gap: 10px;
   text-align: left;
 }
-.checklist-gate-form input {
+.checklist-gate-label { font-size: 13px; color: var(--text-secondary); margin: 4px 0 -4px; }
+.checklist-gate-form input,
+.checklist-gate-form select {
   padding: 13px 14px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
@@ -729,6 +731,7 @@
   box-shadow: 0 12px 40px rgba(14,138,110,.1);
 }
 [data-theme="light"] .checklist-gate-form input,
+[data-theme="light"] .checklist-gate-form select,
 [data-theme="light"] .speed-url-input,
 [data-theme="light"] .tool-field input,
 [data-theme="light"] .tool-field select,

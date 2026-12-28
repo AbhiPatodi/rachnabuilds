@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { HEARD_FROM, HEARD_FROM_LABEL } from '@/lib/heardFrom';
 import Link from 'next/link';
 import '../tools.css';
 import { CHECKLIST } from '@/lib/croChecklist';
@@ -9,7 +10,7 @@ export default function CROChecklistClient() {
   const [unlocked, setUnlocked] = useState(false);
   const [sentTo, setSentTo] = useState('');
   const [linkError, setLinkError] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', storeUrl: '' });
+  const [form, setForm] = useState({ name: '', email: '', storeUrl: '', heardFrom: '' });
 
   // Unlock only from the emailed link (?lead=&access=) or a cookie it set.
   useEffect(() => {
@@ -124,6 +125,15 @@ export default function CROChecklistClient() {
               value={form.storeUrl}
               onChange={e => setForm(f => ({ ...f, storeUrl: e.target.value }))}
             />
+            <label className="checklist-gate-label" htmlFor="checklist-heard">{HEARD_FROM_LABEL}</label>
+            <select
+              id="checklist-heard"
+              value={form.heardFrom}
+              onChange={e => setForm(f => ({ ...f, heardFrom: e.target.value }))}
+            >
+              <option value="">Choose one (optional)</option>
+              {HEARD_FROM.map(o => <option key={o} value={o}>{o}</option>)}
+            </select>
             {error && <p className="tool-error">{error}</p>}
             <button type="submit" className="tool-submit-btn" disabled={loading}>
               {loading ? 'Sending…' : 'Email Me the Link →'}

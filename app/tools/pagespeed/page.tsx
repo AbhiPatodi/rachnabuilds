@@ -4,6 +4,7 @@ import { JsonLd } from '@/app/components/JsonLd';
 import PageSpeedClient from './PageSpeedClient';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = {
   title: 'Free Shopify Speed Checker | Rachna Builds',
@@ -31,7 +32,7 @@ export default function PageSpeedPage() {
       <JsonLd data={breadcrumbSchema([['Free tools', '/tools'], ['Free Shopify Speed Checker', '/tools/pagespeed']])} />
       <SiteNav />
       <PageSpeedClient />
-      <SiteFooter />
+      <SiteFooter updated={pageDate('/tools/pagespeed')} />
     </>
   );
 }

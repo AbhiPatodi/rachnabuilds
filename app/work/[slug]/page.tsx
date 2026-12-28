@@ -6,6 +6,7 @@ import { getStore, storyStores, scrollSecs, appIds, payIds } from '@/content/wor
 import { Country } from '../../components/studio/Flag';
 import { pageMeta, ogImageFor, breadcrumbSchema } from '@/lib/seo';
 import { JsonLd } from '../../components/JsonLd';
+import { pageDate } from '@/lib/pageDates';
 
 export function generateStaticParams() {
   return storyStores.map(s => ({ slug: s.slug }));
@@ -97,7 +98,7 @@ export default async function StorePage({ params }: { params: Promise<{ slug: st
         {next && <a className="c-btn c-btn-dark" href={`/work/${next.slug}`}>Next: {next.name} →</a>}
       </div>
 
-      <StudioFooter />
+      <StudioFooter updated={pageDate(`/work/${s.slug}`)} />
     </StudioRoot>
   );
 }

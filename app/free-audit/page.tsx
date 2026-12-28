@@ -6,6 +6,7 @@ import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
 import Markdown, { markdownStyles } from '@/app/components/Markdown';
 import { FREE_AUDIT_GUIDE } from '@/content/freeAuditGuide';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = {
   title: 'Free Shopify Store Review: See What to Fix First | Rachna Builds',
@@ -38,7 +39,7 @@ export default function FreeAuditPage() {
           <Markdown text={FREE_AUDIT_GUIDE} />
         </section>
       </FreeAuditClient>
-      <SiteFooter />
+      <SiteFooter updated={pageDate('/free-audit')} />
     </>
   );
 }

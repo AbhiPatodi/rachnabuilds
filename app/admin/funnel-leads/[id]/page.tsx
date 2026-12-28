@@ -45,6 +45,7 @@ interface FunnelLead {
   role: string | null;
   challenge: string | null;
   revenue: string | null;
+  heardFrom: string | null;
   blocker: string | null;
   financial: string | null;
   readiness: string | null;
@@ -541,6 +542,7 @@ export default function FunnelLeadDetailPage({ params }: { params: Promise<{ id:
             <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 16 }}>Funnel status</h3>
             <Field label="Stage" value={stageLabel(lead)} />
             <Field label="Source" value={lead.utmSource ? `${lead.utmSource}${lead.utmCampaign ? ` / ${lead.utmCampaign}` : ''}${lead.utmContent ? ` / ${lead.utmContent}` : ''}` : 'Organic / direct'} />
+            <Field label="Heard about us" value={lead.heardFrom} />
             <Field label="Applied on" value={lead.appliedAt ? new Date(lead.appliedAt).toLocaleString('en-IN') : null} />
             <Field
               label="VSL watched"

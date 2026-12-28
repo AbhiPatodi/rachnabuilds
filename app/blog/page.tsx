@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import BlogListClient from "./BlogListClient";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
+import { postDay } from '@/lib/pageDates';
 
 export const dynamic = "force-dynamic";
 
@@ -39,8 +40,11 @@ export default async function BlogPage() {
       tags: true,
       publishedAt: true,
       createdAt: true,
+      contentUpdatedAt: true,
     },
   });
+  // The list's words change when a post is added or a post's words change.
+  const updated = posts.map(postDay).sort().pop();
 
   return (
     <>
@@ -109,7 +113,7 @@ export default async function BlogPage() {
           <BlogListClient posts={posts} />
         </div>
       </div>
-      <SiteFooter />
+      <SiteFooter updated={updated} />
     </>
   );
 }

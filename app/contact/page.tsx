@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import ContactClient from "./ContactClient";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
+import { pageDate } from '@/lib/pageDates';
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export default async function ContactPage() {
         whatsappNumber={whatsappNumber}
         contactEmail={map["contact_email"] ?? "hello@rachnabuilds.com"}
       />
-      <SiteFooter />
+      <SiteFooter updated={pageDate('/contact')} />
     </>
   );
 }

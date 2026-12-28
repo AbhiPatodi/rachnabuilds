@@ -8,6 +8,7 @@ import { sendPushToAll } from '@/lib/webpush';
 import { cleanPhone, PHONE_ERROR } from '@/lib/phone';
 import { rateLimitIp } from '@/lib/rateLimit';
 import { savedVia } from '@/lib/foundVia';
+import { heardFromValue } from '@/lib/heardFrom';
 
 export async function POST(req: NextRequest) {
   if (!(await rateLimitIp(req, 'onboarding', 5, 3600_000))) {
@@ -15,7 +16,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { name, email, phone, businessName, website, clientType, platform, message } = await req.json();
+    const { name, email, phone, businessName, website, clientType, platform, message, heardFrom } = await req.json();
+    const heard = heardFromValue(heardFrom);
 
     if (!name?.trim() || !email?.trim()) {
       return NextResponse.json({ error: 'Name and email are required' }, { status: 400 });
@@ -42,6 +44,7 @@ export async function POST(req: NextRequest) {
         platform: platform ? String(platform).slice(0, 40) : null,
         message: message?.trim()?.slice(0, 5000) || null,
         foundVia: savedVia(req),
+        heardFrom: heard,
       },
     });
 
@@ -58,6 +61,7 @@ export async function POST(req: NextRequest) {
         ...(businessName?.trim()  ? [{ label: 'Business',      value: businessName.trim() }]  : []),
         ...(website?.trim()       ? [{ label: 'Website',       value: website.trim() }]       : []),
         { label: 'Project Type',  value: clientType || 'new_build' },
+        ...(heard ? [{ label: 'Heard about us', value: heard }] : []),
         ...(platform              ? [{ label: 'Platform',      value: platform }]             : []),
       ],
       message: message?.trim() || undefined,

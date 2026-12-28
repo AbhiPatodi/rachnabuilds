@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, type ReactNode } from 'react';
+import { HEARD_FROM, HEARD_FROM_LABEL } from '@/lib/heardFrom';
 import Link from 'next/link';
 import '../tools/tools.css';
 
@@ -14,7 +15,7 @@ const REVENUE_OPTIONS = [
 ];
 
 export default function FreeAuditClient({ children }: { children?: ReactNode }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', storeUrl: '', revenue: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', storeUrl: '', revenue: '', heardFrom: '' });
   // Prefill from the exit-intent popup (?email=)
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -133,6 +134,14 @@ export default function FreeAuditClient({ children }: { children?: ReactNode }) 
               <select id="audit-revenue" name="revenue" value={form.revenue} onChange={e => set('revenue', e.target.value)}>
                 <option value="">Select range (optional)</option>
                 {REVENUE_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
+              </select>
+            </div>
+
+            <div className="tool-field">
+              <label htmlFor="audit-heard">{HEARD_FROM_LABEL}</label>
+              <select id="audit-heard" name="heardFrom" value={form.heardFrom} onChange={e => set('heardFrom', e.target.value)}>
+                <option value="">Choose one (optional)</option>
+                {HEARD_FROM.map(o => <option key={o} value={o}>{o}</option>)}
               </select>
             </div>
 

@@ -10,6 +10,7 @@ import { LiveTiles } from './components/studio/LiveTiles';
 import { getStore } from '@/content/work/stores';
 import { pageMeta, faqSchema } from '@/lib/seo';
 import { JsonLd } from './components/JsonLd';
+import { pageDate } from '@/lib/pageDates';
 
 /* Home page, studio design (live 18 Dec 2026). Colour use and fonts inspired
    by a reference the owner liked (deep green blocks, cream page, yellow accent,
@@ -165,7 +166,7 @@ export default function Home() {
         </div>
       </section>
 
-      <StudioFooter />
+      <StudioFooter updated={pageDate('')} />
       <LiveTiles />
     </div>
   );

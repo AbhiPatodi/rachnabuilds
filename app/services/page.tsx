@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { StudioRoot, StudioHeader, StudioFooter, ReceiptEdge } from '../components/studio/Shell';
 import { services } from '@/content/services';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = pageMeta({
   path: '/services',
@@ -30,7 +31,7 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <StudioFooter />
+      <StudioFooter updated={pageDate('/services')} />
     </StudioRoot>
   );
 }

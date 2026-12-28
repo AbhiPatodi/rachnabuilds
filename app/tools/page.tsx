@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './tools.css';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = {
   title: 'Free E-Commerce Tools | Rachna Builds',
@@ -100,7 +101,7 @@ export default function ToolsPage() {
         <Link href="/free-audit" className="tool-cta-btn">Get Free Audit →</Link>
       </div>
     </div>
-      <SiteFooter />
+      <SiteFooter updated={pageDate('/tools')} />
     </>
   );
 }

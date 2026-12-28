@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import StartClient from './StartClient';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = {
   title: 'Start a Project | Rachna Builds',
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function StartPage() {
-  return <StartClient />;
+  return <StartClient updated={pageDate('/start')} />;
 }

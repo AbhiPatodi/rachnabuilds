@@ -4,6 +4,7 @@ import { JsonLd } from '@/app/components/JsonLd';
 import CROChecklistClient from './CROChecklistClient';
 import SiteNav from '@/app/components/SiteNav';
 import SiteFooter from '@/app/components/SiteFooter';
+import { pageDate } from '@/lib/pageDates';
 
 export const metadata: Metadata = {
   title: '50-Point Shopify CRO Checklist | Rachna Builds',
@@ -31,7 +32,7 @@ export default function CROChecklistPage() {
       <JsonLd data={breadcrumbSchema([['Free tools', '/tools'], ['50-Point Shopify CRO Checklist', '/tools/cro-checklist']])} />
       <SiteNav />
       <CROChecklistClient />
-      <SiteFooter />
+      <SiteFooter updated={pageDate('/tools/cro-checklist')} />
     </>
   );
 }

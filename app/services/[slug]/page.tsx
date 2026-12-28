@@ -6,6 +6,7 @@ import { services, getService } from '@/content/services';
 import { getStore } from '@/content/work/stores';
 import { pageMeta, ogImageFor, faqSchema, breadcrumbSchema } from '@/lib/seo';
 import { JsonLd } from '../../components/JsonLd';
+import { pageDate } from '@/lib/pageDates';
 
 export function generateStaticParams() {
   return services.map(s => ({ slug: s.slug }));
@@ -71,7 +72,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <StudioFooter />
+      <StudioFooter updated={pageDate(`/services/${s.slug}`)} />
     </StudioRoot>
   );
 }
