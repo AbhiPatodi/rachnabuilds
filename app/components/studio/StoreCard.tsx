@@ -9,12 +9,46 @@ import { pickTech } from '@/content/work/tech';
 /* home.webp files are 1800 px wide captures of a 1440 px page: height = homeH x 1.25 */
 const shotH = (h: number) => Math.round(h * 1800 / 1440);
 
-export function StoreCard({ s }: { s: Store }) {
+export function StoreCard({ s, lineLinks = false }: { s: Store; lineLinks?: boolean }) {
   const own = !!s.story;
   const href = own ? `/work/${s.slug}` : s.url;
   const host = s.url.replace(/^https?:\/\/(www\.)?/, '');
+  const ext = own ? {} : { target: '_blank', rel: 'noopener noreferrer' };
+  // A link can't sit inside a link. When the line carries its own link
+  // (on /work), the card becomes a box and its "Read the story" link is
+  // stretched over the whole card, with the line's link on top.
+  const at = lineLinks && s.line && s.lineLink ? s.line.indexOf(s.lineLink.words) : -1;
+  if (at >= 0 && s.line && s.lineLink) {
+    const { words, href: to } = s.lineLink;
+    return (
+      <div className="c-card c-card--box">
+        <Shot s={s} host={host} />
+        <div className="c-card-meta">
+          <b>{s.name}</b>
+          <span>{s.sells}{s.country && <> · <Country name={s.country} /></>}</span>
+          <span className="c-card-line">{s.line.slice(0, at)}<a className="c-card-line-link" href={to}>{words}</a>{s.line.slice(at + words.length)}</span>
+          <MiniLogos slug={s.slug} />
+          <a className="c-card-go c-card-stretch" href={href} {...ext}>{own ? 'Read the story →' : 'Visit the live store ↗'}</a>
+        </div>
+      </div>
+    );
+  }
   return (
-    <a className="c-card" href={href} {...(own ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+    <a className="c-card" href={href} {...ext}>
+      <Shot s={s} host={host} />
+      <div className="c-card-meta">
+        <b>{s.name}</b>
+        <span>{s.sells}{s.country && <> · <Country name={s.country} /></>}</span>
+        {s.line && <span className="c-card-line">{s.line}</span>}
+        <MiniLogos slug={s.slug} />
+        <span className="c-card-go">{own ? 'Read the story →' : 'Visit the live store ↗'}</span>
+      </div>
+    </a>
+  );
+}
+
+function Shot({ s, host }: { s: Store; host: string }) {
+  return (
       <div className="c-scrollshot">
         <div className="c-scrollshot-bar" aria-hidden="true"><i /><i /><i /><em>{host}</em></div>
         <div className="c-scrollshot-view">
@@ -28,14 +62,6 @@ export function StoreCard({ s }: { s: Store }) {
             style={{ ['--dur' as string]: `${scrollSecs(s.homeH)}s` }} />
         </div>
       </div>
-      <div className="c-card-meta">
-        <b>{s.name}</b>
-        <span>{s.sells}{s.country && <> · <Country name={s.country} /></>}</span>
-        {s.line && <span className="c-card-line">{s.line}</span>}
-        <MiniLogos slug={s.slug} />
-        <span className="c-card-go">{own ? 'Read the story →' : 'Visit the live store ↗'}</span>
-      </div>
-    </a>
   );
 }
 

@@ -15,6 +15,7 @@ export type Store = {
   sells: string;
   country?: string;
   line?: string;          // one line on what we did (only when true and known)
+  lineLink?: { words: string; href: string }; // words inside `line` linked to a service page (shown on /work only)
   when?: string;          // month and year of the work
   homeH: number;          // CSS height of the home capture at 1440 wide (for scroll speed)
   story?: { title: string; description: string; intro: string; sections: Section[] };
@@ -143,6 +144,7 @@ export const stores: Store[] = [
   {
     slug: 'anrib', name: 'Anrib Green World', url: 'https://anrib.com', sells: 'Plant care', country: 'India',
     line: 'A full store build with a custom theme for a new brand’s first product.', when: 'April to June 2026', homeH: 7000,
+    lineLink: { words: 'full store build', href: '/services/new-shopify-store' },
     story: {
       title: 'Anrib Green World: a full Shopify store for a new plant-care brand',
       description: 'How we built Anrib Green World’s Shopify store from scratch, with a custom theme, for an Indian plant-care brand’s first product.',

@@ -9,6 +9,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
 import { pageMeta, ogImageFor, faqFromMarkdown, faqSchema, breadcrumbSchema, ldJson } from "@/lib/seo";
 import { postDay, longDay } from '@/lib/pageDates';
+import { BLOG_SERVICE_LINE } from '@/content/blogServiceLinks';
 
 function formatDate(date: Date | null): string {
   if (!date) return "";
@@ -107,6 +108,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = await relatedPosts(post.slug, post.tags);
+  const serviceLine = BLOG_SERVICE_LINE[post.slug];
   const { heading, body } = splitHeading(post.content, post.title);
   // The day the post's words last changed (blog_posts.contentUpdatedAt).
   const updated = postDay(post);
@@ -227,6 +229,8 @@ export default async function BlogPostPage({
           margin: 0 0 8px;
         }
         .post-about p { margin: 0; color: var(--text-secondary); line-height: 1.7; font-size: 15px; }
+        .post-service { margin-top: 8px; }
+        .post-service p { margin: 0; }
         .post-divider {
           height: 1px;
           background: var(--border);
@@ -351,6 +355,16 @@ export default async function BlogPostPage({
           <div className="post-divider" />
 
           <Markdown text={body} />
+
+          {serviceLine && (
+            <div className="md post-service">
+              <p>
+                {serviceLine.before}
+                <Link href={serviceLine.href}>{serviceLine.words}</Link>
+                {serviceLine.after}
+              </p>
+            </div>
+          )}
 
           <section id="about-author" className="post-about" aria-label="About the author">
             <h2>About the author</h2>

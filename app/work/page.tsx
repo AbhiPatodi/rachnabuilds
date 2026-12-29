@@ -29,11 +29,11 @@ export default function WorkPage() {
       <section className="c-work-all" id="work">
         <p className="c-label">Full stories</p>
         <div className="c-work-grid-3" style={{ marginTop: 22 }}>
-          {withPage.map(s => <Card key={s.slug} s={s} />)}
+          {withPage.map(s => <Card key={s.slug} s={s} lineLinks />)}
         </div>
         <p className="c-label c-group-label">More stores we have worked on</p>
         <div className="c-work-grid-3">
-          {rest.map(s => <Card key={s.slug} s={s} />)}
+          {rest.map(s => <Card key={s.slug} s={s} lineLinks />)}
         </div>
       </section>
 
