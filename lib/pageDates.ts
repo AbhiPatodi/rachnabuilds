@@ -20,7 +20,7 @@ const PAGES: Record<string, string> = {
   '/privacy':             '2026-12-17', // same as the page's own "Last updated"
   '/terms':               '2026-12-21', // same as the page's own "Last updated"
   // Service pages: new big headings on 21 Dec (task 6c).
-  '/services/new-shopify-store': '2026-12-21',
+  '/services/new-shopify-store': '2026-12-29', // real builds table, how long, 3 questions
   '/services/fix-shopify-store': '2026-12-21',
   '/services/move-to-shopify':   '2026-12-21',
   '/services/shopify-speed':     '2026-12-21',
