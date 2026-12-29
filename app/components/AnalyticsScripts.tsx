@@ -16,7 +16,7 @@ export function AnalyticsScripts() {
   const pathname = usePathname()
   // A browser marked as ours (?ours=1, see lib/ours.ts) loads no trackers.
   // localStorage only exists in the browser, so this is decided after the
-  // first render; until then nothing loads (the scripts are afterInteractive
+  // first render; until then nothing loads (the scripts load after the page has finished loading
   // anyway, so real visitors lose nothing).
   const [ours, setOurs] = useState<boolean | null>(null)
   useEffect(() => {
@@ -47,9 +47,9 @@ export function AnalyticsScripts() {
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
-          <Script id="ga4-init" strategy="afterInteractive">{`
+          <Script id="ga4-init" strategy="lazyOnload">{`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
@@ -60,7 +60,7 @@ export function AnalyticsScripts() {
 
       {/* Microsoft Clarity — heatmaps + session recordings */}
       {clarityId && (
-        <Script id="clarity-init" strategy="afterInteractive">{`
+        <Script id="clarity-init" strategy="lazyOnload">{`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -75,7 +75,7 @@ export function AnalyticsScripts() {
           Custom Lead/CompleteRegistration/Schedule events are fired from
           the training funnel pages themselves (see lib/metaPixel.ts). */}
       {metaPixelId && (
-        <Script id="meta-pixel-init" strategy="afterInteractive">{`
+        <Script id="meta-pixel-init" strategy="lazyOnload">{`
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
           n.callMethod.apply(n,arguments):n.queue.push(arguments)};

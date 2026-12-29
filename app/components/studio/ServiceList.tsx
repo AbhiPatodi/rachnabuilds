@@ -1,6 +1,18 @@
 'use client';
 import { useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+
+// GSAP is only needed once someone opens or closes a service, so it is
+// fetched then, not with the page.
+type Gsap = typeof import('gsap').default;
+let gsapLib: Gsap | null = null;
+const loadGsap = () => gsapLib ? Promise.resolve(gsapLib) : import('gsap').then(m => (gsapLib = m.default));
+
+/* the state GSAP's set(height, autoAlpha) gave, without GSAP */
+function place(el: HTMLElement, isOpen: boolean) {
+  el.style.height = isOpen ? 'auto' : '0px';
+  el.style.opacity = isOpen ? '1' : '0';
+  el.style.visibility = isOpen ? 'inherit' : 'hidden';
+}
 
 type Svc = { n: string; name: string; items: string[]; slug: string };
 
@@ -13,23 +25,34 @@ export function ServiceList({ services }: { services: Svc[] }) {
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    for (const s of services) {
-      const el = bodies.current[s.n];
-      if (!el) continue;
-      const isOpen = s.n === open;
-      gsap.killTweensOf(el);
-      if (first.current || reduce) {
-        gsap.set(el, { height: isOpen ? 'auto' : 0, autoAlpha: isOpen ? 1 : 0 });
-        continue;
-      }
-      if (isOpen) {
-        gsap.fromTo(el, { height: el.offsetHeight, autoAlpha: 0 }, { height: 'auto', autoAlpha: 1, duration: 0.55, ease: 'power3.out' });
-        gsap.from(el.querySelectorAll('li, .c-svc-ctas'), { y: 14, opacity: 0, duration: 0.4, stagger: 0.05, delay: 0.12, ease: 'power2.out' });
-      } else if (el.offsetHeight > 0) {
-        gsap.to(el, { height: 0, autoAlpha: 0, duration: 0.4, ease: 'power3.inOut' });
-      }
-    }
+    const initial = first.current;
     first.current = false;
+    if (initial || reduce) {
+      for (const s of services) {
+        const el = bodies.current[s.n];
+        if (!el) continue;
+        gsapLib?.killTweensOf(el);
+        place(el, s.n === open);
+      }
+      return;
+    }
+    let live = true;
+    loadGsap().then(gsap => {
+      if (!live) return;
+      for (const s of services) {
+        const el = bodies.current[s.n];
+        if (!el) continue;
+        const isOpen = s.n === open;
+        gsap.killTweensOf(el);
+        if (isOpen) {
+          gsap.fromTo(el, { height: el.offsetHeight, autoAlpha: 0 }, { height: 'auto', autoAlpha: 1, duration: 0.55, ease: 'power3.out' });
+          gsap.from(el.querySelectorAll('li, .c-svc-ctas'), { y: 14, opacity: 0, duration: 0.4, stagger: 0.05, delay: 0.12, ease: 'power2.out' });
+        } else if (el.offsetHeight > 0) {
+          gsap.to(el, { height: 0, autoAlpha: 0, duration: 0.4, ease: 'power3.inOut' });
+        }
+      }
+    });
+    return () => { live = false; };
   }, [open, services]);
 
   return (

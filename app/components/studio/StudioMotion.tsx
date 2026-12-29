@@ -1,8 +1,10 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// GSAP is loaded after the page is up (dynamic import), so it is not in the
+// first JavaScript a phone has to download and run.
+type Gsap = typeof import('gsap').default;
+type ST = typeof import('gsap/ScrollTrigger').ScrollTrigger;
 
 /* Site-wide motion for public pages (GSAP + ScrollTrigger).
    - Hero: staggered rise on load.
@@ -24,6 +26,17 @@ export function StudioMotion() {
   useEffect(() => {
     if (SKIP.some(p => path.startsWith(p))) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cancelled = false;
+    let cleanup = () => {};
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, st]) => {
+      if (!cancelled) cleanup = run(g.default, st.ScrollTrigger);
+    });
+    return () => { cancelled = true; cleanup(); };
+  }, [path]);
+  return null;
+}
+
+function run(gsap: Gsap, ScrollTrigger: ST) {
     gsap.registerPlugin(ScrollTrigger);
     let pending: HTMLElement[] = [];
     let raf = 0;
@@ -32,7 +45,10 @@ export function StudioMotion() {
 
     const ctx = gsap.context(() => {
       // hero intro
-      const hero = gsap.utils.toArray<HTMLElement>('.c-hero > .c-kicker, .c-hero > .c-h1, .c-hero-row > *, .c-hero-tools li');
+      // The main heading only rises; it is never hidden, so it shows on the
+      // first paint (it is the largest thing on the first screen).
+      gsap.from('.c-hero > .c-h1', { y: 36, duration: 0.8, ease: 'power3.out', delay: 0.05, clearProps: 'transform' });
+      const hero = gsap.utils.toArray<HTMLElement>('.c-hero > .c-kicker, .c-hero-row > *, .c-hero-tools li');
       if (hero.length) {
         gsap.from(hero, { y: 36, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06, delay: 0.05, clearProps: 'transform,opacity,visibility' });
       }
@@ -88,7 +104,7 @@ export function StudioMotion() {
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener('load', refresh);
     const t = setTimeout(refresh, 800);
+    // the page may already have finished loading by the time GSAP arrives
+    if (document.readyState === 'complete') refresh();
     return () => { clearTimeout(t); window.removeEventListener('load', refresh); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); ctx.revert(); };
-  }, [path]);
-  return null;
 }

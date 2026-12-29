@@ -67,6 +67,8 @@ export const metadata: Metadata = {
   },
 };
 
+const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Lexend:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -77,16 +79,13 @@ export default function RootLayout({
       <head>
         {/* Prevent flash: set theme before paint */}
         <script dangerouslySetInnerHTML={{ __html: `try{const m=localStorage.getItem('rb_theme');const a=location.pathname.indexOf('/admin')===0;document.documentElement.setAttribute('data-theme',a&&m==='dark'?'dark':'light');}catch(e){}` }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Lexend:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
+        {/* Older pages (blog, tools, portal, admin) use seven Google font
+            families. The home page uses only its own two (next/font, hosted
+            with the site), so it skips this stylesheet and does not wait for
+            Google. Written by a plain script so every other page gets the
+            stylesheet exactly as before (render-blocking, in <head>). */}
+        <script dangerouslySetInnerHTML={{ __html: `if(location.pathname!=='/'){document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${GOOGLE_FONTS}">')}` }} />
+        <noscript><link rel="stylesheet" href={GOOGLE_FONTS} /></noscript>
         <meta name="theme-color" content="#06D6A0" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         {/* JSON-LD: Person + ProfessionalService schema */}

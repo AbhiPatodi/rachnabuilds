@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import './components/studio/studio.css';
 import { studioFonts } from './components/studio/fonts';
 import { StudioHeader, StudioFooter } from './components/studio/Shell';
@@ -84,8 +85,8 @@ export default function Home() {
           <a className="c-btn c-btn-yellow" href="/start">Start a project →</a>
           <a className="c-meet" href="#about">
             <span><small>Meet the founder</small>Rachna Jain</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/rachna-about.jpg" alt="Rachna Jain" />
+            {/* Shown at 52 px: send a small copy, not the 1000 x 1500 original. */}
+            <Image src="/rachna-about.jpg" alt="Rachna Jain" width={52} height={78} sizes="52px" loading="eager" />
           </a>
           <div className="c-tag" aria-hidden="true">
             <span className="c-tag-hole" />

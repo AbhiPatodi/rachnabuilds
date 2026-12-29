@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { scrollSecs, techIds, type Store } from '@/content/work/stores';
 import { Country } from './Flag';
 import { pickTech } from '@/content/work/tech';
@@ -5,6 +6,9 @@ import { pickTech } from '@/content/work/tech';
 /* Store card: the full home-page picture scrolls inside a browser frame on
    hover (by itself on phones, via LiveTiles). Stores with a story open their
    own page; the rest open the live store. */
+/* home.webp files are 1800 px wide captures of a 1440 px page: height = homeH x 1.25 */
+const shotH = (h: number) => Math.round(h * 1800 / 1440);
+
 export function StoreCard({ s }: { s: Store }) {
   const own = !!s.story;
   const href = own ? `/work/${s.slug}` : s.url;
@@ -14,8 +18,13 @@ export function StoreCard({ s }: { s: Store }) {
       <div className="c-scrollshot">
         <div className="c-scrollshot-bar" aria-hidden="true"><i /><i /><i /><em>{host}</em></div>
         <div className="c-scrollshot-view">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/work/${s.slug}/home.webp`} alt={`${s.name} home page`} loading="lazy"
+          {/* Phone-sized copies (the originals are 1800 px wide). Width and
+              height are the original file's, so the box never jumps. On a
+              phone the card is ~92% wide, but '60vw' picks the 640 px copy,
+              which is still about 1.7 pixels per screen pixel: sharp, and a
+              fifth lighter than the 750 px one. */}
+          <Image src={`/work/${s.slug}/home.webp`} alt={`${s.name} home page`} loading="lazy"
+            width={1800} height={shotH(s.homeH)} sizes="(max-width: 760px) 60vw, (max-width: 1000px) 46vw, 600px"
             style={{ ['--dur' as string]: `${scrollSecs(s.homeH)}s` }} />
         </div>
       </div>
