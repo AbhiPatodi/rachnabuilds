@@ -40,19 +40,42 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <div className="c-story">
         <article className="c-story-text">
           <section style={{ padding: 0 }}>
-            <h2>Who it is for</h2>
+            <h2>{s.headings?.forWho ?? 'Who it is for'}</h2>
             <ul>{s.forWho.map(f => <li key={f}>{f}</li>)}</ul>
           </section>
           <section style={{ padding: 0 }}>
-            <h2>What is included</h2>
+            <h2>{s.headings?.includes ?? 'What is included'}</h2>
             {s.includes.map(i => (<div key={i.h} className="c-inc"><h3>{i.h}</h3><p>{i.p}</p></div>))}
           </section>
+          {s.builds && (
+            <section style={{ padding: 0 }}>
+              <h2>{s.builds.heading}</h2>
+              <p>{s.builds.lead}</p>
+              <div className="c-table-wrap">
+                <table className="c-table">
+                  <thead><tr><th scope="col">Store</th><th scope="col">What the owner came with</th><th scope="col">What we built</th><th scope="col">When</th></tr></thead>
+                  <tbody>
+                    {s.builds.rows.map(r => (
+                      <tr key={r.slug}><th scope="row"><a href={`/work/${r.slug}`}>{r.store}</a></th><td>{r.brought}</td><td>{r.built}</td><td>{r.when}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>{s.builds.after}</p>
+            </section>
+          )}
+          {s.howLong && (
+            <section style={{ padding: 0 }}>
+              <h2>{s.howLong.heading}</h2>
+              <p>{s.howLong.p}</p>
+            </section>
+          )}
           <section style={{ padding: 0 }}>
-            <h2>How it works</h2>
+            <h2>{s.headings?.steps ?? 'How it works'}</h2>
             <ol className="c-steps">{s.steps.map(st => <li key={st.h}><b>{st.h}.</b> {st.p}</li>)}</ol>
           </section>
           <section style={{ padding: 0 }}>
-            <h2>Questions</h2>
+            <h2>{s.headings?.faq ?? 'Questions'}</h2>
             <div className="c-faq-list">
               {s.faq.map(f => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
             </div>
