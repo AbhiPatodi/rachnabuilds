@@ -37,7 +37,7 @@ export const services: Service[] = [
     short: 'A store built around your products, from the theme to the last checkout setting.',
     title: 'New Shopify store build | Rachna Builds',
     description: 'We build Shopify stores from scratch: custom theme, product and collection pages, payments, shipping and phone-first layouts.',
-    intro: 'Rachna Builds builds new Shopify stores from scratch: a custom theme, product and collection pages, payments, shipping and taxes, all built and checked on a phone first. We work from your Figma designs or your design spec, or we plan the pages with you. The three stores we built in 2026 each took three months or less.',
+    intro: 'Rachna Builds builds new Shopify stores from scratch: a custom theme, product and collection pages, payments, shipping and taxes, all built and checked on a phone first. We work from your Figma designs or your design spec, or we plan the pages with you. Three stores we built in 2026 each took three months or less.',
     headings: {
       forWho: 'Who this Shopify store build is for',
       includes: 'What the Shopify store setup includes',
@@ -56,7 +56,7 @@ export const services: Service[] = [
     },
     howLong: {
       heading: 'How long does a Shopify store build take?',
-      p: 'The three stores we built in 2026 each took three months or less. The Rising and Sage & Veda both started in April 2026 and went live in May. Anrib Green World, a full store for a brand that had no website, ran from April to June 2026. The time depends on how many pages the store needs and whether the designs are ready when we start.',
+      p: 'Three stores we built in 2026 each took three months or less. The Rising and Sage & Veda both started in April 2026 and went live in May. Anrib Green World, a full store for a brand that had no website, ran from April to June 2026. The time depends on how many pages the store needs and whether the designs are ready when we start.',
     },
     forWho: [
       'New brands opening their first online store',
@@ -79,7 +79,7 @@ export const services: Service[] = [
     faq: [
       { q: 'Can you build from our Figma designs?', a: 'Yes. Building a brand’s own designs into Shopify, page by page, is a large part of our work. For The Rising we built a 14-section home page and three more pages from the brand’s Figma files, for computer and phone.' },
       { q: 'Will we be able to edit the store ourselves?', a: 'Yes. Content lives in Shopify sections and product data, so you can change text, images and products without a developer.' },
-      { q: 'How long does it take to build a Shopify store?', a: 'The three stores we built in 2026 each took three months or less. A store with finished designs is quicker than one where we plan the pages together.' },
+      { q: 'How long does it take to build a Shopify store?', a: 'Three stores we built in 2026 each took three months or less. A store with finished designs is quicker than one where we plan the pages together.' },
       { q: 'What do you need from us to start?', a: 'Your products with photos and prices, your logo and brand colours, and your shipping and return rules. If you have Figma designs or a design spec, send those too.' },
       { q: 'Do you keep working on the store after launch?', a: 'Yes, if you want that. For Sage & Veda we kept going after launch: four new fragrances, a build-your-own-set picker, a gift set and a better cart drawer.' },
     ],
