@@ -22,7 +22,7 @@ const PAGES: Record<string, string> = {
   // Service pages: new big headings on 21 Dec (task 6c).
   '/services/new-shopify-store': '2026-12-29', // real builds table, how long, 3 questions
   '/services/fix-shopify-store': '2026-12-21',
-  '/services/move-to-shopify':   '2026-12-21',
+  '/services/move-to-shopify':   '2026-12-31', // what moves table, House of Bling, 3 questions
   '/services/shopify-speed':     '2026-12-21',
   // Work stories: every story's words were last changed on 18 Dec, except:
   '/work/house-of-bling':        '2026-12-21', // the three product counts explained
