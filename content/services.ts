@@ -21,6 +21,10 @@ export type Service = {
     after: string;
   };
   howLong?: { heading: string; p: string };
+  /* What a move carries over, as a table, with an optional link to read more. */
+  moves?: { heading: string; lead: string; rows: { item: string; what: string }[]; link: { href: string; text: string } };
+  /* One real build told in a short paragraph, linked to its story. */
+  example?: { heading: string; p: string; link: { href: string; text: string } };
   forWho: string[];
   includes: { h: string; p: string }[];
   steps: { h: string; p: string }[];
@@ -125,7 +129,30 @@ export const services: Service[] = [
     short: 'From WooCommerce, Wix, a spreadsheet or another store, without losing products or links.',
     title: 'Move your store to Shopify | Rachna Builds',
     description: 'We move stores to Shopify from WooCommerce, Wix, spreadsheets or another Shopify account: products, variants, customers, redirects and theme.',
-    intro: 'Moving a store is mostly careful work: every product, image, price and old link has to arrive in the right place. We do that work and check it.',
+    intro: 'We move your store to Shopify from WooCommerce, Wix, a spreadsheet or another Shopify account: products, variants, images, prices, stock, pages and redirects for old links. Every product is checked against your source before we switch over.',
+    headings: {
+      forWho: 'Who this Shopify migration is for',
+      includes: 'What we move to Shopify',
+      steps: 'How we move your store to Shopify',
+      faq: 'Questions about moving to Shopify',
+    },
+    moves: {
+      heading: 'What moves from WooCommerce, and what does not',
+      lead: 'These are Shopify’s own limits, from its help pages, read on 31 December 2026. It is better to know them before you pick a date.',
+      rows: [
+        { item: 'Products and customers', what: 'Can be imported from WooCommerce CSV files, for example with Shopify’s free Store Migration app.' },
+        { item: 'Customer passwords', what: 'Cannot be moved.' },
+        { item: 'Past orders', what: 'Cannot be imported with a CSV file. A third-party migration app is needed.' },
+        { item: 'Product options', what: 'A Shopify product can have at most 3 options, such as size, colour and material.' },
+        { item: 'Old links', what: 'Redirected with URL redirects. Addresses that begin with /shop, /cart or /orders cannot be redirected.' },
+      ],
+      link: { href: '/blog/move-woocommerce-to-shopify-google-traffic', text: 'The step-by-step guide: moving from WooCommerce without losing Google traffic' },
+    },
+    example: {
+      heading: 'A real move: House of Bling',
+      p: 'House of Bling, an Indian jewellery brand, kept its whole catalogue in a Google Sheet. We imported 212 products from the sheet, then moved the store to the owner’s own Shopify account: 223 products (the 212, plus 11 that were already in the store), 29 collections, 8 pages, menus, policies and the theme. We set redirects for the old links and connected the domain.',
+      link: { href: '/work/house-of-bling', text: 'Read the House of Bling story' },
+    },
     forWho: [
       'Stores leaving WooCommerce, Wix or another platform',
       'Brands whose catalogue lives in a spreadsheet',
@@ -147,6 +174,9 @@ export const services: Service[] = [
     faq: [
       { q: 'Will our Google rankings drop?', a: 'Redirects for every old link protect most of the value of your old pages. We set them up before the switch.' },
       { q: 'Can you import from a Google Sheet?', a: 'Yes. We have moved a full catalogue from a sheet, with images, prices and stock checked product by product.' },
+      { q: 'Do customers keep their passwords after the move?', a: 'No. Shopify says customer passwords cannot be migrated, so tell your customers how to sign in to the new store.' },
+      { q: 'Can past orders be moved to Shopify?', a: 'Not with a CSV file. Shopify says to use a third-party migration app for past orders.' },
+      { q: 'What do you need from us to start a move?', a: 'Your current website address, about how many products you have, and where the catalogue lives: the old platform or a spreadsheet.' },
     ],
   },
   {

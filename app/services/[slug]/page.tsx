@@ -64,6 +64,30 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p>{s.builds.after}</p>
             </section>
           )}
+          {s.moves && (
+            <section style={{ padding: 0 }}>
+              <h2>{s.moves.heading}</h2>
+              <p>{s.moves.lead}</p>
+              <div className="c-table-wrap">
+                <table className="c-table">
+                  <thead><tr><th scope="col">What</th><th scope="col">What happens</th></tr></thead>
+                  <tbody>
+                    {s.moves.rows.map(r => (
+                      <tr key={r.item}><th scope="row">{r.item}</th><td>{r.what}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p><a href={s.moves.link.href} style={{ textDecoration: 'underline' }}>{s.moves.link.text} →</a></p>
+            </section>
+          )}
+          {s.example && (
+            <section style={{ padding: 0 }}>
+              <h2>{s.example.heading}</h2>
+              <p>{s.example.p}</p>
+              <p><a href={s.example.link.href} style={{ textDecoration: 'underline' }}>{s.example.link.text} →</a></p>
+            </section>
+          )}
           {s.howLong && (
             <section style={{ padding: 0 }}>
               <h2>{s.howLong.heading}</h2>
