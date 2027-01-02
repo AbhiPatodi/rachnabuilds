@@ -754,3 +754,22 @@
   padding-left: 4px;
 }
 .checklist-static-list li::marker { color: var(--accent); }
+
+/* ── Speed checker: the words under the tool ── */
+.speed-guide {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 24px 72px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.speed-guide h2 {
+  font-family: var(--heading);
+  font-size: 22px;
+  color: var(--text);
+  margin: 36px 0 12px;
+}
+.speed-guide p { margin-bottom: 12px; }
+.speed-guide a { color: var(--accent); text-decoration: underline; }
+.speed-guide table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 14px; }
+.speed-guide th, .speed-guide td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); }
