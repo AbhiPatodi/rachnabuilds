@@ -16,7 +16,7 @@ const PAGES: Record<string, string> = {
   '/free-audit':          '2026-12-21', // what we need, form privacy line (task 6c)
   '/tools':               '2026-12-21', // free audit = emailed report (task 6c)
   '/tools/cro-checklist': '2026-12-22', // all 50 points on the page
-  '/tools/pagespeed':     '2026-12-18',
+  '/tools/pagespeed':     '2027-01-02', // what it tests, good scores, Nuwa example
   '/privacy':             '2026-12-17', // same as the page's own "Last updated"
   '/terms':               '2026-12-21', // same as the page's own "Last updated"
   // Service pages: new big headings on 21 Dec (task 6c).
